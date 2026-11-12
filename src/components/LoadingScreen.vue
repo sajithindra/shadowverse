@@ -22,7 +22,30 @@ let timer: any = null
 let progressInterval: any = null
 let statusInterval: any = null
 
+function skipLoading() {
+  if (timer) clearTimeout(timer)
+  if (progressInterval) clearInterval(progressInterval)
+  if (statusInterval) clearInterval(statusInterval)
+  if (animation) animation.destroy()
+  sessionStorage.setItem('sv_initialized', 'true')
+  emit('loaded')
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+    skipLoading()
+  }
+}
+
 onMounted(() => {
+  // If already initialized in this session, skip the delay entirely
+  if (typeof window !== 'undefined' && sessionStorage.getItem('sv_initialized') === 'true') {
+    emit('loaded')
+    return
+  }
+
+  window.addEventListener('keydown', handleKeydown)
+
   if (lottieContainer.value) {
     animation = lottie.loadAnimation({
       container: lottieContainer.value,
@@ -34,28 +57,30 @@ onMounted(() => {
     })
   }
 
-  setTimeout(() => { showBranding.value = true }, 200)
+  setTimeout(() => { showBranding.value = true }, 100)
 
   const startTime = Date.now()
-  const progressDuration = 3000
+  const progressDuration = 900
   progressInterval = setInterval(() => {
     const elapsed = Date.now() - startTime
     const pct = Math.min(elapsed / progressDuration, 1)
     progress.value = Math.round(pct * 99)
     if (pct >= 1) clearInterval(progressInterval)
-  }, 25)
+  }, 20)
 
   statusInterval = setInterval(() => {
     statusIndex.value = (statusIndex.value + 1) % statusMessages.length
-  }, 600)
+  }, 250)
 
   timer = setTimeout(() => {
     progress.value = 100
-    setTimeout(() => emit('loaded'), 300)
-  }, 3200)
+    sessionStorage.setItem('sv_initialized', 'true')
+    setTimeout(() => emit('loaded'), 150)
+  }, 1000)
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
   if (timer) clearTimeout(timer)
   if (progressInterval) clearInterval(progressInterval)
   if (statusInterval) clearInterval(statusInterval)
@@ -137,6 +162,16 @@ onBeforeUnmount(() => {
       </div>
 
     </div>
+
+    <!-- Skip Action Button -->
+    <button
+      @click="skipLoading"
+      class="absolute bottom-6 right-6 z-20 px-3 py-1.5 bg-[#111113]/90 hover:bg-[#750d37] border border-[#27272a] hover:border-white text-[10px] font-mono text-[#a0a0a4] hover:text-white transition-all cursor-pointer flex items-center gap-1.5 shadow-lg"
+      title="Skip boot sequence"
+    >
+      <span>SKIP INIT</span>
+      <span class="text-[9px] opacity-80 border border-[#444] px-1 py-0.5 rounded font-sans">ESC</span>
+    </button>
 
     <svg class="absolute w-0 h-0 pointer-events-none opacity-0" aria-hidden="true">
       <defs>

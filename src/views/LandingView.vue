@@ -5,26 +5,12 @@ import { useRoute, useRouter } from 'vue-router'
 import HeaderNav from '../components/HeaderNav.vue'
 import HeroSection from '../components/HeroSection.vue'
 import CoreSummarySection from '../components/CoreSummarySection.vue'
-import CostOfDoingNothing from '../components/CostOfDoingNothing.vue'
-import ProblemSection from '../components/ProblemSection.vue'
-import FactsSection from '../components/FactsSection.vue'
-import ArchitectureSection from '../components/ArchitectureSection.vue'
-import ShadowWatchFeeds from '../components/ShadowWatchFeeds.vue'
 import LogicLockSection from '../components/LogicLockSection.vue'
-import ScenariosSection from '../components/ScenariosSection.vue'
 import ContactCtaSection from '../components/ContactCtaSection.vue'
-import ContactBar from '../components/ContactBar.vue'
 import FooterSection from '../components/FooterSection.vue'
 import IndustrialToast from '../components/IndustrialToast.vue'
 
-import { useCameraStore } from '../stores/cameraStore'
-
-import { useAuthStore } from '../stores/authStore'
-
-// Lazy-loaded Async Modals for Code Splitting & Performance
-const CameraInspectionModal = defineAsyncComponent(() => import('../components/CameraInspectionModal.vue'))
-const VideoSearchModal = defineAsyncComponent(() => import('../components/VideoSearchModal.vue'))
-const UseCaseImpactModal = defineAsyncComponent(() => import('../components/UseCaseImpactModal.vue'))
+// Lazy-loaded Modals
 const PrivacyPolicyModal = defineAsyncComponent(() => import('../components/PrivacyPolicyModal.vue'))
 const TermsModal = defineAsyncComponent(() => import('../components/TermsModal.vue'))
 const DpdpPortalModal = defineAsyncComponent(() => import('../components/DpdpPortalModal.vue'))
@@ -33,14 +19,9 @@ const ScalabilityModal = defineAsyncComponent(() => import('../components/Scalab
 
 const route = useRoute()
 const router = useRouter()
-const cameraStore = useCameraStore()
-const authStore = useAuthStore()
 
 // Modal Active States
 const showSignInModal = ref(false)
-const showVideoSearchModal = ref(false)
-const showImpactModal = ref(false)
-const activeUseCase = ref<any>(null)
 const showPrivacyModal = ref(false)
 const showTermsModal = ref(false)
 const showDpdpPortalModal = ref(false)
@@ -82,11 +63,6 @@ function handleCloseScalability() {
   }
 }
 
-function handleOpenImpact(uc: any) {
-  activeUseCase.value = uc
-  showImpactModal.value = true
-}
-
 onMounted(() => {
   if (route.query.showLogin === 'true') {
     isPresentationAuthMode.value = false
@@ -103,45 +79,17 @@ onMounted(() => {
       @openSignIn="handleOpenSiteSignIn"
     />
 
-    <!-- Hero Section with Realtime Terminal -->
-    <HeroSection
-      @openVideoSearch="showVideoSearchModal = true"
-    />
+    <!-- Hero Section with Live Product Console -->
+    <HeroSection />
 
-    <!-- Problem, Solution, & Core USPs Summary Section -->
-    <CoreSummarySection
-      @openVideoSearch="showVideoSearchModal = true"
-      @openImpactModal="handleOpenImpact"
-    />
+    <!-- Two Flagship Products: ShadowWatch & ShadowHOps + ShadowVision AI -->
+    <CoreSummarySection />
 
-    <!-- Problem & Critical Scenarios -->
-    <ProblemSection
-      @openVideoSearch="showVideoSearchModal = true"
-      @openImpactModal="handleOpenImpact"
-    />
-
-    <!-- Human vs Vision AI Facts & Metrics -->
-    <FactsSection />
-
-    <!-- The purchase case, on the buyer's own numbers -->
-    <CostOfDoingNothing />
-
-    <!-- 3-Layer Ecosystem Architecture -->
-    <ArchitectureSection />
-
-    <!-- ShadowWatch Section -->
-    <ShadowWatchFeeds />
-
-    <!-- Integrations with the systems already in the building -->
+    <!-- Cross-System Integrations (Biometric, HRMS, HVAC, ERP) -->
     <LogicLockSection />
-
-    <!-- Visitor Risk Watchlist & Vision AI Agent Specifications -->
-    <ScenariosSection />
 
     <!-- Enterprise Deployment Call to Action -->
     <ContactCtaSection />
-
-    <ContactBar />
 
     <!-- Footer with Credits & Legal Links -->
     <FooterSection
@@ -156,24 +104,6 @@ onMounted(() => {
       v-if="showSignInModal"
       :isPresentationOnly="isPresentationAuthMode"
       @close="showSignInModal = false"
-    />
-
-    <CameraInspectionModal
-      v-if="cameraStore.activeModalCam"
-      :camera="cameraStore.activeModalCam"
-      @close="cameraStore.selectCameraForInspection(null)"
-    />
-
-    <VideoSearchModal
-      v-if="showVideoSearchModal"
-      @close="showVideoSearchModal = false"
-    />
-
-    <UseCaseImpactModal
-      v-if="showImpactModal && activeUseCase"
-      :useCase="activeUseCase"
-      @close="showImpactModal = false"
-      @openVideoSearch="showVideoSearchModal = true"
     />
 
     <PrivacyPolicyModal

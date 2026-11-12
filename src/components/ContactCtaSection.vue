@@ -8,10 +8,10 @@ import { FOUNDER_EMAIL, MAIL_HREF, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '../ut
       <div class="section-tag justify-center text-xs sm:text-sm font-bold">// DEPLOYMENT READY</div>
       <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.1]">
         READY TO DEPLOY YOUR<br/>
-        <span style="color: #750d37">SOVEREIGN PRIVATE CLOUD?</span>
+        <span style="color: #750d37">ON-PREMISE PHYSICAL AI MICRO CLOUD?</span>
       </h2>
-      <p class="text-[#c8c8cc] text-sm sm:text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
-        Own your data. Protect your premises. Eliminate human surveillance errors with 24×7×365 vision AI agents.
+      <p class="text-[#c8c8cc] text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Protect enterprise server vaults and hospital surgical suites. Eliminate human surveillance latency and multi-crore compliance liabilities with autonomous physical AI agents running 100% locally on your facility hardware.
       </p>
 
       <!-- Two direct lines to the founder: WhatsApp and email. Each shows exactly where it goes. -->

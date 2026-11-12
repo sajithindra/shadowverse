@@ -18,6 +18,13 @@ const router = createRouter({
       meta: { requiresAuth: true, title: 'Shadowverse — Security Control Console' },
     },
     {
+      path: '/dpdp',
+      name: 'dpdp',
+      alias: '/dpdp-act',
+      component: () => import('../views/DpdpActView.vue'),
+      meta: { title: 'Shadowverse — Digital Personal Data Protection Act, 2023 Hub' },
+    },
+    {
       path: '/dpdp-portal',
       name: 'dpdp-portal',
       component: () => import('../views/DpdpPortalView.vue'),
@@ -28,6 +35,14 @@ const router = createRouter({
       name: 'shadowwatch',
       component: () => import('../views/ShadowWatchView.vue'),
       meta: { title: 'Shadowverse — ShadowWatch Surveillance & Compliance Platform' },
+    },
+    {
+      path: '/shadowhops',
+      name: 'shadowhops',
+      component: () => import('../views/ShadowHopsView.vue'),
+      meta: {
+        title: 'Shadowverse — ShadowHOps Healthcare Operations & Accreditation Surveillance',
+      },
     },
     {
       path: '/scalability/:slide?',

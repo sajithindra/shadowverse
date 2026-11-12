@@ -12,14 +12,14 @@ const authStore = useAuthStore()
 
 const scrolled = ref(false)
 
-/** Nav destinations. The accent is the existing per-section colour. */
+/** Nav destinations for the flagship products and platform. */
 const navLinks = [
-  { id: 'problem', label: '// PROBLEM', accent: '#750d37' },
-  { id: 'facts', label: '// HUMAN VS AI', accent: '#3d8b5e' },
-  { id: 'architecture', label: '// ECOSYSTEM', accent: '#4a7ebb' },
-  { id: 'shadowwatch', label: '// SHADOWWATCH', accent: '#750d37', to: '/shadowwatch' },
-  { id: 'logiclock', label: '// INTEGRATIONS', accent: '#4a7ebb' },
-  { id: 'scenarios', label: '// AI SAFETY', accent: '#3d8b5e' },
+  { id: 'shadowwatch', label: 'SHADOWWATCH', accent: '#750d37', to: '/shadowwatch' },
+  { id: 'shadowhops', label: 'SHADOWHOPS', accent: '#3d8b5e', to: '/shadowhops' },
+  { id: 'products-suite', label: 'PRODUCTS', accent: '#750d37' },
+  { id: 'logiclock', label: 'INTEGRATIONS', accent: '#4a7ebb' },
+  { id: 'dpdp-act', label: 'DPDP ACT 2023', accent: '#750d37', to: '/dpdp' },
+  { id: 'dpdp-portal', label: 'DPDP PRIVACY', accent: '#3d8b5e', to: '/dpdp-portal' },
 ]
 
 /** Section currently under the header, for the nav's you-are-here state. */
@@ -71,6 +71,30 @@ function handleNav(dest: string) {
     }
     return
   }
+  if (dest === '/shadowhops' || dest === '/#shadowhops') {
+    if (route.path !== '/shadowhops') {
+      router.push('/shadowhops')
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
+  if (dest === '/dpdp' || dest === '/dpdp-act' || dest === '/#dpdp-act' || dest === '/#dpdp') {
+    if (route.path !== '/dpdp') {
+      router.push('/dpdp')
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
+  if (dest === '/dpdp-portal' || dest === '/#dpdp-portal') {
+    if (route.path !== '/dpdp-portal') {
+      router.push('/dpdp-portal')
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
 
   const sectionId = dest.replace('/#', '').replace('#', '')
   if (route.path === '/' || route.path === '') {
@@ -84,7 +108,7 @@ function handleNav(dest: string) {
 }
 
 function isLinkActive(link: (typeof navLinks)[number]) {
-  if (link.to && route.path === link.to) return true
+  if (link.to && (route.path === link.to || (link.to === '/dpdp' && route.path === '/dpdp-act'))) return true
   if (route.path === '/' && activeSection.value === link.id && !link.to) return true
   return false
 }
@@ -108,9 +132,6 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
-  // You-are-here state. The root margin discounts the fixed header at the top
-  // and most of the viewport at the bottom, so a section becomes "current" as
-  // it reaches the top of the readable area rather than when it first appears.
   sectionObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -156,7 +177,7 @@ onBeforeUnmount(() => {
     <div
       class="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0"
       @click="router.push('/')"
-      title="ShadowVerse Sovereign Cloud"
+      title="Shadowverse Sovereign Vision AI Platform"
     >
       <div class="relative flex items-center justify-center shrink-0">
         <svg class="absolute w-0 h-0 pointer-events-none opacity-0" aria-hidden="true">
@@ -174,41 +195,37 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="flex flex-col shrink-0">
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-2">
           <span
             class="font-black tracking-[2px] sm:tracking-[4px] text-sm sm:text-base text-white uppercase leading-none group-hover:text-[#e8e8ea] transition-colors whitespace-nowrap shrink-0"
           >
             SHADOWVERSE
           </span>
-          <span
-            class="px-1.5 py-0.5 bg-[#750d37]/20 border border-[#750d37] text-[8px] font-mono text-[#9a1a4e] tracking-widest font-bold hidden md:inline-block shadow-sm shrink-0"
-          >
-            SOVEREIGN CLOUD
-          </span>
         </div>
         <span
-          class="text-[8px] md:text-[9px] font-mono text-[#88888c] tracking-[1.5px] uppercase mt-0.5 hidden md:block"
+          class="text-[8px] md:text-[9px] font-mono text-[#88888c] tracking-[1.5px] uppercase mt-0.5 hidden sm:block"
         >
-          SMART PRIVATE VISION AI
+          SOVEREIGN VISION AI
         </span>
       </div>
     </div>
 
     <!-- Desktop Navigation Links -->
     <nav
-      class="hidden xl:flex items-center gap-4 2xl:gap-7 whitespace-nowrap font-mono text-[11px] tracking-[1.5px] uppercase"
+      class="hidden xl:flex items-center gap-5 2xl:gap-8 whitespace-nowrap font-mono text-[11px] tracking-[1.5px] uppercase"
     >
       <a
         v-for="link in navLinks"
         :key="link.id"
         :href="link.to || `/#${link.id}`"
         @click.prevent="handleNav(link.to || `/#${link.id}`)"
-        class="pb-1 border-b-2 transition-[color,border-color] duration-200 cursor-pointer"
+        class="pb-1 border-b-2 transition-[color,border-color] duration-200 cursor-pointer font-bold"
         :class="isLinkActive(link) ? 'text-white' : 'text-[#a0a0a4] hover:text-white'"
         :style="{ borderBottomColor: isLinkActive(link) ? link.accent : 'transparent' }"
         :aria-current="isLinkActive(link) ? 'true' : undefined"
-        >{{ link.label }}</a
       >
+        {{ link.label }}
+      </a>
     </nav>
 
     <!-- Action Buttons & Mobile Hamburger Button -->
@@ -217,17 +234,16 @@ onBeforeUnmount(() => {
       <template v-if="authStore.isAuthenticated">
         <button
           @click="handlePresentation"
-          class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#750d37]/15 border border-[#750d37] font-mono text-[9px] text-[#9a1a4e] font-bold cursor-pointer hover:bg-[#750d37] hover:text-white transition-[background-color,color] duration-200 shadow-sm"
+          class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#750d37]/15 border border-[#750d37] font-mono text-[9px] text-white font-bold cursor-pointer hover:bg-[#750d37] transition-[background-color,color] duration-200 shadow-sm"
         >
           <span class="material-symbols-outlined text-xs">visibility</span>
-          <span>PRESENTATION</span>
+          <span>SCALABILITY</span>
         </button>
 
         <button
           @click="handleDashboard"
-          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-[#3d8b5e]/20 border border-[#3d8b5e] hover:bg-[#3d8b5e] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest transition-[background-color,transform] duration-200 shadow-md active:scale-95 cursor-pointer min-h-[36px]"
+          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-[#3d8b5e] border border-[#3d8b5e] hover:bg-[#2f6e4a] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest transition-all duration-200 shadow-md cursor-pointer min-h-[36px]"
         >
-          <span class="live-dot"></span>
           <span>DASHBOARD</span>
         </button>
       </template>
@@ -235,9 +251,9 @@ onBeforeUnmount(() => {
       <button
         v-else
         @click="handleSignIn"
-        class="hidden sm:flex px-3 py-1.5 md:px-5 md:py-2 bg-[#750d37]/20 border border-[#750d37] hover:bg-[#750d37] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest transition-[background-color,transform] duration-200 shadow-md active:scale-95 cursor-pointer items-center justify-center min-h-[36px]"
+        class="hidden sm:flex px-3 py-1.5 md:px-5 md:py-2 bg-[#750d37] border border-[#750d37] hover:bg-[#9a1a4e] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest transition-all duration-200 shadow-md cursor-pointer items-center justify-center min-h-[36px]"
       >
-        SIGN IN
+        OPERATOR LOGIN
       </button>
 
       <!-- Touch-Friendly Mobile Menu Toggle Button -->
@@ -246,9 +262,7 @@ onBeforeUnmount(() => {
         class="xl:hidden p-2 text-white border border-[#1e1e20] bg-[#111113] hover:border-[#750d37] transition-[border-color,transform] duration-200 cursor-pointer focus:outline-none flex items-center justify-center min-w-[38px] min-h-[38px] active:scale-95"
         aria-label="Toggle Navigation Menu"
       >
-        <span v-if="!mobileMenuOpen" class="material-symbols-outlined text-xl text-white"
-          >menu</span
-        >
+        <span v-if="!mobileMenuOpen" class="material-symbols-outlined text-xl text-white">menu</span>
         <span v-else class="material-symbols-outlined text-xl text-[#750d37]">close</span>
       </button>
     </div>
@@ -280,68 +294,68 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="mobileMenuOpen"
-        class="xl:hidden absolute top-full left-0 right-0 z-50 bg-[#0a0a0c] border-b border-[#750d37]/40 shadow-2xl px-4 sm:px-6 py-5 flex flex-col gap-3.5 font-mono text-xs max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+        class="xl:hidden absolute top-full left-0 right-0 z-50 bg-[#0a0a0c] border-b border-[#750d37]/40 shadow-2xl px-4 sm:px-6 py-5 flex flex-col gap-3 font-mono text-xs max-h-[calc(100vh-4.5rem)] overflow-y-auto"
       >
         <div class="flex items-center justify-between pb-2.5 border-b border-[#1e1e20]">
-          <span class="text-[10px] text-[#750d37] font-bold tracking-widest"
-            >// NAVIGATION MENU</span
-          >
-          <span
-            class="text-[9px] text-[#3d8b5e] bg-[#3d8b5e]/10 px-2 py-0.5 border border-[#3d8b5e]/30 font-bold"
-            >100% PRIVATE LOCAL SERVER</span
-          >
+          <span class="text-[10px] text-[#750d37] font-bold tracking-widest">
+            PLATFORM NAVIGATION
+          </span>
+          <span class="text-[10px] text-[#88888c]">
+            SHADOWVERSE
+          </span>
         </div>
 
         <nav class="flex flex-col gap-2 uppercase tracking-wider">
           <a
-            @click="handleNav('/#problem')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#750d37] transition-all flex items-center justify-between cursor-pointer active:bg-[#750d37]/10"
-          >
-            <span class="font-bold">// 01. PROBLEM</span>
-            <span class="text-[10px] text-[#88888c]">BLINDSPOTS</span>
-          </a>
-
-          <a
-            @click="handleNav('/#facts')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#3d8b5e] transition-all flex items-center justify-between cursor-pointer active:bg-[#3d8b5e]/10"
-          >
-            <span class="font-bold">// 02. HUMAN VS AI</span>
-            <span class="text-[10px] text-[#3d8b5e]">98.4% ACCURACY</span>
-          </a>
-
-          <a
-            @click="handleNav('/#architecture')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#4a7ebb] transition-all flex items-center justify-between cursor-pointer active:bg-[#4a7ebb]/10"
-          >
-            <span class="font-bold">// 03. ECOSYSTEM</span>
-            <span class="text-[10px] text-[#88888c]">3 LAYERS</span>
-          </a>
-
-          <a
             @click="handleNav('/shadowwatch')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#750d37] transition-all flex items-center justify-between cursor-pointer active:bg-[#750d37]/10"
-            :class="{
-              '!border-[#750d37] !text-white bg-[#750d37]/15': route.path === '/shadowwatch',
-            }"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#750d37] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#750d37] !text-white bg-[#750d37]/15': route.path === '/shadowwatch' }"
           >
-            <span class="font-bold">// 04. SHADOWWATCH</span>
-            <span class="text-[10px] text-[#750d37]">SURVEILLANCE & COMPLIANCE</span>
+            <span class="font-bold">SHADOWWATCH</span>
+            <span class="text-[10px] text-[#750d37]">ENTERPRISE & THEFT</span>
+          </a>
+
+          <a
+            @click="handleNav('/shadowhops')"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#3d8b5e] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#3d8b5e] !text-white bg-[#3d8b5e]/15': route.path === '/shadowhops' }"
+          >
+            <span class="font-bold">SHADOWHOPS</span>
+            <span class="text-[10px] text-[#3d8b5e]">HEALTHCARE & NABH</span>
+          </a>
+
+          <a
+            @click="handleNav('/#products-suite')"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#750d37] transition-all flex items-center justify-between cursor-pointer"
+          >
+            <span class="font-bold">PRODUCTS</span>
+            <span class="text-[10px] text-[#88888c]">OVERVIEW</span>
           </a>
 
           <a
             @click="handleNav('/#logiclock')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#4a7ebb] transition-all flex items-center justify-between cursor-pointer active:bg-[#4a7ebb]/10"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#4a7ebb] transition-all flex items-center justify-between cursor-pointer"
           >
-            <span class="font-bold">// 05. INTEGRATIONS</span>
-            <span class="text-[10px] text-[#4a7ebb]">CONNECTS TO YOUR SYSTEMS</span>
+            <span class="font-bold">INTEGRATIONS</span>
+            <span class="text-[10px] text-[#4a7ebb]">BIOMETRIC · HRMS · HVAC</span>
           </a>
 
           <a
-            @click="handleNav('/#scenarios')"
-            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#3d8b5e] transition-all flex items-center justify-between cursor-pointer active:bg-[#3d8b5e]/10"
+            @click="handleNav('/dpdp')"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#750d37] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#750d37] !text-white bg-[#750d37]/15': route.path === '/dpdp' || route.path === '/dpdp-act' }"
           >
-            <span class="font-bold">// 06. AI SAFETY</span>
-            <span class="text-[10px] text-[#3d8b5e]">24x7 ACTIVE</span>
+            <span class="font-bold">DPDP ACT 2023</span>
+            <span class="text-[10px] text-[#750d37]">HOSPITAL HUB & STATUTE</span>
+          </a>
+
+          <a
+            @click="handleNav('/dpdp-portal')"
+            class="p-3 bg-[#111113] border border-[#1e1e20] text-[#c8c8cc] hover:text-white hover:border-[#3d8b5e] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#3d8b5e] !text-white bg-[#3d8b5e]/15': route.path === '/dpdp-portal' }"
+          >
+            <span class="font-bold">DPDP PRIVACY</span>
+            <span class="text-[10px] text-[#3d8b5e]">COMPLIANCE PORTAL</span>
           </a>
         </nav>
 
@@ -364,21 +378,14 @@ onBeforeUnmount(() => {
               @click="handlePresentation"
               class="industrial-btn industrial-btn-outline w-full py-2.5 text-center text-xs font-bold border-[#750d37] text-white cursor-pointer"
             >
-              SCALABILITY
+              SCALABILITY ARCHITECTURE
             </button>
           </template>
-
-          <button
-            @click="emit('openDpdpPortal'); closeMobileMenu()"
-            class="industrial-btn industrial-btn-outline w-full py-2.5 text-center text-[10px] border-[#1e1e20] text-[#88888c] cursor-pointer"
-          >
-            DPDP DATA PROTECTION PORTAL
-          </button>
         </div>
       </div>
     </transition>
-    <!-- Reading progress. A long single-page site gives no other sense of how
-         much is left; this is a 2px rule, not a decoration. -->
+
+    <!-- Reading progress rule -->
     <div class="absolute left-0 right-0 bottom-0 h-0.5 bg-transparent" aria-hidden="true">
       <div
         class="h-full bg-[#750d37] transition-[width] duration-150 ease-out"
@@ -387,7 +394,7 @@ onBeforeUnmount(() => {
     </div>
   </header>
 
-  <!-- Back to top. The page runs to roughly nine screens. -->
+  <!-- Back to top -->
   <button
     v-show="showBackToTop"
     @click="scrollToTop"

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const emit = defineEmits(['openVideoSearch'])
-
 // Brand Selector State
 const selectedBrand = ref('Hikvision')
 const cameraBrands = [
@@ -204,13 +202,10 @@ const watchdogs = [
     </div>
 
     <!-- Bottom Interactive Trigger Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#1e1e20] font-mono text-xs">
+    <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#1e1e20] font-mono text-xs">
       <div class="text-[#a0a0a4] text-center sm:text-left">
         <strong>RESULT:</strong> Seamless compatibility with {{ selectedBrand }} + 100% private local storage.
       </div>
-      <button @click="emit('openVideoSearch')" class="industrial-btn industrial-btn-primary py-2 px-4 text-xs font-bold uppercase cursor-pointer">
-        TEST LIVE VIDEO SEARCH DEMO
-      </button>
     </div>
   </div>
 </template>

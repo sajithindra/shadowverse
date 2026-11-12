@@ -89,11 +89,20 @@ const emit = defineEmits(['openPrivacy', 'openTerms', 'openDpdpPortal', 'openSca
               </router-link>
             </li>
             <li>
+              <router-link
+                to="/shadowhops"
+                class="text-[#a0a0a4] hover:text-white transition-colors flex items-center gap-1.5 py-1.5 -my-0.5"
+              >
+                <span class="text-[#3d8b5e] font-bold">05.</span>
+                <span>SHADOWHOPS (HEALTHCARE OPS)</span>
+              </router-link>
+            </li>
+            <li>
               <a
                 href="/#logiclock"
                 class="text-[#a0a0a4] hover:text-white transition-colors flex items-center gap-1.5 py-1.5 -my-0.5"
               >
-                <span class="text-[#4a7ebb] font-bold">05.</span>
+                <span class="text-[#4a7ebb] font-bold">06.</span>
                 <span>INTEGRATIONS</span>
               </a>
             </li>
@@ -102,7 +111,7 @@ const emit = defineEmits(['openPrivacy', 'openTerms', 'openDpdpPortal', 'openSca
                 href="/#scenarios"
                 class="text-[#a0a0a4] hover:text-white transition-colors flex items-center gap-1.5 py-1.5 -my-0.5"
               >
-                <span class="text-[#3d8b5e] font-bold">06.</span>
+                <span class="text-[#3d8b5e] font-bold">07.</span>
                 <span>SHADOWVISION AI AGENTS</span>
               </a>
             </li>
@@ -112,7 +121,7 @@ const emit = defineEmits(['openPrivacy', 'openTerms', 'openDpdpPortal', 'openSca
                 @click.prevent="emit('openScalability')"
                 class="text-[#e02870] hover:text-white transition-colors flex items-center gap-1.5 font-bold py-1.5 -my-0.5"
               >
-                <span class="text-[#e02870] font-bold">07.</span>
+                <span class="text-[#e02870] font-bold">08.</span>
                 <span>SCALABILITY</span>
               </a>
             </li>
@@ -156,6 +165,17 @@ const emit = defineEmits(['openPrivacy', 'openTerms', 'openDpdpPortal', 'openSca
               <div class="font-bold text-white uppercase">TERMS & CONDITIONS</div>
               <div class="text-[9px] text-[#88888c] mt-0.5">OPERATOR SYSTEM LICENSE</div>
             </button>
+
+            <router-link
+              to="/dpdp"
+              class="w-full text-left p-2 bg-[#750d37]/15 border border-[#750d37] text-white hover:bg-[#750d37]/30 transition-[background-color,border-color] duration-200 ease-out block font-mono text-[11px] cursor-pointer"
+            >
+              <div class="font-bold text-white uppercase flex items-center justify-between">
+                <span>DPDP ACT 2023 HUB</span>
+                <span class="text-[9px] text-[#3d8b5e]">NEW</span>
+              </div>
+              <div class="text-[9px] text-[#c8c8cc] mt-0.5">STATUTE & HOSPITAL GUIDE (44 SEC)</div>
+            </router-link>
 
             <button
               @click="emit('openDpdpPortal')"

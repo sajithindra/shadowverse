@@ -18,7 +18,7 @@ const props = defineProps<{
   useCase: UseCaseData
 }>()
 
-const emit = defineEmits(['close', 'openVideoSearch'])
+const emit = defineEmits(['close'])
 
 function handleKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') {
@@ -120,19 +120,10 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
-        <button
-          @click="emit('openVideoSearch'); emit('close')"
-          class="industrial-btn industrial-btn-primary w-full text-xs py-2.5 text-center flex items-center justify-center gap-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <span>TRY AI VIDEO ATTRIBUTE SEARCH DEMO</span>
-        </button>
+      <div class="flex items-center justify-end pt-2">
         <button
           @click="emit('close')"
-          class="industrial-btn industrial-btn-outline w-full sm:w-auto text-xs py-2.5"
+          class="industrial-btn industrial-btn-outline w-full sm:w-auto text-xs py-2.5 px-6"
         >
           CLOSE
         </button>
