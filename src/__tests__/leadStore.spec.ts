@@ -1,0 +1,219 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+import { mount, flushPromises } from '@vue/test-utils'
+import { useLeadStore, areProductsCompatible, getMissingProductDependencies } from '../stores/leadStore'
+import { normalizePhone } from '../utils/validators'
+import LeadModal from '../components/LeadModal.vue'
+
+vi.mock('../firebase', () => ({
+  auth: {
+    currentUser: null,
+    authStateReady: () => Promise.resolve(),
+  },
+  db: {},
+  googleProvider: {},
+  analytics: null,
+}))
+
+vi.mock('firebase/auth', () => ({
+  onAuthStateChanged: vi.fn(),
+  signOut: vi.fn(() => Promise.resolve()),
+}))
+
+let nextLeadId = 1
+vi.mock('firebase/firestore', () => ({
+  collection: vi.fn(),
+  addDoc: vi.fn(() => Promise.resolve({ id: 'lead-firestore-' + nextLeadId++ })),
+  doc: vi.fn(),
+  getDoc: vi.fn(() => Promise.resolve({ exists: () => false })),
+  getDocs: vi.fn(() => Promise.resolve({ empty: true, docs: [] })),
+  setDoc: vi.fn(() => Promise.resolve()),
+  updateDoc: vi.fn(() => Promise.resolve()),
+  deleteDoc: vi.fn(() => Promise.resolve()),
+  onSnapshot: vi.fn(() => vi.fn()),
+  query: vi.fn(),
+  orderBy: vi.fn(),
+  where: vi.fn(),
+  limit: vi.fn(),
+}))
+
+describe('leadStore & LeadModal', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('starts with empty leads (no dummy data)', () => {
+    const store = useLeadStore()
+    expect(store.leads).toEqual([])
+    expect(store.totalLeads).toBe(0)
+    expect(store.totalPipelineValue).toBe('₹0')
+  })
+
+  it('creates a lead with optional email and updates its status', async () => {
+    const store = useLeadStore()
+
+    await store.addLead({
+      company: 'Acme Security Pvt Ltd',
+      name: 'Ravi Kumar',
+      phone: '+91 98765 43210',
+      email: '',
+      domain: 'Enterprise Security',
+      source: 'Founder / Co-Founder Console',
+      budget: '₹15,00,000',
+      status: 'NEW',
+      intentScore: 85,
+      notes: 'Initial call scheduled',
+      assignedAgent: 'Founder',
+      createdBy: 'founder@shadowverse.in',
+      createdByRole: 'FOUNDER',
+    })
+
+    expect(store.leads.length).toBe(1)
+    expect(store.leads[0]?.company).toBe('Acme Security Pvt Ltd')
+    expect(store.leads[0]?.name).toBe('Ravi Kumar')
+    expect(store.leads[0]?.phone).toBe('+91 98765 43210')
+    expect(store.leads[0]?.email).toBe('')
+    expect(store.leads[0]?.status).toBe('NEW')
+
+    await store.updateLeadStatus(store.leads[0]!.id, 'QUALIFIED')
+    expect(store.leads[0]?.status).toBe('QUALIFIED')
+  })
+
+  it('validates required company, person of contact, phone, and optional email in two-step LeadModal', async () => {
+    const store = useLeadStore()
+    const wrapper = mount(LeadModal)
+
+    // Step 1: Submit empty -> should show errors for company, name, phone; NOT email
+    await wrapper.find('button.industrial-btn-primary').trigger('click')
+    expect(wrapper.find('#company-err').exists()).toBe(true)
+    expect(wrapper.find('#name-err').exists()).toBe(true)
+    expect(wrapper.find('#phone-err').exists()).toBe(true)
+    expect(wrapper.find('#email-err').exists()).toBe(false)
+    expect(store.leads.length).toBe(0)
+
+    // Fill required fields + invalid email -> should fail email validation
+    await wrapper.find('#lead-company-input').setValue('Apex Corp')
+    await wrapper.find('#lead-name-input').setValue('Sita Devi')
+    await wrapper.find('#lead-phone-input').setValue('+91 98111 22334')
+    await wrapper.find('#lead-email-input').setValue('not-an-email')
+    await wrapper.find('button.industrial-btn-primary').trigger('click')
+    expect(wrapper.find('#email-err').exists()).toBe(true)
+    expect(store.leads.length).toBe(0)
+
+    // Clear optional email -> advance to Step 2 (Product & Pipeline), then save
+    await wrapper.find('#lead-email-input').setValue('')
+    await wrapper.find('button.industrial-btn-primary').trigger('click')
+    expect(wrapper.text()).toContain('INTERESTED PRODUCTS')
+
+    await wrapper.find('button.industrial-btn-primary').trigger('click')
+    await flushPromises()
+    expect(store.leads.length).toBe(1)
+    expect(store.leads[0]?.company).toBe('Apex Corp')
+    expect(store.leads[0]?.email).toBe('')
+    expect(store.leads[0]?.products).toEqual(['ShadowVerse'])
+
+    wrapper.unmount()
+  })
+
+  it('enforces product dependency rules (ShadowWatch/ShadowHOps require ShadowVerse; ShadowVision AI requires both ShadowVerse & ShadowWatch)', () => {
+    expect(areProductsCompatible(['ShadowVerse'])).toBe(true)
+    expect(areProductsCompatible(['ShadowVerse', 'ShadowWatch'])).toBe(true)
+    expect(areProductsCompatible(['ShadowVerse', 'ShadowHOps'])).toBe(true)
+    expect(areProductsCompatible(['ShadowVerse', 'ShadowWatch', 'ShadowVision AI'])).toBe(true)
+    expect(areProductsCompatible(['ShadowVerse', 'ShadowVision AI'])).toBe(false)
+    expect(areProductsCompatible(['ShadowWatch', 'ShadowVision AI'])).toBe(false)
+    expect(areProductsCompatible(['ShadowWatch'])).toBe(false)
+    expect(areProductsCompatible(['ShadowHOps'])).toBe(false)
+    expect(areProductsCompatible(['ShadowVision AI'])).toBe(false)
+    expect(getMissingProductDependencies(['ShadowWatch', 'ShadowHOps'])).toHaveLength(2)
+  })
+
+  it('normalizes phone numbers consistently for customer work matching', () => {
+    expect(normalizePhone('+91 98765 43210')).toBe('9876543210')
+    expect(normalizePhone('98765-43210')).toBe('9876543210')
+    expect(normalizePhone('9876543210')).toBe('9876543210')
+  })
+
+  it('records audit trail entries for CREATED, MODIFIED, and DELETED with actor and timestamp', async () => {
+    const store = useLeadStore()
+    const founder = { email: 'sajith@shadowverse.in', name: 'Sajithindra', role: 'FOUNDER' }
+    const coFounder = { email: 'cofounder@shadowverse.in', name: 'Arun', role: 'CO_FOUNDER' }
+
+    await store.addLead(
+      {
+        company: 'Shield Tech',
+        name: 'Meera',
+        phone: '+91 99887 76655',
+        email: '',
+        domain: 'Security',
+        source: 'Founder Console',
+        budget: '₹10,00,000',
+        status: 'NEW',
+        intentScore: 80,
+        notes: '',
+        assignedAgent: 'Sajithindra',
+      },
+      founder
+    )
+
+    const leadId = store.leads[0]!.id
+    await store.updateLeadStatus(leadId, 'CONTACTED', coFounder)
+    await store.deleteLead(leadId, founder)
+
+    expect(store.leads.length).toBe(0)
+    expect(store.auditLogs.length).toBe(3)
+
+    // Newest first (unshift)
+    expect(store.auditLogs[0]?.action).toBe('DELETED')
+    expect(store.auditLogs[0]?.actorEmail).toBe('sajith@shadowverse.in')
+    expect(store.auditLogs[0]?.timestamp).toBeTruthy()
+
+    expect(store.auditLogs[1]?.action).toBe('MODIFIED')
+    expect(store.auditLogs[1]?.actorEmail).toBe('cofounder@shadowverse.in')
+    expect(store.auditLogs[1]?.details).toContain('NEW → CONTACTED')
+
+    expect(store.auditLogs[2]?.action).toBe('CREATED')
+    expect(store.auditLogs[2]?.actorEmail).toBe('sajith@shadowverse.in')
+    expect(store.auditLogs[2]?.actorRole).toBe('FOUNDER')
+  })
+
+  it('prevents duplicate leads for the same phone number and skips no-op status updates', async () => {
+    const store = useLeadStore()
+    await store.addLead({
+      company: 'Alpha Corp',
+      name: 'Kiran',
+      phone: '+91 90000 11111',
+      email: '',
+      domain: 'Security',
+      source: 'Founder Console',
+      budget: '',
+      status: 'NEW',
+      intentScore: 80,
+      notes: '',
+      assignedAgent: 'Sajithindra',
+    })
+
+    await expect(
+      store.addLead({
+        company: 'Alpha Corp',
+        name: 'Kiran',
+        phone: '9000011111',
+        email: '',
+        domain: 'Security',
+        source: 'Founder Console',
+        budget: '',
+        status: 'NEW',
+        intentScore: 80,
+        notes: '',
+        assignedAgent: 'Sajithindra',
+      })
+    ).rejects.toThrow('DUPLICATE_LEAD')
+
+    expect(store.leads.length).toBe(1)
+
+    // No-op status update should not add a duplicate audit log
+    const beforeAuditCount = store.auditLogs.length
+    await store.updateLeadStatus(store.leads[0]!.id, 'NEW')
+    expect(store.auditLogs.length).toBe(beforeAuditCount)
+  })
+})

@@ -22,6 +22,14 @@ export function isValidPhone(phone: string): boolean {
   return /^\+?\d{10,15}$/.test(cleaned)
 }
 
+/** Normalize phone numbers to last 10 digits (when >= 10 digits) for consistent matching. */
+export function normalizePhone(phone: string): string {
+  if (!phone) return ''
+  const digits = phone.replace(/\D/g, '')
+  if (digits.length >= 10) return digits.slice(-10)
+  return digits
+}
+
 export function isValidName(name: string): boolean {
   if (!name) return false
   return name.trim().length >= 2

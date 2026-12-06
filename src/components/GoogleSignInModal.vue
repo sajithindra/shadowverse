@@ -5,6 +5,7 @@ import { signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase
 import { auth, googleProvider } from '../firebase'
 import { useAuthStore } from '../stores/authStore'
 import { useToast } from '../composables/useToast'
+import { isValidEmail, isValidPhone } from '../utils/validators'
 
 const props = withDefaults(defineProps<{
   isPresentationOnly?: boolean
@@ -25,6 +26,8 @@ const errorMessage = ref<string | null>(null)
 
 const onboardingName = ref('')
 const onboardingPhone = ref('')
+const onboardingCompany = ref('')
+const onboardingEmail = ref('')
 const formErrors = ref<Record<string, string>>({})
 
 const consentScrolled = ref(false)
@@ -71,25 +74,8 @@ onBeforeUnmount(() => {
 async function processAuthedUser(user: any) {
   const authedEmail = (user.email || '').trim().toLowerCase()
 
-  if (!authStore.isDomainAuthorized(authedEmail)) {
-    await authStore.logUnauthorizedLogin({
-      email: authedEmail,
-      uid: user.uid,
-      displayName: user.displayName || 'External Google User',
-      reason: `Unauthorized domain login attempt using email: ${authedEmail}`
-    })
-
-    errorMessage.value = `ACCESS DENIED: Account "${authedEmail}" is not authorized. Attempt logged to sovereign security audit.`
-    showToast({
-      title: 'UNAUTHORIZED ACCESS AUDITED',
-      message: `Recorded unauthorized login attempt from ${authedEmail}.`,
-      type: 'ALERT'
-    })
-    return
-  }
-
   // If presentation mode -> skip onboarding & grant immediate access
-  authStore.setGoogleUser(
+  await authStore.setGoogleUser(
     {
       uid: user.uid,
       email: authedEmail,
@@ -110,11 +96,7 @@ async function loginWithGoogle() {
   try {
     const result = await signInWithPopup(auth, googleProvider)
     await processAuthedUser(result.user)
-  } catch (err: any) {
-    if (err.message?.includes('ACCESS DENIED') || err.message?.includes('@shadowverse.in')) {
-      errorMessage.value = err.message
-      return
-    }
+  } catch {
     // Popup blocked -> fallback to redirect sign-in
     try {
       showToast({ title: 'REDIRECTING TO GOOGLE...', message: 'Switching to secure browser redirect login...', type: 'INFO' })
@@ -144,6 +126,7 @@ async function loginWithRedirectMode() {
 function afterAuth(displayName: string) {
   if (!props.isPresentationOnly && authStore.needsOnboarding) {
     onboardingName.value = displayName
+    onboardingEmail.value = authStore.userProfile?.email || ''
     step.value = 'consent'
     consentScrolled.value = false
   } else {
@@ -162,18 +145,26 @@ function agreeToTerms() {
   step.value = 'profile'
 }
 
-function handleCompleteOnboarding() {
+async function handleCompleteOnboarding() {
   formErrors.value = {}
   if (!onboardingName.value || onboardingName.value.trim().length < 3) {
     formErrors.value.name = 'Full name must be at least 3 characters.'
   }
-  if (!onboardingPhone.value || !/^\+?[0-9\s\-]{8,15}$/.test(onboardingPhone.value.trim())) {
+  if (!onboardingPhone.value || !isValidPhone(onboardingPhone.value)) {
     formErrors.value.phone = 'Enter a valid phone number.'
+  }
+  if (onboardingEmail.value.trim() && !isValidEmail(onboardingEmail.value)) {
+    formErrors.value.email = 'Enter a valid email address.'
   }
   if (Object.keys(formErrors.value).length > 0) return
 
-  authStore.completeFirstTimeOnboarding(onboardingName.value, onboardingPhone.value)
-  showToast({ title: 'PROFILE CREATED', message: 'Welcome to ShadowVerse Commander Console.', type: 'SUCCESS' })
+  await authStore.completeFirstTimeOnboarding(
+    onboardingName.value,
+    onboardingPhone.value,
+    onboardingCompany.value,
+    onboardingEmail.value
+  )
+  showToast({ title: 'PROFILE CREATED', message: 'Welcome to ShadowVerse Customer Dashboard.', type: 'SUCCESS' })
   emit('close')
   router.push('/dashboard')
 }
@@ -182,7 +173,7 @@ const stepTitle = computed(() => {
   if (props.isPresentationOnly) return 'PRESENTATION ACCESS SIGN-IN'
   if (step.value === 'signin') return 'SIGN IN'
   if (step.value === 'consent') return 'TERMS & POLICIES'
-  return 'CREATE OPERATOR PROFILE'
+  return 'CREATE CUSTOMER PROFILE'
 })
 </script>
 
@@ -244,7 +235,7 @@ const stepTitle = computed(() => {
             Sign in with your Google account to view the CCTV presentation. Your profile details are retrieved automatically without manual form entry.
           </p>
           <p v-else>
-            Sign in with your Google account. Accounts ending with <strong class="text-white">@shadowverse.in</strong> are granted commander privileges.
+            Sign in with any Google account to access your <strong class="text-white">ShadowVerse Customer Dashboard</strong> and manage your DPDP privacy requests.
           </p>
         </div>
 
@@ -310,7 +301,7 @@ const stepTitle = computed(() => {
 
           <div class="space-y-2">
             <h4 class="text-white font-black uppercase text-xs tracking-wider">3. TERMS & CONDITIONS OF USE</h4>
-            <p>Access is restricted to authorized personnel holding an active <strong class="text-white">@shadowverse.in</strong> domain email account.</p>
+            <p>Access is provided to authenticated Google accounts under ShadowVerse organization roles (<strong class="text-white">Customer</strong>, <strong class="text-white">Co-Founder</strong>, and <strong class="text-white">Founder</strong>).</p>
           </div>
 
           <div class="border-t border-[#1e1e20] pt-4 text-center">
@@ -367,6 +358,32 @@ const stepTitle = computed(() => {
             aria-describedby="onboarding-phone-err"
           />
           <span id="onboarding-phone-err" v-if="formErrors.phone" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.phone }}</span>
+        </div>
+
+        <div>
+          <label for="onboarding-company-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">COMPANY NAME (OPTIONAL)</label>
+          <input
+            id="onboarding-company-input"
+            v-model="onboardingCompany"
+            type="text"
+            placeholder="Auto-mapped if pre-registered by ShadowVerse"
+            class="industrial-input"
+          />
+        </div>
+
+        <div>
+          <label for="onboarding-email-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">EMAIL ID (OPTIONAL)</label>
+          <input
+            id="onboarding-email-input"
+            v-model="onboardingEmail"
+            @input="formErrors.email = ''"
+            type="email"
+            placeholder="name@company.com"
+            class="industrial-input"
+            :aria-invalid="!!formErrors.email"
+            aria-describedby="onboarding-email-err"
+          />
+          <span id="onboarding-email-err" v-if="formErrors.email" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.email }}</span>
         </div>
 
         <button

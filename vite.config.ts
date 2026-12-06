@@ -22,6 +22,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (!id.includes('node_modules')) return
           if (id.includes('lottie-web')) {
             return 'lottie'
           }
@@ -34,9 +35,7 @@ export default defineConfig({
           if (id.includes('lucide')) {
             return 'icons'
           }
-          if (id.includes('node_modules')) {
-            return 'vendor'
-          }
+          return 'vendor'
         },
       },
     },
