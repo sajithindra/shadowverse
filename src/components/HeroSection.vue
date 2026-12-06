@@ -3,9 +3,7 @@ import { MAIL_HREF, WHATSAPP_HREF } from '../utils/contact'
 
 const heroVideos = [
   '/videos/sample1.mp4',
-  '/videos/sample2.mp4',
   '/videos/hero_cctv_feed.mp4',
-  '/videos/hero_cctv_feed_2.mp4',
 ]
 </script>
 

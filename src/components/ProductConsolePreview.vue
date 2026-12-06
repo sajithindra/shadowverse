@@ -81,7 +81,7 @@ const scenarios: MultiAgentScenario[] = [
     id: 'hospital-breach',
     tabName: 'HOSPITAL: OT STERILE & SHARPS BREACH',
     subLabel: 'SURGICAL SEPSIS & BMW HAZARD',
-    videoUrl: '/videos/sample2.mp4',
+    videoUrl: '/videos/hero_cctv_feed.mp4',
     threatTitle: 'OPERATION THEATRE CONTAMINATION & BIO-MEDICAL WASTE VIOLATION',
     complianceTag: 'NABH HIC.4 · BIO-MEDICAL WASTE RULES 2016 · SPCB LICENSE SUSPENSION',
     threatDescription: 'Unscrubbed orderly enters OT sterile corridor in street footwear; contaminated scalpel discarded into general waste bin.',
