@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import HeaderNav from '../components/HeaderNav.vue'
 import HeroSection from '../components/HeroSection.vue'
+import HeroVideosSection from '../components/HeroVideosSection.vue'
 import AgentCollectiveSection from '../components/AgentCollectiveSection.vue'
 import UseCasesSection from '../components/UseCasesSection.vue'
 import CoreSummarySection from '../components/CoreSummarySection.vue'
@@ -80,8 +81,11 @@ onMounted(() => {
       @openSignIn="handleOpenSiteSignIn"
     />
 
-    <!-- Hero Section with Clean Surveillance Videos -->
+    <!-- Hero Section -->
     <HeroSection />
+
+    <!-- Surveillance Video Feeds -->
+    <HeroVideosSection />
 
     <!-- Resident 24-Agent Collective, Compliance Scope & Hardware Interop -->
     <AgentCollectiveSection />
