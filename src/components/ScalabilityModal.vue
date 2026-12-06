@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="fixed inset-0 h-[100dvh] z-50 bg-[#050508] text-white select-none overflow-hidden"
+    class="fixed inset-0 h-[100dvh] z-50 bg-[#0A0A0C] text-white select-none overflow-hidden"
     @click.self="emit('close')"
     @touchstart="handleTouchStart"
     @touchend="handleTouchEnd"
@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
       <button
         v-if="currentSlide !== 0"
         @click="goToSlide(0)"
-        class="px-3 h-10 sm:h-auto sm:px-2.5 sm:py-1 bg-[#0e0e12] border border-[#27272a] hover:border-zinc-400 text-zinc-400 hover:text-white font-mono text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-lg"
+        class="px-3 h-10 sm:h-auto sm:px-2.5 sm:py-1 bg-[#0A0A0C] border border-[#34343C] hover:border-zinc-400 text-zinc-400 hover:text-white font-mono text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-lg"
         title="Return to Grid Overview [0]"
       >
         <span class="material-symbols-outlined text-lg sm:text-xs">grid_view</span>
@@ -301,7 +301,7 @@ onBeforeUnmount(() => {
 
       <button
         @click="toggleFullscreen"
-        class="w-10 h-10 sm:w-7 sm:h-7 bg-[#0e0e12] border border-[#27272a] hover:border-zinc-400 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+        class="w-10 h-10 sm:w-7 sm:h-7 bg-[#0A0A0C] border border-[#34343C] hover:border-zinc-400 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-lg"
         :title="isFullscreen ? 'Exit Fullscreen [F]' : 'Fullscreen [F]'"
       >
         <span class="material-symbols-outlined text-lg sm:text-sm">{{
@@ -311,7 +311,7 @@ onBeforeUnmount(() => {
 
       <button
         @click="emit('close')"
-        class="w-10 h-10 sm:w-7 sm:h-7 bg-[#0e0e12] border border-[#27272a] hover:border-[#e02870] hover:text-[#e02870] text-zinc-400 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+        class="w-10 h-10 sm:w-7 sm:h-7 bg-[#0A0A0C] border border-[#34343C] hover:border-[#F5F7FF] hover:text-[#F5F7FF] text-zinc-400 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
         title="Close presentation [ESC]"
       >
         <span class="material-symbols-outlined text-lg sm:text-sm">close</span>
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
         v-if="currentSlide === 0"
         class="absolute inset-0 hidden lg:flex flex-col items-center justify-center pointer-events-none z-0 px-6 text-center"
       >
-        <div class="font-mono text-[11px] tracking-[0.3em] text-[#e02870] uppercase">
+        <div class="font-mono text-[11px] tracking-[0.3em] text-[#F5F7FF] uppercase">
           Shadowverse
         </div>
         <h1 class="mt-2 font-mono text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -346,7 +346,7 @@ onBeforeUnmount(() => {
         class="lg:hidden absolute inset-0 z-30 overflow-y-auto px-4 pt-16 pb-16"
       >
         <div class="text-center mb-5">
-          <div class="font-mono text-[10px] tracking-[0.3em] text-[#e02870] uppercase">
+          <div class="font-mono text-[10px] tracking-[0.3em] text-[#F5F7FF] uppercase">
             Shadowverse
           </div>
           <h1 class="mt-1.5 font-mono text-2xl font-black text-white tracking-tight">
@@ -362,15 +362,15 @@ onBeforeUnmount(() => {
           <li v-for="station in stationMeta" :key="station.id">
             <button
               @click="goToSlide(station.id)"
-              class="w-full text-left px-3 py-3 bg-[#0a0a0e] border border-[#27272a] hover:border-[#e02870] transition-colors cursor-pointer flex items-center gap-3 font-mono"
+              class="w-full text-left px-3 py-3 bg-[#0A0A0C] border border-[#34343C] hover:border-[#F5F7FF] transition-colors cursor-pointer flex items-center gap-3 font-mono"
             >
               <span
-                class="w-9 h-9 shrink-0 bg-[#750d37] border border-[#e02870] flex items-center justify-center text-white"
+                class="w-9 h-9 shrink-0 bg-[#F5F7FF] border border-[#F5F7FF] flex items-center justify-center text-[#101012]"
               >
                 <span class="material-symbols-outlined text-lg">{{ station.icon }}</span>
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-[#e02870] font-black text-[10px] uppercase tracking-wider">
+                <span class="block text-[#F5F7FF] font-black text-[10px] uppercase tracking-wider">
                   {{ String(station.id).padStart(2, '0') }} // {{ station.subtitle }}
                 </span>
                 <span class="block text-white font-bold text-sm mt-0.5">{{ station.title }}</span>
@@ -391,7 +391,7 @@ onBeforeUnmount(() => {
           <path
             d="M -1000 -560 L 0 -560 L 1000 -560 L 1000 560 L 0 560 L -1000 560"
             fill="none"
-            stroke="#750d37"
+            stroke="#F5F7FF"
             stroke-width="6"
             stroke-dasharray="16 12"
             class="opacity-70"
@@ -404,7 +404,7 @@ onBeforeUnmount(() => {
             :cx="slideCoordinates[currentSlide]?.x ?? 0"
             :cy="slideCoordinates[currentSlide]?.y ?? 0"
             r="16"
-            fill="#e02870"
+            fill="#F5F7FF"
             class="animate-ping opacity-50"
           />
         </svg>
@@ -425,19 +425,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#e02870] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#750d37] border-2 border-[#e02870] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">hub</span>
             </div>
             <div>
               <div
-                class="text-[#e02870] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#e02870]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>01 // TOPOLOGY</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -471,19 +471,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#e02870] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#750d37] border-2 border-[#e02870] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">memory</span>
             </div>
             <div>
               <div
-                class="text-[#e02870] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#e02870]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>02 // PIPELINE</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -517,19 +517,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#4a90d9] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#1e4d78] border-2 border-[#4a90d9] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#26262C] border-2 border-[#F5F7FF] flex items-center justify-center text-white font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">account_tree</span>
             </div>
             <div>
               <div
-                class="text-[#4a90d9] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#4a90d9]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>03 // CASCADE</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -562,19 +562,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#4a90d9] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#4a90d9] border-2 border-[#4a90d9] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">local_police</span>
             </div>
             <div>
               <div
-                class="text-[#4a90d9] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#4a90d9]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>04 // ARCHITECTURE</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -589,23 +589,23 @@ onBeforeUnmount(() => {
           <!-- STATION 3 ARCHITECTURE DIAGRAM -->
           <div
             v-else-if="currentSlide === 4"
-            class="w-full h-full flex flex-col lg:justify-between p-4 sm:p-7 pb-16 lg:pb-7 font-mono select-none overflow-y-auto lg:overflow-hidden overscroll-contain bg-[#09090c] border-0 lg:border-2 border-[#27272a] shadow-2xl"
+            class="w-full h-full flex flex-col lg:justify-between p-4 sm:p-7 pb-16 lg:pb-7 font-mono select-none overflow-y-auto lg:overflow-hidden overscroll-contain bg-[#0A0A0C] border-0 lg:border-2 border-[#34343C] shadow-2xl"
           >
             <!-- IN-SPACE TITLE -->
             <div
-              class="w-full flex items-center justify-between gap-3 pr-28 lg:pr-0 pb-3.5 border-b border-[#27272a] shrink-0"
+              class="w-full flex items-center justify-between gap-3 pr-28 lg:pr-0 pb-3.5 border-b border-[#34343C] shrink-0"
             >
               <div class="flex items-center gap-3.5">
                 <div
-                  class="w-12 h-12 bg-[#4a90d9] border-2 border-[#4a90d9] flex items-center justify-center text-white font-black text-2xl shadow-xl"
+                  class="w-12 h-12 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-2xl shadow-xl"
                 >
                   <span class="material-symbols-outlined text-2xl">local_police</span>
                 </div>
                 <div>
                   <div
-                    class="text-[#4a90d9] font-black text-xs sm:text-sm uppercase flex items-center gap-2"
+                    class="text-[#F5F7FF] font-black text-xs sm:text-sm uppercase flex items-center gap-2"
                   >
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#4a90d9]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                     <span>STATION 04 // FULL-STACK POLICING</span>
                   </div>
                   <h2 class="text-xl sm:text-3xl font-black text-white font-mono mt-0.5">
@@ -615,9 +615,9 @@ onBeforeUnmount(() => {
               </div>
 
               <div
-                class="hidden lg:flex items-center gap-2 text-xs sm:text-sm text-zinc-300 font-bold bg-[#121216] border border-[#27272a] px-3.5 py-1.5 shadow-md"
+                class="hidden lg:flex items-center gap-2 text-xs sm:text-sm text-zinc-300 font-bold bg-[#101012] border border-[#34343C] px-3.5 py-1.5 shadow-md"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#4a90d9]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>Decoupled UI · AI Swarm · Private Cloud</span>
               </div>
             </div>
@@ -627,11 +627,11 @@ onBeforeUnmount(() => {
                 <!-- POLICE CONSOLE -->
                 <div class="col-span-12 lg:col-span-5 flex flex-col gap-2.5">
                   <div
-                    class="bg-[#121216] border-2 border-[#4a90d9] p-3.5 shadow-xl flex items-center justify-between"
+                    class="bg-[#101012] border-2 border-[#F5F7FF] p-3.5 shadow-xl flex items-center justify-between"
                   >
                     <div class="flex items-center gap-3">
                       <div
-                        class="w-9 h-9 bg-[#4a90d9] border border-[#4a90d9] flex items-center justify-center font-black"
+                        class="w-9 h-9 bg-[#F5F7FF] border border-[#F5F7FF] flex items-center justify-center font-black"
                       >
                         <span class="material-symbols-outlined text-white text-xl"
                           >local_police</span
@@ -639,7 +639,7 @@ onBeforeUnmount(() => {
                       </div>
                       <div>
                         <div
-                          class="font-mono text-xs sm:text-sm text-[#4a90d9] font-black uppercase"
+                          class="font-mono text-xs sm:text-sm text-[#F5F7FF] font-black uppercase"
                         >
                           POLICE INVESTIGATORS
                         </div>
@@ -651,16 +651,16 @@ onBeforeUnmount(() => {
                   </div>
 
                   <div
-                    class="bg-[#121216] border-2 border-[#4a90d9] p-4 flex-1 flex flex-col justify-between shadow-xl"
+                    class="bg-[#101012] border-2 border-[#F5F7FF] p-4 flex-1 flex flex-col justify-between shadow-xl"
                   >
                     <div>
                       <div class="flex justify-between items-center mb-1.5">
                         <span
-                          class="font-mono text-xs sm:text-sm text-[#4a90d9] font-black uppercase"
+                          class="font-mono text-xs sm:text-sm text-[#F5F7FF] font-black uppercase"
                           >POLICE CONSOLE UI</span
                         >
                         <span
-                          class="font-mono text-xs bg-[#4a90d9]/10 border border-[#4a90d9] text-[#4a90d9] px-2.5 py-0.5 font-bold"
+                          class="font-mono text-xs bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-2.5 py-0.5 font-bold"
                           >Primary Dashboard</span
                         >
                       </div>
@@ -673,7 +673,7 @@ onBeforeUnmount(() => {
                       </p>
                     </div>
                     <div
-                      class="mt-3 font-mono text-xs sm:text-sm text-[#4a90d9] font-bold bg-[#4a90d9]/10 border border-[#4a90d9] p-2 text-center"
+                      class="mt-3 font-mono text-xs sm:text-sm text-[#F5F7FF] font-bold bg-[#F5F7FF]/10 border border-[#F5F7FF] p-2 text-center"
                     >
                       User Dashboard · Case Graph · Court Evidence Export
                     </div>
@@ -682,10 +682,10 @@ onBeforeUnmount(() => {
 
                 <!-- 1-WAY ARROW CONNECTOR -->
                 <div
-                  class="col-span-12 lg:col-span-2 flex flex-row lg:flex-col items-center justify-center font-mono text-xs text-[#e02870] font-black gap-2 bg-[#121216] border-2 border-[#27272a] p-3 self-center my-auto shadow-xl w-full"
+                  class="col-span-12 lg:col-span-2 flex flex-row lg:flex-col items-center justify-center font-mono text-xs text-[#F5F7FF] font-black gap-2 bg-[#101012] border-2 border-[#34343C] p-3 self-center my-auto shadow-xl w-full"
                 >
                   <span
-                    class="text-[#e02870] uppercase text-xs font-black text-center tracking-wider"
+                    class="text-[#F5F7FF] uppercase text-xs font-black text-center tracking-wider"
                     >1-WAY STREAM</span
                   >
                   <!-- Stacked on a phone the flow runs upward, not leftward.
@@ -693,7 +693,7 @@ onBeforeUnmount(() => {
                        Symbols stylesheet sets display on this class and wins over
                        Tailwind's `hidden`. -->
                   <span
-                    class="material-symbols-outlined text-3xl text-[#e02870] font-black animate-pulse rotate-90 lg:rotate-0"
+                    class="material-symbols-outlined text-3xl text-[#F5F7FF] font-black animate-pulse rotate-90 lg:rotate-0"
                     >west</span
                   >
                   <span class="text-zinc-200 text-xs text-center font-bold">AI Swarm Results</span>
@@ -702,16 +702,16 @@ onBeforeUnmount(() => {
                 <!-- SHADOWVISION AI AGENTS -->
                 <div class="col-span-12 lg:col-span-5 flex flex-col justify-end">
                   <div
-                    class="bg-[#121216] border-2 border-[#e02870] p-4 flex flex-col justify-between shadow-xl h-full"
+                    class="bg-[#101012] border-2 border-[#F5F7FF] p-4 flex flex-col justify-between shadow-xl h-full"
                   >
                     <div>
                       <div class="flex justify-between items-center mb-1.5">
                         <span
-                          class="font-mono text-xs sm:text-sm text-[#e02870] font-black uppercase"
+                          class="font-mono text-xs sm:text-sm text-[#F5F7FF] font-black uppercase"
                           >AUTONOMOUS AI SWARM</span
                         >
                         <span
-                          class="font-mono text-xs bg-[#750d37] border border-[#e02870] text-white font-bold px-2.5 py-0.5"
+                          class="font-mono text-xs bg-[#F5F7FF] border border-[#F5F7FF] text-[#101012] font-bold px-2.5 py-0.5"
                           >1 Agent / Task</span
                         >
                       </div>
@@ -724,22 +724,22 @@ onBeforeUnmount(() => {
                         ShadowWatch.
                       </p>
                       <div class="flex flex-wrap gap-2 font-mono text-xs text-zinc-200">
-                        <span class="bg-[#750d37]/60 border border-[#e02870] px-2.5 py-1 font-bold"
+                        <span class="bg-[#F5F7FF]/60 border border-[#F5F7FF] px-2.5 py-1 font-bold"
                           >Watchlist Agent</span
                         >
-                        <span class="bg-[#750d37]/60 border border-[#e02870] px-2.5 py-1 font-bold"
+                        <span class="bg-[#F5F7FF]/60 border border-[#F5F7FF] px-2.5 py-1 font-bold"
                           >Incident Agent</span
                         >
-                        <span class="bg-[#750d37]/60 border border-[#e02870] px-2.5 py-1 font-bold"
+                        <span class="bg-[#F5F7FF]/60 border border-[#F5F7FF] px-2.5 py-1 font-bold"
                           >Photo Search Agent</span
                         >
-                        <span class="bg-[#750d37]/60 border border-[#e02870] px-2.5 py-1 font-bold"
+                        <span class="bg-[#F5F7FF]/60 border border-[#F5F7FF] px-2.5 py-1 font-bold"
                           >Court Evidence Agent</span
                         >
                       </div>
                     </div>
                     <div
-                      class="mt-3 font-mono text-xs sm:text-sm text-[#e02870] font-bold bg-[#750d37]/40 border border-[#e02870] p-2 text-center"
+                      class="mt-3 font-mono text-xs sm:text-sm text-[#F5F7FF] font-bold bg-[#F5F7FF]/40 border border-[#F5F7FF] p-2 text-center"
                     >
                       Streams Structured Intelligence Directly to Police Console
                     </div>
@@ -748,34 +748,34 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- FOUNDATIONAL PRIVATE EDGE CLOUD -->
-              <div class="bg-[#121216] border-2 border-[#3d8b5e] p-4 shadow-xl space-y-2 shrink-0">
-                <div class="flex items-center justify-between border-b border-[#27272a] pb-1.5">
-                  <span class="font-mono text-xs sm:text-sm text-[#3d8b5e] font-black uppercase"
+              <div class="bg-[#101012] border-2 border-[#F5F7FF] p-4 shadow-xl space-y-2 shrink-0">
+                <div class="flex items-center justify-between border-b border-[#34343C] pb-1.5">
+                  <span class="font-mono text-xs sm:text-sm text-[#F5F7FF] font-black uppercase"
                     >FOUNDATIONAL PRIVATE EDGE CLOUD: SHADOWVERSE</span
                   >
-                  <span class="font-mono text-xs sm:text-sm text-[#3d8b5e] font-black"
+                  <span class="font-mono text-xs sm:text-sm text-[#F5F7FF] font-black"
                     >20 GPU Servers / District Edge DC</span
                   >
                 </div>
                 <div
                   class="flex flex-wrap gap-2.5 font-mono text-xs sm:text-sm font-bold text-zinc-200"
                 >
-                  <span class="bg-[#3d8b5e]/10 border border-[#3d8b5e] text-[#3d8b5e] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >MongoDB (Metadata)</span
                   >
-                  <span class="bg-[#3d8b5e]/10 border border-[#3d8b5e] text-[#3d8b5e] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >Neo4j Graph (Trajectories)</span
                   >
-                  <span class="bg-[#3d8b5e]/10 border border-[#3d8b5e] text-[#3d8b5e] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >CockroachDB (Global SQL)</span
                   >
-                  <span class="bg-[#4a90d9]/10 border border-[#4a90d9] text-[#4a90d9] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >Image Lake (Detections)</span
                   >
-                  <span class="bg-[#4a90d9]/10 border border-[#4a90d9] text-[#4a90d9] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >Video Lake (Raw Buffer)</span
                   >
-                  <span class="bg-[#c49a3c]/10 border border-[#c49a3c] text-[#c49a3c] px-3 py-1"
+                  <span class="bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] px-3 py-1"
                     >Clustered GPUs (Inference)</span
                   >
                 </div>
@@ -800,19 +800,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#e02870] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#750d37] border-2 border-[#e02870] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">model_training</span>
             </div>
             <div>
               <div
-                class="text-[#e02870] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#e02870]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>05 // RETRAINING</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -827,7 +827,7 @@ onBeforeUnmount(() => {
           <!-- STATION 4 INTERACTIVE RETRAINING FLYWHEEL & VISUALIZER -->
           <div
             v-else-if="currentSlide === 5"
-            class="w-full h-full bg-[#09090c] border-0 lg:border-2 border-[#27272a] shadow-2xl overflow-y-auto lg:overflow-hidden overscroll-contain"
+            class="w-full h-full bg-[#0A0A0C] border-0 lg:border-2 border-[#34343C] shadow-2xl overflow-y-auto lg:overflow-hidden overscroll-contain"
           >
             <Slide4Retraining />
           </div>
@@ -849,19 +849,19 @@ onBeforeUnmount(() => {
           <!-- OVERVIEW WAYPOINT BADGE (Only in mode 0) -->
           <div
             v-if="currentSlide === 0"
-            class="px-4 py-2.5 bg-[#0a0a0e] border-2 border-[#c49a3c] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#15151c]"
+            class="px-4 py-2.5 bg-[#0A0A0C] border-2 border-[#F5F7FF] font-mono shadow-2xl hidden lg:flex items-center gap-3.5 cursor-pointer transition-colors hover:bg-[#101012]"
             :style="overviewBadgeStyle"
           >
             <div
-              class="w-9 h-9 bg-[#c49a3c] border-2 border-[#c49a3c] flex items-center justify-center text-white font-black text-xl shadow-lg"
+              class="w-9 h-9 bg-[#F5F7FF] border-2 border-[#F5F7FF] flex items-center justify-center text-[#101012] font-black text-xl shadow-lg"
             >
               <span class="material-symbols-outlined text-lg">insights</span>
             </div>
             <div>
               <div
-                class="text-[#c49a3c] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
+                class="text-[#F5F7FF] font-black text-xs uppercase flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#c49a3c]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF]"></span>
                 <span>06 // SAVINGS</span>
               </div>
               <div class="text-white font-black text-sm whitespace-nowrap">
@@ -884,14 +884,14 @@ onBeforeUnmount(() => {
     <!-- DECK CONTROL BAR — position, direct jumps and step controls. The deck
          previously offered keyboard only, with no indication of where you were. -->
     <div
-      class="absolute bottom-0 inset-x-0 z-40 border-t border-[#1e1e20] bg-[#0a0a0e]/92 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]"
+      class="absolute bottom-0 inset-x-0 z-40 border-t border-[#26262C] bg-[#0A0A0C]/92 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]"
     >
       <div
         class="flex items-center justify-between gap-1.5 sm:gap-3 px-2 sm:px-5 h-13 sm:h-11 font-mono"
       >
         <!-- Where you are -->
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-[#e02870] font-black text-[11px] tabular-nums shrink-0">
+          <span class="text-[#F5F7FF] font-black text-[11px] tabular-nums shrink-0">
             {{
               currentSlide === 0
                 ? 'OVERVIEW'
@@ -915,8 +915,8 @@ onBeforeUnmount(() => {
             class="w-8 h-10 sm:w-7 sm:h-7 flex items-center justify-center text-[11px] sm:text-[10px] font-bold border transition-colors cursor-pointer"
             :class="
               currentSlide === n
-                ? 'bg-[#750d37] border-[#e02870] text-white'
-                : 'bg-transparent border-[#27272a] text-zinc-500 hover:text-white hover:border-zinc-500'
+                ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]'
+                : 'bg-transparent border-[#34343C] text-zinc-500 hover:text-white hover:border-zinc-500'
             "
             :title="stationMeta[n - 1]?.title"
             :aria-label="`Go to station ${n}: ${stationMeta[n - 1]?.title}`"
@@ -931,7 +931,7 @@ onBeforeUnmount(() => {
           <button
             @click="prevSlide"
             :disabled="currentSlide === 0"
-            class="w-10 h-10 sm:w-7 sm:h-7 flex items-center justify-center border border-[#27272a] text-zinc-400 enabled:hover:text-white enabled:hover:border-zinc-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            class="w-10 h-10 sm:w-7 sm:h-7 flex items-center justify-center border border-[#34343C] text-zinc-400 enabled:hover:text-white enabled:hover:border-zinc-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             title="Previous [←]"
             aria-label="Previous station"
           >
@@ -940,7 +940,7 @@ onBeforeUnmount(() => {
           <button
             @click="nextSlide"
             :disabled="currentSlide === totalSlides"
-            class="w-10 h-10 sm:w-7 sm:h-7 flex items-center justify-center border border-[#27272a] text-zinc-400 enabled:hover:text-white enabled:hover:border-zinc-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            class="w-10 h-10 sm:w-7 sm:h-7 flex items-center justify-center border border-[#34343C] text-zinc-400 enabled:hover:text-white enabled:hover:border-zinc-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             title="Next [→ / Space]"
             aria-label="Next station"
           >
@@ -957,7 +957,7 @@ onBeforeUnmount(() => {
 
 /* Infinite Coordinate Gridline Plane */
 .grid-plane-bg {
-  background-color: #050508;
+  background-color: #0A0A0C;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),

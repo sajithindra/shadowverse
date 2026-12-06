@@ -343,21 +343,21 @@ const currentPrivacyText = computed<PrivacyTextContent>(() => {
     aria-modal="true"
     aria-labelledby="privacy-modal-title"
   >
-    <div class="industrial-card max-w-3xl w-full border-[#750d37]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#111113]">
+    <div class="industrial-card max-w-3xl w-full border-[#F5F7FF]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012]">
       <!-- 2px Brand Top Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#750d37]"></div>
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
 
       <!-- Top bar with Indian language dropdown -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#1e1e20] shrink-0 pt-1">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#26262C] shrink-0 pt-1">
         <div class="space-y-1 min-w-0">
-          <span class="font-mono text-[10px] sm:text-xs text-[#750d37] font-bold tracking-widest block uppercase">// STATUTORY LEGAL INSTRUMENT // DPDP ACT 2023</span>
+          <span class="font-mono text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest block uppercase">// STATUTORY LEGAL INSTRUMENT // DPDP ACT 2023</span>
           <h3 id="privacy-modal-title" class="text-base sm:text-lg font-black uppercase text-white truncate">{{ currentPrivacyText.title }}</h3>
         </div>
         
         <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
           <select
             v-model="selectedPrivacyLang"
-            class="bg-[#0a0a0c] border border-[#750d37] px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none uppercase font-bold cursor-pointer"
+            class="bg-[#0A0A0C] border border-[#F5F7FF] px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none uppercase font-bold cursor-pointer"
           >
             <option v-for="lang in privacyLanguages" :key="lang.code" :value="lang.code">
               {{ lang.name }}
@@ -371,68 +371,68 @@ const currentPrivacyText = computed<PrivacyTextContent>(() => {
       </div>
 
       <div class="overflow-y-auto space-y-4 pr-1 flex-1">
-        <div class="font-mono text-xs text-[#a0a0a4] bg-[#0a0a0c] p-3 border border-[#1e1e20] text-center font-bold text-[#3d8b5e]">
+        <div class="font-mono text-xs text-[#F5F7FF] bg-[#0A0A0C] p-3 border border-[#26262C] text-center font-bold text-[#F5F7FF]">
           {{ currentPrivacyText.subtitle }}
         </div>
 
-      <div class="p-3 bg-[#750d37]/10 border border-[#750d37]/40 font-mono text-[10px] md:text-xs text-[#e8e8ea] leading-relaxed">
-        <span class="text-[#750d37] font-bold block mb-1 uppercase">// STATUTORY PREAMBLE & APPLICABILITY:</span>
+      <div class="p-3 bg-[#F5F7FF]/10 border border-[#F5F7FF]/40 font-mono text-[10px] md:text-xs text-[#F5F7FF] leading-relaxed">
+        <span class="text-[#F5F7FF] font-bold block mb-1 uppercase">// STATUTORY PREAMBLE & APPLICABILITY:</span>
         {{ currentPrivacyText.preamble }}
       </div>
 
-      <div class="space-y-3.5 text-xs md:text-sm text-[#e8e8ea] font-sans leading-relaxed">
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1">
+      <div class="space-y-3.5 text-xs md:text-sm text-[#F5F7FF] font-sans leading-relaxed">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1">
           <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p1Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p1Text }}</p>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p1Text }}</p>
         </div>
 
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1">
           <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p2Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p2Text }}</p>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p2Text }}</p>
         </div>
 
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1">
           <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p3Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p3Text }}</p>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p3Text }}</p>
         </div>
 
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1">
           <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p4Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p4Text }}</p>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p4Text }}</p>
         </div>
 
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1 flex items-center justify-between">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1 flex items-center justify-between">
           <div>
             <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p5Header }}</div>
-            <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p5Text }}</p>
+            <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p5Text }}</p>
           </div>
-          <button @click="emit('openDpdpPortal'); emit('close')" class="shrink-0 ml-3 px-3 py-1.5 bg-[#3d8b5e]/20 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[10px] font-bold uppercase hover:bg-[#3d8b5e] hover:text-white transition-all">
+          <button @click="emit('openDpdpPortal'); emit('close')" class="shrink-0 ml-3 px-3 py-1.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase hover:bg-[#F5F7FF] hover:text-white transition-all">
             LAUNCH DPDP PORTAL
           </button>
         </div>
 
-        <div class="p-3.5 bg-[#111113] border-2 border-[#750d37] space-y-2">
-          <div class="font-mono text-xs font-bold text-[#9a1a4e] uppercase">{{ currentPrivacyText.p6Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p6Text }}</p>
+        <div class="p-3.5 bg-[#101012] border-2 border-[#F5F7FF] space-y-2">
+          <div class="font-mono text-xs font-bold text-[#F5F7FF] uppercase">{{ currentPrivacyText.p6Header }}</div>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p6Text }}</p>
           
           <!-- Statutory DPO Credentials Box -->
-          <div class="mt-2 p-3 bg-[#0a0a0c] border border-[#1e1e20] font-mono text-[11px] md:text-xs space-y-1 text-white">
-            <div><span class="text-[#555558]">DPO NAME:</span> <strong class="text-white">{{ currentPrivacyText.dpoName }}</strong></div>
-            <div><span class="text-[#555558]">DESIGNATION:</span> <span class="text-[#3d8b5e] font-bold">{{ currentPrivacyText.dpoDesignation }}</span></div>
-            <div><span class="text-[#555558]">OFFICIAL DPO EMAIL:</span> <a :href="'mailto:' + currentPrivacyText.dpoEmail" class="text-[#9a1a4e] font-bold underline">{{ currentPrivacyText.dpoEmail }}</a></div>
+          <div class="mt-2 p-3 bg-[#0A0A0C] border border-[#26262C] font-mono text-[11px] md:text-xs space-y-1 text-white">
+            <div><span class="text-[#F5F7FF]">DPO NAME:</span> <strong class="text-white">{{ currentPrivacyText.dpoName }}</strong></div>
+            <div><span class="text-[#F5F7FF]">DESIGNATION:</span> <span class="text-[#F5F7FF] font-bold">{{ currentPrivacyText.dpoDesignation }}</span></div>
+            <div><span class="text-[#F5F7FF]">OFFICIAL DPO EMAIL:</span> <a :href="'mailto:' + currentPrivacyText.dpoEmail" class="text-[#F5F7FF] font-bold underline">{{ currentPrivacyText.dpoEmail }}</a></div>
           </div>
         </div>
 
-        <div class="p-3.5 bg-[#111113] border border-[#1e1e20] space-y-2">
+        <div class="p-3.5 bg-[#101012] border border-[#26262C] space-y-2">
           <div class="font-mono text-xs font-bold text-white uppercase">{{ currentPrivacyText.p7Header }}</div>
-          <p class="text-[#a0a0a4] text-xs leading-relaxed">{{ currentPrivacyText.p7Text }}</p>
+          <p class="text-[#F5F7FF] text-xs leading-relaxed">{{ currentPrivacyText.p7Text }}</p>
         </div>
       </div>
       </div>
 
-      <div class="pt-3 border-t border-[#1e1e20] flex flex-col sm:flex-row items-start sm:items-center justify-between font-mono text-[10px] text-[#555558] shrink-0 gap-1">
+      <div class="pt-3 border-t border-[#26262C] flex flex-col sm:flex-row items-start sm:items-center justify-between font-mono text-[10px] text-[#F5F7FF] shrink-0 gap-1">
         <span>STATUTORY FRAMEWORK: DPDP ACT 2023 (ACT 22 OF 2023)</span>
-        <span class="text-[#3d8b5e]">SURVMONX LLP LEGAL COMPLIANT</span>
+        <span class="text-[#F5F7FF]">SURVMONX LLP LEGAL COMPLIANT</span>
       </div>
     </div>
   </div>

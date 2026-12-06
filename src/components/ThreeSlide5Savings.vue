@@ -37,7 +37,7 @@ const cards: CardData[] = [
     metricTitle: 'WAN Bandwidth Saved',
     badge: 'FLOCK AI EDGE',
     cardClass: 'tech-card-amber',
-    color: '#fbbf24',
+    color: '#F5F7FF',
     hexColor: 0xf59e0b,
     subHeading: '8 Regional Edge DCs analyzing 100% video locally',
     problem:
@@ -53,7 +53,7 @@ const cards: CardData[] = [
     metricTitle: 'Camera Replacement Cost',
     badge: 'ZERO HARDWARE LOCK',
     cardClass: 'tech-card-emerald',
-    color: '#34d399',
+    color: '#F5F7FF',
     hexColor: 0x10b981,
     subHeading: 'Universal Adapter Mesh for all IP & Analog cameras',
     problem:
@@ -69,7 +69,7 @@ const cards: CardData[] = [
     metricTitle: 'Auto-Match & Dispatch',
     badge: 'PALANTIR SWARM',
     cardClass: 'tech-card-blue',
-    color: '#60a5fa',
+    color: '#F5F7FF',
     hexColor: 0x3b82f6,
     subHeading: 'Autonomous AI Swarm with sub-50ms police routing',
     problem:
@@ -85,7 +85,7 @@ const cards: CardData[] = [
     metricTitle: 'On-Premise Sovereignty',
     badge: 'ZERO CLOUD LEAKS',
     cardClass: 'tech-card-crimson',
-    color: '#e02870',
+    color: '#F5F7FF',
     hexColor: 0xe02870,
     subHeading: '100% Local Execution with Zero foreign cloud telemetry',
     problem:
@@ -548,14 +548,14 @@ watch(activeIndex, () => {
       props.minimal
         ? 'w-full h-full relative overflow-hidden bg-transparent'
         : isFullscreen
-          ? 'fixed inset-0 z-50 bg-[#09090b] p-4'
+          ? 'fixed inset-0 z-50 bg-[#0A0A0C] p-4'
           : 'h-full'
     "
   >
     <!-- TOP INTERACTIVE SEQUENCER BAR -->
     <div
       v-if="!props.minimal"
-      class="flex flex-wrap items-center justify-between gap-2 bg-[#121216] border border-[#27272a] px-3 py-2 z-20 shrink-0 shadow-lg"
+      class="flex flex-wrap items-center justify-between gap-2 bg-[#101012] border border-[#34343C] px-3 py-2 z-20 shrink-0 shadow-lg"
     >
       <!-- STEP TABS -->
       <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
@@ -566,8 +566,8 @@ watch(activeIndex, () => {
           class="px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95 border"
           :class="
             activeIndex === idx && !isGridView
-              ? 'bg-[#750d37] border-[#e02870] text-white'
-              : 'bg-[#16161d] border-[#27272a] text-zinc-300 hover:border-zinc-500 hover:text-white'
+              ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]'
+              : 'bg-[#17171B] border-[#34343C] text-zinc-300 hover:border-zinc-500 hover:text-white'
           "
         >
           <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: c.color }"></span>
@@ -582,7 +582,7 @@ watch(activeIndex, () => {
           :class="
             isGridView
               ? 'bg-blue-600 border-blue-400 text-white'
-              : 'bg-[#16161d] border-[#27272a] text-zinc-300 hover:border-blue-400 hover:text-white'
+              : 'bg-[#17171B] border-[#34343C] text-zinc-300 hover:border-blue-400 hover:text-white'
           "
         >
           <span class="material-symbols-outlined text-xs">grid_view</span>
@@ -597,14 +597,14 @@ watch(activeIndex, () => {
         <!-- PREV / NEXT CARD STEPPERS -->
         <button
           @click="prevCard"
-          class="px-2 py-1 text-[11px] font-mono font-black border bg-[#16161d] border-[#27272a] text-white hover:border-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-1 text-[11px] font-mono font-black border bg-[#17171B] border-[#34343C] text-white hover:border-[#F5F7FF] transition-colors cursor-pointer"
           title="Previous Card"
         >
           ◀
         </button>
         <button
           @click="nextCard"
-          class="px-2 py-1 text-[11px] font-mono font-black border bg-[#16161d] border-[#27272a] text-white hover:border-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-1 text-[11px] font-mono font-black border bg-[#17171B] border-[#34343C] text-white hover:border-[#F5F7FF] transition-colors cursor-pointer"
           title="Next Card"
         >
           ▶
@@ -613,7 +613,7 @@ watch(activeIndex, () => {
         <!-- RESET 3D ORIENTATION -->
         <button
           @click="reset3DView"
-          class="px-2 py-1 text-[10px] font-mono font-bold uppercase border bg-[#16161d] border-[#27272a] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden md:inline"
+          class="px-2 py-1 text-[10px] font-mono font-bold uppercase border bg-[#17171B] border-[#34343C] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden md:inline"
           title="Reset 3D Camera"
         >
           RESET 3D
@@ -622,7 +622,7 @@ watch(activeIndex, () => {
         <!-- FULLSCREEN -->
         <button
           @click="toggleFullscreen"
-          class="px-2 py-1 text-[10px] font-mono font-bold uppercase border bg-[#16161d] border-[#27272a] text-white hover:border-[#e02870] transition-colors cursor-pointer flex items-center gap-1"
+          class="px-2 py-1 text-[10px] font-mono font-bold uppercase border bg-[#17171B] border-[#34343C] text-white hover:border-[#F5F7FF] transition-colors cursor-pointer flex items-center gap-1"
         >
           <span class="material-symbols-outlined text-xs">{{
             isFullscreen ? 'fullscreen_exit' : 'fullscreen'
@@ -654,7 +654,7 @@ watch(activeIndex, () => {
         :style="{ left: `${lbl.screenX}px`, top: `${lbl.screenY}px`, zIndex: lbl.zIndex || 10 }"
       >
         <div
-          class="px-3.5 py-1.5 bg-[#0a0a0e] border-2 font-mono shadow-2xl tracking-wider uppercase text-center"
+          class="px-3.5 py-1.5 bg-[#0A0A0C] border-2 font-mono shadow-2xl tracking-wider uppercase text-center"
           :style="{ borderColor: lbl.color, color: lbl.color }"
         >
           <div class="text-sm sm:text-base font-black leading-tight text-white">
@@ -672,7 +672,7 @@ watch(activeIndex, () => {
           class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-2 right-2 max-h-[68dvh] overflow-y-auto overscroll-contain sm:bottom-6 sm:left-6 sm:right-auto sm:max-h-none sm:overflow-visible sm:max-w-xl md:max-w-2xl z-30 pointer-events-auto"
         >
           <div
-            class="p-4 sm:p-5 shadow-2xl bg-[#111113] border-2 transition-all animate-fade-in"
+            class="p-4 sm:p-5 shadow-2xl bg-[#101012] border-2 transition-all animate-fade-in"
             :class="activeCard.cardClass"
           >
             <!-- POD SWITCHER — on a phone the floating 3D badges are hidden,
@@ -685,8 +685,8 @@ watch(activeIndex, () => {
                 class="flex-1 h-9 font-mono text-[11px] font-black border transition-colors cursor-pointer"
                 :class="
                   activeIndex === idx
-                    ? 'bg-[#750d37] border-[#e02870] text-white'
-                    : 'bg-[#16161d] border-[#27272a] text-zinc-400'
+                    ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]'
+                    : 'bg-[#17171B] border-[#34343C] text-zinc-400'
                 "
                 :aria-label="`Pod ${idx + 1}: ${c.metricTitle}`"
                 :aria-current="activeIndex === idx ? 'true' : undefined"
@@ -696,7 +696,7 @@ watch(activeIndex, () => {
             </div>
 
             <!-- CARD HEADER & BIG NUMBER -->
-            <div class="flex items-start justify-between border-b border-[#27272a] pb-3 mb-3 gap-2">
+            <div class="flex items-start justify-between border-b border-[#34343C] pb-3 mb-3 gap-2">
               <div>
                 <div class="flex items-center gap-2">
                   <span
@@ -776,7 +776,7 @@ watch(activeIndex, () => {
 
             <!-- FOOTER OPERATIONAL TAKEAWAY -->
             <div
-              class="mt-3 pt-2 border-t border-[#27272a] flex items-center justify-between font-mono text-[11px]"
+              class="mt-3 pt-2 border-t border-[#34343C] flex items-center justify-between font-mono text-[11px]"
             >
               <span class="text-zinc-400">Impact Metric:</span>
               <strong class="text-white font-bold">{{ activeCard.takeaway }}</strong>
@@ -788,7 +788,7 @@ watch(activeIndex, () => {
       <!-- ALL 4 CARDS GRID OVERLAY (WHEN IN GRID VIEW) -->
       <div
         v-if="!hasSelection && !isNarrow"
-        class="absolute bottom-14 left-1/2 -translate-x-1/2 z-30 pointer-events-none font-mono text-[11px] text-zinc-400 bg-[#0a0a0e]/90 border border-white/10 px-3 py-1.5"
+        class="absolute bottom-14 left-1/2 -translate-x-1/2 z-30 pointer-events-none font-mono text-[11px] text-zinc-400 bg-[#0A0A0C]/90 border border-white/10 px-3 py-1.5"
       >
         Click a cabinet to see what it saves
       </div>
@@ -806,7 +806,7 @@ watch(activeIndex, () => {
             :class="card.cardClass"
           >
             <div>
-              <div class="flex items-start justify-between mb-2 border-b border-[#27272a] pb-2">
+              <div class="flex items-start justify-between mb-2 border-b border-[#34343C] pb-2">
                 <div>
                   <div
                     class="text-3xl sm:text-4xl font-black font-mono tracking-tight leading-none flex items-center gap-1"
@@ -863,7 +863,7 @@ watch(activeIndex, () => {
             </div>
 
             <div
-              class="mt-2 pt-1 border-t border-[#27272a] text-center font-mono text-[10px] text-zinc-300 font-bold flex items-center justify-center gap-1"
+              class="mt-2 pt-1 border-t border-[#34343C] text-center font-mono text-[10px] text-zinc-300 font-bold flex items-center justify-center gap-1"
             >
               <span>FOCUS POD</span>
               <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -876,7 +876,7 @@ watch(activeIndex, () => {
     <!-- BOTTOM CONTROL FOOTER CAPTION -->
     <div
       v-if="!props.minimal"
-      class="flex flex-wrap items-center justify-between border-t border-[#27272a] pt-2 font-mono text-[10px] text-zinc-400 z-10 shrink-0 gap-2"
+      class="flex flex-wrap items-center justify-between border-t border-[#34343C] pt-2 font-mono text-[10px] text-zinc-400 z-10 shrink-0 gap-2"
     >
       <div class="flex items-center gap-3">
         <span class="flex items-center gap-1 text-amber-400 font-bold">
@@ -891,12 +891,12 @@ watch(activeIndex, () => {
           <span class="w-2 h-2 bg-blue-400"></span>
           <span>PALANTIR SWARM</span>
         </span>
-        <span class="flex items-center gap-1 text-[#e02870] font-bold">
-          <span class="w-2 h-2 bg-[#e02870]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>SOVEREIGN CORE</span>
         </span>
       </div>
-      <span class="text-[#e02870] font-bold"
+      <span class="text-[#F5F7FF] font-bold"
         >CLICK PODS / TABS TO FOCUS · DRAG TO ROTATE 3D STAGE</span
       >
     </div>

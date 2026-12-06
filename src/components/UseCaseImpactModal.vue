@@ -49,16 +49,16 @@ onBeforeUnmount(() => {
     aria-modal="true"
     aria-labelledby="usecase-impact-modal-title"
   >
-    <div class="industrial-card max-w-2xl w-full p-4 md:p-8 border-[#750d37]/60 space-y-6 my-auto relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#111113]">
+    <div class="industrial-card max-w-2xl w-full p-4 md:p-8 border-[#F5F7FF]/60 space-y-6 my-auto relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012]">
       <!-- 2px Brand Top Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#750d37]"></div>
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
 
       <!-- Top Header & Badge -->
-      <div class="flex items-center justify-between pb-3 border-b border-[#1e1e20] pt-1">
+      <div class="flex items-center justify-between pb-3 border-b border-[#26262C] pt-1">
         <div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#3d8b5e]"></span>
-            <span class="font-mono text-[10px] md:text-xs text-[#750d37] font-bold tracking-widest uppercase">// USE CASE & SOCIAL IMPACT</span>
+            <span class="w-2 h-2 rounded-full bg-[#F5F7FF]"></span>
+            <span class="font-mono text-[10px] md:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// USE CASE & SOCIAL IMPACT</span>
           </div>
           <h3 id="usecase-impact-modal-title" class="text-lg md:text-2xl font-black uppercase text-white mt-1">
             {{ useCase.title }}
@@ -70,22 +70,22 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Helpful Application Box -->
-      <div class="p-4 bg-[#0a0a0c] border border-[#1e1e20] space-y-2">
-        <div class="text-xs font-mono text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#3d8b5e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="p-4 bg-[#0A0A0C] border border-[#26262C] space-y-2">
+        <div class="text-xs font-mono text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#F5F7FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
           <span>HOW THIS HELPS EVERYDAY PEOPLE:</span>
         </div>
-        <p class="text-xs md:text-sm text-[#e8e8ea] leading-relaxed">
+        <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed">
           {{ useCase.helpfulApplication }}
         </p>
       </div>
 
       <!-- Social Impact Highlights Card -->
-      <div class="industrial-card p-4 md:p-6 bg-[#111113] border-l-4 border-l-[#750d37] space-y-4">
+      <div class="industrial-card p-4 md:p-6 bg-[#101012] border-l-4 border-l-[#F5F7FF] space-y-4">
         <div>
-          <span class="text-[10px] font-mono text-[#9a1a4e] font-bold tracking-widest uppercase">// MEASURABLE SOCIAL IMPACT</span>
+          <span class="text-[10px] font-mono text-[#F5F7FF] font-bold tracking-widest uppercase">// MEASURABLE SOCIAL IMPACT</span>
           <h4 class="text-base md:text-lg font-black uppercase text-white mt-0.5">
             {{ useCase.socialImpact.headline }}
           </h4>
@@ -96,23 +96,23 @@ onBeforeUnmount(() => {
           <div
             v-for="m in useCase.socialImpact.metrics"
             :key="m.label"
-            class="p-3 bg-[#0a0a0c] border border-[#1e1e20] text-center"
+            class="p-3 bg-[#0A0A0C] border border-[#26262C] text-center"
           >
-            <div class="text-lg md:text-xl font-black text-[#3d8b5e] font-mono">{{ m.value }}</div>
-            <div class="text-[9px] md:text-[10px] font-mono text-[#88888c] uppercase mt-0.5">{{ m.label }}</div>
+            <div class="text-lg md:text-xl font-black text-[#F5F7FF] font-mono">{{ m.value }}</div>
+            <div class="text-[9px] md:text-[10px] font-mono text-[#F5F7FF] uppercase mt-0.5">{{ m.label }}</div>
           </div>
         </div>
 
         <!-- Community & Life Benefits Bullet List -->
-        <div class="space-y-2 pt-2 border-t border-[#1e1e20]">
+        <div class="space-y-2 pt-2 border-t border-[#26262C]">
           <div class="text-xs font-mono text-white font-bold uppercase">// COMMUNITY & HUMAN BENEFITS:</div>
-          <ul class="space-y-1.5 font-mono text-xs text-[#c8c8cc]">
+          <ul class="space-y-1.5 font-mono text-xs text-[#F5F7FF]">
             <li
               v-for="(b, idx) in useCase.socialImpact.benefits"
               :key="idx"
               class="flex items-start gap-2"
             >
-              <span class="text-[#3d8b5e] font-bold">✓</span>
+              <span class="text-[#F5F7FF] font-bold">✓</span>
               <span>{{ b }}</span>
             </li>
           </ul>

@@ -31,6 +31,7 @@ if (typeof window !== 'undefined' && import.meta.env.VITE_RECAPTCHA_SITE_KEY) {
 export const auth = getAuth(app)
 export const db = getFirestore(app, 'shadowdata')
 export const googleProvider = new GoogleAuthProvider()
+googleProvider.addScope('https://www.googleapis.com/auth/calendar.events')
 
 export let analytics: ReturnType<typeof getAnalytics> | null = null
 

@@ -254,14 +254,14 @@ function copyDpoEmail() {
     aria-modal="true"
     aria-labelledby="dpdp-modal-title"
   >
-    <div class="industrial-card max-w-4xl w-full border-[#750d37]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#111113]">
+    <div class="industrial-card max-w-4xl w-full border-[#F5F7FF]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012]">
       <!-- 2px Brand Top Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#750d37]"></div>
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
 
       <!-- Top Header & Title -->
-      <div class="flex items-center justify-between pb-3 border-b border-[#1e1e20] shrink-0 pt-1">
+      <div class="flex items-center justify-between pb-3 border-b border-[#26262C] shrink-0 pt-1">
         <div>
-          <span class="font-mono text-[10px] sm:text-xs text-[#3d8b5e] font-bold tracking-widest uppercase">// STATUTORY DATA PRINCIPAL RIGHTS PORTAL</span>
+          <span class="font-mono text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// STATUTORY DATA PRINCIPAL RIGHTS PORTAL</span>
           <h3 id="dpdp-modal-title" class="text-base sm:text-xl md:text-2xl font-black uppercase text-white">DPDP ACT 2023 DATA RIGHTS PORTAL</h3>
         </div>
         <button @click="emit('close')" class="industrial-btn industrial-btn-outline text-[10px] sm:text-xs py-1.5 px-3 shrink-0">
@@ -270,29 +270,29 @@ function copyDpoEmail() {
       </div>
 
       <!-- Legal Context Banner -->
-      <div class="p-3 bg-[#3d8b5e]/10 border border-[#3d8b5e]/40 font-mono text-[10px] sm:text-xs text-[#e8e8ea] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0">
+      <div class="p-3 bg-[#F5F7FF]/10 border border-[#F5F7FF]/40 font-mono text-[10px] sm:text-xs text-[#F5F7FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0">
         <div>
-          <span class="text-[#3d8b5e] font-bold uppercase">// DATA PROTECTION OFFICER (DPO):</span>
+          <span class="text-[#F5F7FF] font-bold uppercase">// DATA PROTECTION OFFICER (DPO):</span>
           <span class="text-white font-bold"> ARUN KUMAR PILLAI </span>
-          <button @click="copyDpoEmail" class="text-[#9a1a4e] font-bold underline ml-1 cursor-pointer">
+          <button @click="copyDpoEmail" class="text-[#F5F7FF] font-bold underline ml-1 cursor-pointer">
             (coo@shadowverse.in)
           </button>
         </div>
-        <span class="text-[#a0a0a4]">ACT 22 OF 2023 COMPLIANT</span>
+        <span class="text-[#F5F7FF]">ACT 22 OF 2023 COMPLIANT</span>
       </div>
 
       <!-- Session History Counter if tickets exist -->
-      <div v-if="dpdpStore.tickets.length > 0" class="p-2.5 bg-[#0a0a0c] border border-[#1e1e20] font-mono text-[10px] sm:text-xs text-[#a0a0a4] flex items-center justify-between shrink-0">
+      <div v-if="dpdpStore.tickets.length > 0" class="p-2.5 bg-[#0A0A0C] border border-[#26262C] font-mono text-[10px] sm:text-xs text-[#F5F7FF] flex items-center justify-between shrink-0">
         <span>ACTIVE SESSION TICKETS: <strong class="text-white">{{ dpdpStore.tickets.length }} FILED</strong></span>
-        <span class="text-[#3d8b5e]">LATEST: {{ dpdpStore.tickets[0]?.refNo }} ({{ dpdpStore.tickets[0]?.type }})</span>
+        <span class="text-[#F5F7FF]">LATEST: {{ dpdpStore.tickets[0]?.refNo }} ({{ dpdpStore.tickets[0]?.type }})</span>
       </div>
 
       <!-- Horizontal Scrollable Rights Tabs -->
-      <div class="flex overflow-x-auto gap-2 font-mono text-[10px] sm:text-xs border-b border-[#1e1e20] pb-3 shrink-0 scrollbar-none whitespace-nowrap">
+      <div class="flex overflow-x-auto gap-2 font-mono text-[10px] sm:text-xs border-b border-[#26262C] pb-3 shrink-0 scrollbar-none whitespace-nowrap">
         <button
           @click="activeTab = 'POLICIES'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'POLICIES' ? 'bg-[#4a7ebb] border-[#4a7ebb] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'POLICIES' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           POLICIES
         </button>
@@ -300,7 +300,7 @@ function copyDpoEmail() {
         <button
           @click="activeTab = 'REPORT'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'REPORT' ? 'bg-[#3d8b5e] border-[#3d8b5e] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'REPORT' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-white' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           DATA REPORT (S.11)
         </button>
@@ -308,7 +308,7 @@ function copyDpoEmail() {
         <button
           @click="activeTab = 'ERASURE'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'ERASURE' ? 'bg-[#c44a4a] border-[#c44a4a] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'ERASURE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-white' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           DATA DELETION (SEC 12)
         </button>
@@ -316,7 +316,7 @@ function copyDpoEmail() {
         <button
           @click="activeTab = 'CORRECTION'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'CORRECTION' ? 'bg-[#4a7ebb] border-[#4a7ebb] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'CORRECTION' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           CORRECTION (SEC 12)
         </button>
@@ -324,7 +324,7 @@ function copyDpoEmail() {
         <button
           @click="activeTab = 'NOMINATION'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'NOMINATION' ? 'bg-[#c49a3c] border-[#c49a3c] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'NOMINATION' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           NOMINATE (SEC 14)
         </button>
@@ -332,7 +332,7 @@ function copyDpoEmail() {
         <button
           @click="activeTab = 'GRIEVANCE'; requestStatus = null; formErrors = {}"
           class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'GRIEVANCE' ? 'bg-[#750d37] border-[#750d37] text-white' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+          :class="activeTab === 'GRIEVANCE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
         >
           GRIEVANCE (SEC 13)
         </button>
@@ -342,9 +342,9 @@ function copyDpoEmail() {
       <div class="flex-1 overflow-y-auto pr-1">
 
       <!-- TAB: POLICIES & LEGAL NOTICES -->
-      <div v-if="activeTab === 'POLICIES'" class="space-y-5 font-mono text-xs text-[#a0a0a4] leading-relaxed">
+      <div v-if="activeTab === 'POLICIES'" class="space-y-5 font-mono text-xs text-[#F5F7FF] leading-relaxed">
         <div class="space-y-2">
-          <div class="text-white font-bold uppercase text-xs border-b border-[#1e1e20] pb-1">1. PRIVACY POLICY — DPDP ACT 2023</div>
+          <div class="text-white font-bold uppercase text-xs border-b border-[#26262C] pb-1">1. PRIVACY POLICY — DPDP ACT 2023</div>
           <p>ShadowVerse Private Cloud ("Data Fiduciary") collects and processes personal data strictly in accordance with the Digital Personal Data Protection Act, 2023 (Act 22 of 2023).</p>
           <p><span class="text-white font-bold">Data Collected:</span> Name, email, phone number, Google account UID, device session metadata, and access logs.</p>
           <p><span class="text-white font-bold">Purpose of Processing:</span> Authentication, operator access control, security audit logging, emergency contact allocation, and statutory DPDP compliance.</p>
@@ -353,7 +353,7 @@ function copyDpoEmail() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-white font-bold uppercase text-xs border-b border-[#1e1e20] pb-1">2. YOUR RIGHTS UNDER DPDP ACT 2023</div>
+          <div class="text-white font-bold uppercase text-xs border-b border-[#26262C] pb-1">2. YOUR RIGHTS UNDER DPDP ACT 2023</div>
           <div class="space-y-1.5">
             <div><span class="text-white font-bold">S.11 — Right to Access:</span> Obtain a summary of personal data being processed about you including camera timestamps, facial vector hashes, and identity matches.</div>
             <div><span class="text-white font-bold">S.12 — Right to Correction & Erasure:</span> Correct inaccurate data or request complete deletion of your personal data and surveillance records.</div>
@@ -363,7 +363,7 @@ function copyDpoEmail() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-white font-bold uppercase text-xs border-b border-[#1e1e20] pb-1">3. TERMS & CONDITIONS OF USE</div>
+          <div class="text-white font-bold uppercase text-xs border-b border-[#26262C] pb-1">3. TERMS & CONDITIONS OF USE</div>
           <p>Access is restricted exclusively to authorized personnel holding an active <span class="text-white font-bold">@shadowverse.in</span> domain email account.</p>
           <p><span class="text-white font-bold">Authorized Use:</span> Lawful surveillance monitoring, security incident response, and data protection management within your designated operator role.</p>
           <p><span class="text-white font-bold">Prohibited Use:</span> Unauthorized access, credential sharing, or surveillance outside designated zones. Violations may result in immediate account termination and legal proceedings under Indian law.</p>
@@ -371,34 +371,34 @@ function copyDpoEmail() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-white font-bold uppercase text-xs border-b border-[#1e1e20] pb-1">4. DATA SHARING & THIRD PARTIES</div>
+          <div class="text-white font-bold uppercase text-xs border-b border-[#26262C] pb-1">4. DATA SHARING & THIRD PARTIES</div>
           <p>ShadowVerse does not sell, rent, or share personal data with third parties for marketing. Data may be disclosed to law enforcement solely in compliance with a valid court order under Indian law.</p>
           <p>Google authentication is processed by Google LLC under their own Privacy Policy. ShadowVerse only receives your verified email, display name, and unique Google UID from this authentication.</p>
         </div>
 
         <div class="space-y-2">
-          <div class="text-white font-bold uppercase text-xs border-b border-[#1e1e20] pb-1">5. CONSENT & WITHDRAWAL</div>
+          <div class="text-white font-bold uppercase text-xs border-b border-[#26262C] pb-1">5. CONSENT & WITHDRAWAL</div>
           <p>By accessing this platform, you have provided free, informed, specific, and unambiguous consent to the collection and processing of your personal data as described herein, in accordance with Section 6 of the DPDP Act 2023.</p>
           <p>You may withdraw consent at any time by submitting an Erasure request via the Data Deletion tab. Withdrawal of consent will result in termination of access to this platform.</p>
         </div>
 
-        <div class="p-3 bg-[#4a7ebb]/10 border border-[#4a7ebb]/40 text-[#4a7ebb] font-bold uppercase text-[10px]">
+        <div class="p-3 bg-[#F5F7FF]/10 border border-[#F5F7FF]/40 text-[#F5F7FF] font-bold uppercase text-[10px]">
           // USE THE TABS ABOVE TO EXERCISE YOUR STATUTORY RIGHTS UNDER THE DPDP ACT 2023
         </div>
       </div>
 
       <!-- TAB 1: REQUEST COPY OF PERSONAL DATA REPORT -->
       <div v-if="activeTab === 'REPORT'" class="space-y-4 font-mono text-xs">
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] space-y-1">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1">
           <div class="text-white font-bold uppercase text-xs">// SECTION 11(1) — RIGHT TO ACCESS SUMMARY OF PERSONAL DATA</div>
-          <p class="text-[#a0a0a4] text-[11px] leading-relaxed">
+          <p class="text-[#F5F7FF] text-[11px] leading-relaxed">
             As a Data Principal under DPDP Act Section 11(1), you are entitled to obtain a summary of personal data being processed, camera video timestamps, facial vector hashes, and identity matches.
           </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="dpdp-report-name" class="text-[#555558] block mb-1 uppercase text-[10px]">APPLICANT NAME / IDENTITY: *</label>
+            <label for="dpdp-report-name" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">APPLICANT NAME / IDENTITY: *</label>
             <input
               id="dpdp-report-name"
               v-model="applicantName"
@@ -409,10 +409,10 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.applicantName"
               aria-describedby="report-name-err"
             />
-            <span id="report-name-err" v-if="formErrors.applicantName" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
+            <span id="report-name-err" v-if="formErrors.applicantName" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
           </div>
           <div>
-            <label for="dpdp-report-id" class="text-[#555558] block mb-1 uppercase text-[10px]">VISITOR / RESIDENT ID: *</label>
+            <label for="dpdp-report-id" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">VISITOR / RESIDENT ID: *</label>
             <input
               id="dpdp-report-id"
               v-model="applicantIdNo"
@@ -423,7 +423,7 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.applicantIdNo"
               aria-describedby="report-id-err"
             />
-            <span id="report-id-err" v-if="formErrors.applicantIdNo" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.applicantIdNo }}</span>
+            <span id="report-id-err" v-if="formErrors.applicantIdNo" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.applicantIdNo }}</span>
           </div>
         </div>
 
@@ -437,13 +437,13 @@ function copyDpoEmail() {
         </button>
 
         <!-- Resulting Report -->
-        <div v-if="requestStatus === 'REPORT_GENERATED' && generatedDataReport" class="p-4 bg-[#0a0a0c] border-2 border-[#3d8b5e] space-y-3">
-          <div class="flex items-center justify-between border-b border-[#1e1e20] pb-2">
-            <span class="text-[#3d8b5e] font-bold uppercase">// STATUTORY DATA REPORT GENERATED</span>
+        <div v-if="requestStatus === 'REPORT_GENERATED' && generatedDataReport" class="p-4 bg-[#0A0A0C] border-2 border-[#F5F7FF] space-y-3">
+          <div class="flex items-center justify-between border-b border-[#26262C] pb-2">
+            <span class="text-[#F5F7FF] font-bold uppercase">// STATUTORY DATA REPORT GENERATED</span>
             <span class="text-white">REF: {{ generatedDataReport.refNo }}</span>
           </div>
 
-          <div class="space-y-1.5 text-[11px] text-[#a0a0a4]">
+          <div class="space-y-1.5 text-[11px] text-[#F5F7FF]">
             <div><span class="text-white font-bold">DATA PRINCIPAL:</span> {{ generatedDataReport.principalName }} ({{ generatedDataReport.principalId }})</div>
             <div><span class="text-white font-bold">DATA FIDUCIARY:</span> {{ generatedDataReport.dataFiduciary }}</div>
             <div><span class="text-white font-bold">ASSIGNED DPO:</span> {{ generatedDataReport.dpoAssigned }}</div>
@@ -453,7 +453,7 @@ function copyDpoEmail() {
             <div><span class="text-white font-bold">PURGE SCHEDULE:</span> {{ generatedDataReport.cephPurgeSchedule }}</div>
           </div>
 
-          <button @click="downloadDataReportJson" class="industrial-btn industrial-btn-outline w-full text-xs border-[#3d8b5e] text-white">
+          <button @click="downloadDataReportJson" class="industrial-btn industrial-btn-outline w-full text-xs border-[#F5F7FF] text-white">
             DOWNLOAD OFFICIAL JSON DATA REPORT
           </button>
         </div>
@@ -461,16 +461,16 @@ function copyDpoEmail() {
 
       <!-- TAB 2: REQUEST DATA ERASURE & DELETION -->
       <div v-else-if="activeTab === 'ERASURE'" class="space-y-4 font-mono text-xs">
-        <div class="p-3 bg-[#0a0a0c] border border-[#c44a4a]/40 space-y-1">
-          <div class="text-[#c44a4a] font-bold uppercase text-xs">// SECTION 12(1) — RIGHT TO ERASURE & CRYPTOGRAPHIC PURGING</div>
-          <p class="text-[#a0a0a4] text-[11px] leading-relaxed">
+        <div class="p-3 bg-[#0A0A0C] border border-[#F5F7FF]/40 space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase text-xs">// SECTION 12(1) — RIGHT TO ERASURE & CRYPTOGRAPHIC PURGING</div>
+          <p class="text-[#F5F7FF] text-[11px] leading-relaxed">
             Data Principals may request complete erasure of personal data, video recordings, and facial vector hashes unless preservation is required by order of law.
           </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="dpdp-erasure-name" class="text-[#555558] block mb-1 uppercase text-[10px]">FULL NAME: *</label>
+            <label for="dpdp-erasure-name" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">FULL NAME: *</label>
             <input
               id="dpdp-erasure-name"
               v-model="applicantName"
@@ -481,10 +481,10 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.applicantName"
               aria-describedby="erasure-name-err"
             />
-            <span id="erasure-name-err" v-if="formErrors.applicantName" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
+            <span id="erasure-name-err" v-if="formErrors.applicantName" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
           </div>
           <div>
-            <label for="dpdp-erasure-phone" class="text-[#555558] block mb-1 uppercase text-[10px]">PHONE / IDENTITY NUMBER: *</label>
+            <label for="dpdp-erasure-phone" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">PHONE / IDENTITY NUMBER: *</label>
             <input
               id="dpdp-erasure-phone"
               v-model="applicantPhone"
@@ -495,12 +495,12 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.applicantPhone"
               aria-describedby="erasure-phone-err"
             />
-            <span id="erasure-phone-err" v-if="formErrors.applicantPhone" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.applicantPhone }}</span>
+            <span id="erasure-phone-err" v-if="formErrors.applicantPhone" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.applicantPhone }}</span>
           </div>
         </div>
 
         <div>
-          <label for="dpdp-erasure-reason" class="text-[#555558] block mb-1 uppercase text-[10px]">REASON FOR ERASURE REQUEST:</label>
+          <label for="dpdp-erasure-reason" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">REASON FOR ERASURE REQUEST:</label>
           <textarea
             id="dpdp-erasure-reason"
             v-model="reqReason"
@@ -512,16 +512,16 @@ function copyDpoEmail() {
         <button
           @click="handleErasureRequest"
           :disabled="isProcessing"
-          class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#c44a4a] bg-[#c44a4a]"
+          class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#F5F7FF] bg-[#F5F7FF]"
         >
           <span v-if="isProcessing">DISPATCHING CEPH PURGE INSTRUCTION...</span>
           <span v-else>SUBMIT STATUTORY ERASURE REQUEST</span>
         </button>
 
-        <div v-if="requestStatus === 'ERASURE_SCHEDULED'" class="p-3.5 bg-[#c44a4a]/15 border border-[#c44a4a] text-center space-y-1">
-          <div class="text-[#c44a4a] font-bold uppercase">// STATUTORY ERASURE INSTRUCTION FILED</div>
+        <div v-if="requestStatus === 'ERASURE_SCHEDULED'" class="p-3.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-center space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase">// STATUTORY ERASURE INSTRUCTION FILED</div>
           <div class="text-white text-xs">REFERENCE NO: [ {{ generatedRefNo }} ]</div>
-          <p class="text-[10px] text-[#a0a0a4]">
+          <p class="text-[10px] text-[#F5F7FF]">
             CEPH CLUSTER HAS REGISTERED CRYPTOGRAPHIC PURGE MANDATE. DATA PURGING COMPLETE WITHIN 48 HOURS. DPO ARUN KUMAR PILLAI NOTIFIED.
           </p>
         </div>
@@ -529,16 +529,16 @@ function copyDpoEmail() {
 
       <!-- TAB 3: REQUEST DATA CORRECTION -->
       <div v-else-if="activeTab === 'CORRECTION'" class="space-y-4 font-mono text-xs">
-        <div class="p-3 bg-[#0a0a0c] border border-[#4a7ebb]/40 space-y-1">
-          <div class="text-[#4a7ebb] font-bold uppercase text-xs">// SECTION 12(1) — RIGHT TO CORRECTION & COMPLETION</div>
-          <p class="text-[#a0a0a4] text-[11px] leading-relaxed">
+        <div class="p-3 bg-[#0A0A0C] border border-[#F5F7FF]/40 space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase text-xs">// SECTION 12(1) — RIGHT TO CORRECTION & COMPLETION</div>
+          <p class="text-[#F5F7FF] text-[11px] leading-relaxed">
             Request correction, updating, or completion of inaccurate identity categorization or visitor profile attributes.
           </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="dpdp-corr-name" class="text-[#555558] block mb-1 uppercase text-[10px]">CURRENT RECORDED NAME: *</label>
+            <label for="dpdp-corr-name" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">CURRENT RECORDED NAME: *</label>
             <input
               id="dpdp-corr-name"
               v-model="applicantName"
@@ -549,10 +549,10 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.applicantName"
               aria-describedby="corr-name-err"
             />
-            <span id="corr-name-err" v-if="formErrors.applicantName" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
+            <span id="corr-name-err" v-if="formErrors.applicantName" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.applicantName }}</span>
           </div>
           <div>
-            <label for="dpdp-corr-val" class="text-[#555558] block mb-1 uppercase text-[10px]">CORRECTED VALUE / DETAILS: *</label>
+            <label for="dpdp-corr-val" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">CORRECTED VALUE / DETAILS: *</label>
             <input
               id="dpdp-corr-val"
               v-model="correctedDetails"
@@ -563,33 +563,33 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.correctedDetails"
               aria-describedby="corr-val-err"
             />
-            <span id="corr-val-err" v-if="formErrors.correctedDetails" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.correctedDetails }}</span>
+            <span id="corr-val-err" v-if="formErrors.correctedDetails" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.correctedDetails }}</span>
           </div>
         </div>
 
-        <button @click="handleCorrectionRequest" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#4a7ebb] bg-[#4a7ebb]">
+        <button @click="handleCorrectionRequest" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#F5F7FF] bg-[#F5F7FF]">
           <span v-if="isProcessing">SUBMITTING CORRECTION...</span>
           <span v-else>SUBMIT CORRECTION NOTICE</span>
         </button>
 
-        <div v-if="requestStatus === 'CORRECTION_LOGGED'" class="p-3.5 bg-[#4a7ebb]/15 border border-[#4a7ebb] text-center space-y-1">
-          <div class="text-[#4a7ebb] font-bold uppercase">// CORRECTION NOTICE RECORDED</div>
+        <div v-if="requestStatus === 'CORRECTION_LOGGED'" class="p-3.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-center space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase">// CORRECTION NOTICE RECORDED</div>
           <div class="text-white text-xs">REF NO: [ {{ generatedRefNo }} ]</div>
         </div>
       </div>
 
       <!-- TAB 4: NOMINATE AN INDIVIDUAL -->
       <div v-else-if="activeTab === 'NOMINATION'" class="space-y-4 font-mono text-xs">
-        <div class="p-3 bg-[#0a0a0c] border border-[#c49a3c]/40 space-y-1">
-          <div class="text-[#c49a3c] font-bold uppercase text-xs">// SECTION 14 — RIGHT TO NOMINATE</div>
-          <p class="text-[#a0a0a4] text-[11px] leading-relaxed">
+        <div class="p-3 bg-[#0A0A0C] border border-[#F5F7FF]/40 space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase text-xs">// SECTION 14 — RIGHT TO NOMINATE</div>
+          <p class="text-[#F5F7FF] text-[11px] leading-relaxed">
             Nominate an individual to exercise Data Principal rights on your behalf in the event of death or incapacity.
           </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="dpdp-nom-name" class="text-[#555558] block mb-1 uppercase text-[10px]">NOMINEE FULL NAME: *</label>
+            <label for="dpdp-nom-name" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">NOMINEE FULL NAME: *</label>
             <input
               id="dpdp-nom-name"
               v-model="nomineeName"
@@ -600,10 +600,10 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.nomineeName"
               aria-describedby="nom-name-err"
             />
-            <span id="nom-name-err" v-if="formErrors.nomineeName" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.nomineeName }}</span>
+            <span id="nom-name-err" v-if="formErrors.nomineeName" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.nomineeName }}</span>
           </div>
           <div>
-            <label for="dpdp-nom-contact" class="text-[#555558] block mb-1 uppercase text-[10px]">NOMINEE CONTACT / RELATION: *</label>
+            <label for="dpdp-nom-contact" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">NOMINEE CONTACT / RELATION: *</label>
             <input
               id="dpdp-nom-contact"
               v-model="nomineeContact"
@@ -614,42 +614,42 @@ function copyDpoEmail() {
               :aria-invalid="!!formErrors.nomineeContact"
               aria-describedby="nom-contact-err"
             />
-            <span id="nom-contact-err" v-if="formErrors.nomineeContact" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.nomineeContact }}</span>
+            <span id="nom-contact-err" v-if="formErrors.nomineeContact" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.nomineeContact }}</span>
           </div>
         </div>
 
-        <button @click="handleNominationSubmit" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#c49a3c] bg-[#c49a3c]">
+        <button @click="handleNominationSubmit" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#F5F7FF] bg-[#F5F7FF]">
           <span v-if="isProcessing">REGISTERING NOMINEE...</span>
           <span v-else>REGISTER NOMINEE ON CEPH REGISTRY</span>
         </button>
 
-        <div v-if="requestStatus === 'NOMINEE_REGISTERED'" class="p-3.5 bg-[#c49a3c]/15 border border-[#c49a3c] text-center space-y-1">
-          <div class="text-[#c49a3c] font-bold uppercase">// NOMINEE REGISTERED</div>
+        <div v-if="requestStatus === 'NOMINEE_REGISTERED'" class="p-3.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-center space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase">// NOMINEE REGISTERED</div>
           <div class="text-white text-xs">REGISTRATION REF: [ {{ generatedRefNo }} ]</div>
         </div>
       </div>
 
       <!-- TAB 5: GRIEVANCE REDRESSAL -->
       <div v-else-if="activeTab === 'GRIEVANCE'" class="space-y-4 font-mono text-xs">
-        <div class="p-3 bg-[#0a0a0c] border border-[#750d37]/40 space-y-1">
-          <div class="text-[#750d37] font-bold uppercase text-xs">// SECTION 13 — GRIEVANCE REDRESSAL & APPEAL</div>
-          <p class="text-[#a0a0a4] text-[11px] leading-relaxed">
+        <div class="p-3 bg-[#0A0A0C] border border-[#F5F7FF]/40 space-y-1">
+          <div class="text-[#F5F7FF] font-bold uppercase text-xs">// SECTION 13 — GRIEVANCE REDRESSAL & APPEAL</div>
+          <p class="text-[#F5F7FF] text-[11px] leading-relaxed">
             Submit a formal grievance regarding data processing directly to Data Protection Officer Arun Kumar Pillai.
           </p>
         </div>
 
-        <div class="p-3 bg-[#111113] border border-[#1e1e20] flex items-center justify-between text-[#a0a0a4]">
+        <div class="p-3 bg-[#101012] border border-[#26262C] flex items-center justify-between text-[#F5F7FF]">
           <div>
             <div><span class="text-white font-bold">DPO NAME:</span> ARUN KUMAR PILLAI</div>
             <div><span class="text-white font-bold">OFFICIAL DPO EMAIL:</span> coo@shadowverse.in</div>
           </div>
-          <button @click="copyDpoEmail" class="px-2.5 py-1 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[10px] font-bold uppercase hover:bg-[#750d37] transition-all">
+          <button @click="copyDpoEmail" class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] font-bold uppercase hover:bg-[#F5F7FF] transition-all">
             COPY DPO EMAIL
           </button>
         </div>
 
         <div>
-          <label for="dpdp-grievance-desc" class="text-[#555558] block mb-1 uppercase text-[10px]">STATUTORY GRIEVANCE DESCRIPTION: *</label>
+          <label for="dpdp-grievance-desc" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">STATUTORY GRIEVANCE DESCRIPTION: *</label>
           <textarea
             id="dpdp-grievance-desc"
             v-model="grievanceText"
@@ -660,18 +660,18 @@ function copyDpoEmail() {
             :aria-invalid="!!formErrors.grievanceText"
             aria-describedby="grievance-err"
           ></textarea>
-          <span id="grievance-err" v-if="formErrors.grievanceText" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.grievanceText }}</span>
+          <span id="grievance-err" v-if="formErrors.grievanceText" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.grievanceText }}</span>
         </div>
 
-        <button @click="handleGrievanceSubmit" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#750d37] bg-[#750d37]">
+        <button @click="handleGrievanceSubmit" :disabled="isProcessing" class="industrial-btn industrial-btn-primary w-full py-3 text-xs border-[#F5F7FF] bg-[#F5F7FF]">
           <span v-if="isProcessing">TRANSMITTING TO DPO...</span>
           <span v-else>TRANSMIT GRIEVANCE TO DPO ARUN KUMAR PILLAI</span>
         </button>
 
-        <div v-if="requestStatus === 'GRIEVANCE_ESCALATED'" class="p-3.5 bg-[#750d37]/20 border border-[#750d37] text-center space-y-1">
+        <div v-if="requestStatus === 'GRIEVANCE_ESCALATED'" class="p-3.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-center space-y-1">
           <div class="text-white font-bold uppercase">// GRIEVANCE DISPATCHED TO DPO</div>
           <div class="text-white text-xs">TICKET REF: [ {{ generatedRefNo }} ]</div>
-          <p class="text-[10px] text-[#a0a0a4]">
+          <p class="text-[10px] text-[#F5F7FF]">
             DPO ARUN KUMAR PILLAI (coo@shadowverse.in) WILL RESPOND WITHIN STATUTORY 7-DAY WINDOW. APPEAL MAY BE FILED WITH DPBI IF UNRESOLVED.
           </p>
         </div>

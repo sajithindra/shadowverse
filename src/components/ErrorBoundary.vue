@@ -22,18 +22,18 @@ function retry() {
 </script>
 
 <template>
-  <div v-if="hasError" class="p-6 my-6 bg-[#0a0a0c] border-2 border-[#c44a4a] industrial-card space-y-4 max-w-2xl mx-auto font-mono">
-    <div class="flex items-center gap-2 pb-3 border-b border-[#c44a4a]">
-      <span class="w-3 h-3 rounded-full bg-[#c44a4a] animate-ping"></span>
-      <span class="text-xs text-[#c44a4a] font-bold tracking-widest uppercase">// SYSTEM EXCEPTION CAUGHT</span>
+  <div v-if="hasError" class="p-6 my-6 bg-[#0A0A0C] border-2 border-[#F5F7FF] industrial-card space-y-4 max-w-2xl mx-auto font-mono">
+    <div class="flex items-center gap-2 pb-3 border-b border-[#F5F7FF]">
+      <span class="w-3 h-3 rounded-full bg-[#F5F7FF] animate-ping"></span>
+      <span class="text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// SYSTEM EXCEPTION CAUGHT</span>
     </div>
 
     <div class="space-y-2">
       <h3 class="text-base font-black text-white uppercase">RECOVERABLE APPLICATION ERROR</h3>
-      <p class="text-xs text-[#e8e8ea] leading-relaxed">
+      <p class="text-xs text-[#F5F7FF] leading-relaxed">
         {{ errorMessage || 'A runtime component rendering error occurred.' }}
       </p>
-      <div class="p-2.5 bg-[#111113] border border-[#1e1e20] text-[10px] text-[#88888c]">
+      <div class="p-2.5 bg-[#101012] border border-[#26262C] text-[10px] text-[#F5F7FF]">
         CONTEXT: {{ errorDetails }}
       </div>
     </div>

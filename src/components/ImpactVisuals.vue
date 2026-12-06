@@ -12,15 +12,15 @@ import { computed, ref } from 'vue'
  * ratio this lopsided is a dot grid, not a bar — at 6 against 200 a bar chart
  * renders one mark as a hairline and reads as a mistake.
  *
- * Colours are the deck's own #e02870 / #4a7ebb / #3d8b5e, which pass all six
+ * Colours are the deck's own #F5F7FF / #F5F7FF / #F5F7FF, which pass all six
  * palette checks together; a neutral carries "everything else".
  */
 
 const segments = [
-  { label: 'Theft & stock loss', value: 42, color: '#e02870' },
-  { label: 'People in restricted areas', value: 27, color: '#4a7ebb' },
-  { label: 'Safety incidents', value: 19, color: '#3d8b5e' },
-  { label: 'Everything else', value: 12, color: '#5a5a60' },
+  { label: 'Theft & stock loss', value: 42, color: '#F5F7FF' },
+  { label: 'People in restricted areas', value: 27, color: '#F5F7FF' },
+  { label: 'Safety incidents', value: 19, color: '#F5F7FF' },
+  { label: 'Everything else', value: 12, color: '#71717A' },
 ]
 
 const R = 70
@@ -48,10 +48,10 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
 <template>
   <div class="grid lg:grid-cols-2 gap-4 md:gap-6">
     <!-- Part-to-whole: what the alerts are -->
-    <figure class="industrial-card bg-[#0a0a0c] p-4 sm:p-6 shadow-xl m-0">
+    <figure class="industrial-card bg-[#0A0A0C] p-4 sm:p-6 shadow-xl m-0">
       <figcaption class="mb-4">
         <h3 class="text-white font-black text-base sm:text-lg tracking-tight">What the alerts turn out to be</h3>
-        <p class="text-[#88888c] text-xs mt-1">A typical month across a retail group.</p>
+        <p class="text-[#F5F7FF] text-xs mt-1">A typical month across a retail group.</p>
       </figcaption>
 
       <div class="flex flex-col sm:flex-row items-center gap-5">
@@ -82,7 +82,7 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
             @mouseleave="hover = null"
           >
             <span class="w-2.5 h-2.5 shrink-0" :style="{ background: s.color }"></span>
-            <span class="text-[#c8c8cc] flex-1 min-w-0 truncate">{{ s.label }}</span>
+            <span class="text-[#F5F7FF] flex-1 min-w-0 truncate">{{ s.label }}</span>
             <span class="text-white font-bold tabular-nums">{{ s.value }}%</span>
           </li>
         </ul>
@@ -90,12 +90,12 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
     </figure>
 
     <!-- Ratio: what one person can actually cover -->
-    <figure class="industrial-card bg-[#0a0a0c] p-4 sm:p-6 shadow-xl m-0">
+    <figure class="industrial-card bg-[#0A0A0C] p-4 sm:p-6 shadow-xl m-0">
       <figcaption class="mb-4">
         <h3 class="text-white font-black text-base sm:text-lg tracking-tight">
           One person, two hundred cameras
         </h3>
-        <p class="text-[#88888c] text-xs mt-1">
+        <p class="text-[#F5F7FF] text-xs mt-1">
           Each square is a camera. The lit ones are what a person can realistically follow at once.
         </p>
       </figcaption>
@@ -106,18 +106,18 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
           v-for="d in dots"
           :key="d"
           class="aspect-square"
-          :style="{ background: d < WATCHED ? '#e02870' : '#1e1e20' }"
+          :style="{ background: d < WATCHED ? '#F5F7FF' : '#26262C' }"
         ></span>
       </div>
 
       <div class="flex items-baseline gap-5 font-mono">
         <div>
-          <div class="text-2xl font-black text-[#e02870] tabular-nums">{{ WATCHED }}</div>
-          <div class="text-[10px] text-[#88888c] uppercase tracking-wider">Watched by a person</div>
+          <div class="text-2xl font-black text-[#F5F7FF] tabular-nums">{{ WATCHED }}</div>
+          <div class="text-[10px] text-[#F5F7FF] uppercase tracking-wider">Watched by a person</div>
         </div>
         <div>
           <div class="text-2xl font-black text-white tabular-nums">{{ TOTAL }}</div>
-          <div class="text-[10px] text-[#88888c] uppercase tracking-wider">Watched by Shadowverse</div>
+          <div class="text-[10px] text-[#F5F7FF] uppercase tracking-wider">Watched by Shadowverse</div>
         </div>
       </div>
     </figure>

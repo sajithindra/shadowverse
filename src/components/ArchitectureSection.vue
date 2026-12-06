@@ -13,21 +13,21 @@ const names = [
     name: 'Shadowverse',
     role: 'The server',
     detail: 'The box in your building that everything runs on. Buy it once; nothing goes to the cloud.',
-    accent: '#750d37',
+    accent: '#F5F7FF',
     icon: 'dns',
   },
   {
     name: 'ShadowWatch',
     role: 'The screen you look at',
     detail: 'Every camera from every branch in one place — live view, playback and reports.',
-    accent: '#4a7ebb',
+    accent: '#F5F7FF',
     icon: 'grid_view',
   },
   {
     name: 'ShadowVision',
     role: 'The part that watches',
     detail: 'The AI that actually looks at the feeds, spots what matters and raises the alert.',
-    accent: '#3d8b5e',
+    accent: '#F5F7FF',
     icon: 'visibility',
   },
 ]
@@ -39,7 +39,7 @@ const steps = [
     title: 'Your cameras stay',
     detail:
       'Whatever you already have — Hikvision, Dahua, CP Plus, Axis, anything ONVIF. Nothing gets replaced and no new wiring is needed.',
-    accent: '#750d37',
+    accent: '#F5F7FF',
   },
   {
     n: '02',
@@ -47,7 +47,7 @@ const steps = [
     title: 'One server in your building',
     detail:
       'The feeds come into a server on your own premises. Footage is never uploaded anywhere, so there is no monthly cloud bill and no outside access.',
-    accent: '#4a7ebb',
+    accent: '#F5F7FF',
   },
   {
     n: '03',
@@ -55,7 +55,7 @@ const steps = [
     title: 'It watches everything',
     detail:
       'Every camera, every hour, at the same level of attention. It looks for the specific things you told it to care about and ignores the rest.',
-    accent: '#3d8b5e',
+    accent: '#F5F7FF',
   },
   {
     n: '04',
@@ -63,7 +63,7 @@ const steps = [
     title: 'The right person is told',
     detail:
       'An alert goes to the manager who can act on it, on WhatsApp or the screen in front of them, with the video clip already attached.',
-    accent: '#750d37',
+    accent: '#F5F7FF',
   },
 ]
 </script>
@@ -71,7 +71,7 @@ const steps = [
 <template>
   <section
     id="architecture"
-    class="py-12 md:py-24 px-4 md:px-12 lg:px-20 border-t border-[#1e1e20] bg-[#0a0a0c]"
+    class="py-12 md:py-24 px-4 md:px-12 lg:px-20 border-t border-[#26262C] bg-[#0A0A0C]"
   >
     <div class="max-w-7xl mx-auto">
       <div class="section-tag mb-3 md:mb-4 text-xs sm:text-sm font-bold">// HOW IT WORKS</div>
@@ -79,9 +79,9 @@ const steps = [
         class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight mb-3 leading-[1.15]"
       >
         FOUR STEPS.<br />
-        <span style="color: #750d37">NO NEW CAMERAS.</span>
+        <span style="color: #F5F7FF">NO NEW CAMERAS.</span>
       </h2>
-      <p class="text-[#c8c8cc] text-sm sm:text-base mb-8 md:mb-12 leading-relaxed max-w-2xl">
+      <p class="text-[#F5F7FF] text-sm sm:text-base mb-8 md:mb-12 leading-relaxed max-w-2xl">
         Three names, one system. Here is what each one is, and what happens between the camera
         on your wall and an alert on someone's phone.
       </p>
@@ -91,7 +91,7 @@ const steps = [
         <div
           v-for="item in names"
           :key="item.name"
-          class="industrial-card bg-[#111113] p-5 border-l-4 shadow-lg"
+          class="industrial-card bg-[#101012] p-5 border-l-4 shadow-lg"
           :style="{ borderLeftColor: item.accent }"
         >
           <div class="flex items-center gap-2.5 mb-2">
@@ -101,7 +101,7 @@ const steps = [
           <div class="font-mono text-[11px] font-bold uppercase tracking-wider mb-1.5" :style="{ color: item.accent }">
             {{ item.role }}
           </div>
-          <p class="text-[#c8c8cc] text-xs sm:text-sm leading-relaxed">{{ item.detail }}</p>
+          <p class="text-[#F5F7FF] text-xs sm:text-sm leading-relaxed">{{ item.detail }}</p>
         </div>
       </div>
 
@@ -111,7 +111,7 @@ const steps = [
         <li
           v-for="step in steps"
           :key="step.n"
-          class="industrial-card bg-[#111113] p-5 border-t-4 shadow-lg flex flex-col"
+          class="industrial-card bg-[#101012] p-5 border-t-4 shadow-lg flex flex-col"
           :style="{ borderTopColor: step.accent }"
         >
           <div class="flex items-center gap-3 mb-3">
@@ -124,7 +124,7 @@ const steps = [
             </span>
           </div>
           <h3 class="text-white font-black text-base tracking-tight mb-1.5">{{ step.title }}</h3>
-          <p class="text-[#c8c8cc] text-xs sm:text-sm leading-relaxed">{{ step.detail }}</p>
+          <p class="text-[#F5F7FF] text-xs sm:text-sm leading-relaxed">{{ step.detail }}</p>
         </li>
       </ol>
     </div>

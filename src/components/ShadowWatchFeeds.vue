@@ -296,28 +296,28 @@ const capacityMetrics = computed(() => {
 <template>
   <section
     id="shadowwatch"
-    class="py-12 md:py-20 px-4 md:px-12 lg:px-20 border-t border-[#1e1e20] bg-[#0a0a0c]"
+    class="py-12 md:py-20 px-4 md:px-12 lg:px-20 border-t border-[#26262C] bg-[#0A0A0C]"
   >
     <div class="max-w-6xl mx-auto space-y-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto space-y-3">
-        <div class="section-tag text-xs font-bold font-mono text-[#3d8b5e]">
+        <div class="section-tag text-xs font-bold font-mono text-[#F5F7FF]">
           // SHADOWWATCH — 12,000+ CAMERA MANAGEMENT PLATFORM
         </div>
         <h2
           class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-tight"
         >
           SHADOWWATCH CAPACITY<br />
-          <span style="color: #750d37">SIMULATOR</span>
+          <span style="color: #F5F7FF">SIMULATOR</span>
         </h2>
-        <p class="text-[#c8c8cc] text-sm sm:text-base leading-relaxed">
+        <p class="text-[#F5F7FF] text-sm sm:text-base leading-relaxed">
           Pick your hardware and see how many cameras it covers. Useful if you are working out what
           a site actually needs.
         </p>
         <div class="pt-2">
           <router-link
             to="/shadowwatch"
-            class="inline-flex items-center gap-2 px-4 py-2 bg-[#750d37]/20 border border-[#750d37] hover:bg-[#750d37] text-white text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md hover:scale-[1.02] active:scale-95"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-[#F5F7FF]/20 border border-[#F5F7FF] hover:bg-[#F5F7FF] text-[#101012] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md hover:scale-[1.02] active:scale-95"
           >
             <span>FULL SHADOWWATCH SPECIFICATIONS & COMPLIANCE PROPERTIES</span>
             <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -327,7 +327,7 @@ const capacityMetrics = computed(() => {
 
       <!-- Main 2-Column Calculator Box -->
       <div
-        class="industrial-card p-6 md:p-8 border border-[#1e1e20] bg-[#111113] shadow-2xl font-mono"
+        class="industrial-card p-6 md:p-8 border border-[#26262C] bg-[#101012] shadow-2xl font-mono"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- LEFT COLUMN: Inputs & Controls (7 Cols) -->
@@ -339,13 +339,13 @@ const capacityMetrics = computed(() => {
                   for="gpu-model-select"
                   class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2"
                 >
-                  <span class="material-symbols-outlined text-[#750d37] text-base"
+                  <span class="material-symbols-outlined text-[#F5F7FF] text-base"
                     >developer_board</span
                   >
                   <span>1. CHOOSE GRAPHICS CARD (GPU MODEL)</span>
                 </label>
                 <span
-                  class="text-[11px] text-[#3d8b5e] font-bold bg-[#3d8b5e]/10 px-2 py-0.5 border border-[#3d8b5e]/30"
+                  class="text-[11px] text-[#F5F7FF] font-bold bg-[#F5F7FF]/10 px-2 py-0.5 border border-[#F5F7FF]/30"
                 >
                   {{ activeGpu.vramGb }} GB VRAM
                 </span>
@@ -367,9 +367,9 @@ const capacityMetrics = computed(() => {
               <div class="space-y-2">
                 <label
                   for="resolution-select"
-                  class="text-xs font-bold text-[#88888c] uppercase flex items-center gap-1.5"
+                  class="text-xs font-bold text-[#F5F7FF] uppercase flex items-center gap-1.5"
                 >
-                  <span class="material-symbols-outlined text-[#4a7ebb] text-sm">aspect_ratio</span>
+                  <span class="material-symbols-outlined text-[#F5F7FF] text-sm">aspect_ratio</span>
                   <span>RESOLUTION</span>
                 </label>
                 <select
@@ -388,9 +388,9 @@ const capacityMetrics = computed(() => {
               <div class="space-y-2">
                 <label
                   for="framerate-select"
-                  class="text-xs font-bold text-[#88888c] uppercase flex items-center gap-1.5"
+                  class="text-xs font-bold text-[#F5F7FF] uppercase flex items-center gap-1.5"
                 >
-                  <span class="material-symbols-outlined text-[#3d8b5e] text-sm">speed</span>
+                  <span class="material-symbols-outlined text-[#F5F7FF] text-sm">speed</span>
                   <span>FRAME RATE</span>
                 </label>
                 <select
@@ -407,14 +407,14 @@ const capacityMetrics = computed(() => {
             </div>
 
             <!-- 3. Feature-Based Vision AI Suite Checkboxes -->
-            <div class="space-y-3 pt-3 border-t border-[#1e1e20]">
+            <div class="space-y-3 pt-3 border-t border-[#26262C]">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="text-white uppercase flex items-center gap-2">
-                  <span class="material-symbols-outlined text-[#3d8b5e] text-base">psychology</span>
+                  <span class="material-symbols-outlined text-[#F5F7FF] text-base">psychology</span>
                   <span>2. VISION AI FEATURES</span>
                 </span>
                 <span
-                  class="text-[11px] text-[#750d37] font-bold bg-[#750d37]/10 px-2 py-0.5 border border-[#750d37]/30"
+                  class="text-[11px] text-[#F5F7FF] font-bold bg-[#F5F7FF]/10 px-2 py-0.5 border border-[#F5F7FF]/30"
                 >
                   {{ selectedFeatureIds.length }} Agent{{
                     selectedFeatureIds.length !== 1 ? 's' : ''
@@ -431,8 +431,8 @@ const capacityMetrics = computed(() => {
                   class="p-3 text-left border transition-all flex flex-col justify-between text-xs cursor-pointer space-y-1.5"
                   :class="
                     selectedFeatureIds.includes(feat.id)
-                      ? 'bg-[#180b12] border-[#750d37] text-white shadow-md ring-1 ring-[#750d37]'
-                      : 'bg-[#08080a] border-[#1e1e20] text-[#88888c] hover:border-[#444] hover:text-white'
+                      ? 'bg-[#0A0A0C] border-[#F5F7FF] text-white shadow-md ring-1 ring-[#F5F7FF]'
+                      : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:border-[#444] hover:text-white'
                   "
                 >
                   <div class="flex items-center justify-between gap-2">
@@ -440,7 +440,7 @@ const capacityMetrics = computed(() => {
                       <span
                         class="material-symbols-outlined text-sm"
                         :class="
-                          selectedFeatureIds.includes(feat.id) ? 'text-[#750d37]' : 'text-[#88888c]'
+                          selectedFeatureIds.includes(feat.id) ? 'text-[#F5F7FF]' : 'text-[#F5F7FF]'
                         "
                       >
                         {{ feat.icon }}
@@ -451,7 +451,7 @@ const capacityMetrics = computed(() => {
                       class="w-4 h-4 border flex items-center justify-center shrink-0 text-[10px]"
                       :class="
                         selectedFeatureIds.includes(feat.id)
-                          ? 'bg-[#750d37] border-[#9a1a4e] text-white'
+                          ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]'
                           : 'border-[#444]'
                       "
                     >
@@ -459,12 +459,12 @@ const capacityMetrics = computed(() => {
                     </span>
                   </div>
                   <div
-                    class="text-[10px] text-[#88888c] leading-tight flex items-center justify-between"
+                    class="text-[10px] text-[#F5F7FF] leading-tight flex items-center justify-between"
                   >
                     <span>{{ feat.description }}</span>
                     <span
                       v-if="feat.badge"
-                      class="text-[8px] bg-[#750d37] text-white px-1 py-0.2 uppercase font-bold shrink-0"
+                      class="text-[8px] bg-[#F5F7FF] text-[#101012] px-1 py-0.2 uppercase font-bold shrink-0"
                     >
                       {{ feat.badge }}
                     </span>
@@ -476,20 +476,20 @@ const capacityMetrics = computed(() => {
 
           <!-- RIGHT COLUMN: Output Dashboard & Capacity Cards (5 Cols) -->
           <div
-            class="lg:col-span-5 p-5 md:p-6 bg-[#08080a] border border-[#1e1e20] space-y-6 flex flex-col justify-between h-full shadow-inner"
+            class="lg:col-span-5 p-5 md:p-6 bg-[#0A0A0C] border border-[#26262C] space-y-6 flex flex-col justify-between h-full shadow-inner"
           >
             <div class="space-y-5">
               <!-- Selected Hardware Info Header -->
-              <div class="border-b border-[#1e1e20] pb-3.5 flex items-center justify-between">
+              <div class="border-b border-[#26262C] pb-3.5 flex items-center justify-between">
                 <div>
-                  <span class="text-[10px] text-[#88888c] uppercase font-bold block"
+                  <span class="text-[10px] text-[#F5F7FF] uppercase font-bold block"
                     >SELECTED HARDWARE</span
                   >
                   <div class="text-lg font-black text-white mt-0.5">{{ activeGpu.model }}</div>
-                  <div class="text-xs text-[#3d8b5e] font-bold mt-0.5">{{ activeGpu.tag }}</div>
+                  <div class="text-xs text-[#F5F7FF] font-bold mt-0.5">{{ activeGpu.tag }}</div>
                 </div>
                 <span
-                  class="text-[9px] font-bold px-2 py-1 bg-[#1e1e24] text-[#88888c] border border-[#1e1e20] uppercase"
+                  class="text-[9px] font-bold px-2 py-1 bg-[#26262C] text-[#F5F7FF] border border-[#26262C] uppercase"
                 >
                   {{ activeGpu.category }} Tier
                 </span>
@@ -497,17 +497,17 @@ const capacityMetrics = computed(() => {
 
               <!-- Interactive Deployment Mode Switcher -->
               <div class="space-y-2">
-                <span class="text-[10px] text-[#88888c] uppercase font-bold block"
+                <span class="text-[10px] text-[#F5F7FF] uppercase font-bold block"
                   >// DISPLAY DEPLOYMENT MODE</span
                 >
-                <div class="grid grid-cols-3 gap-1 bg-[#111113] p-1 border border-[#1e1e20]">
+                <div class="grid grid-cols-3 gap-1 bg-[#101012] p-1 border border-[#26262C]">
                   <button
                     @click="activeViewMode = 'ai'"
                     class="py-2.5 text-[10px] font-bold transition-all text-center cursor-pointer"
                     :class="
                       activeViewMode === 'ai'
-                        ? 'bg-[#750d37] text-white shadow'
-                        : 'text-[#88888c] hover:text-white'
+                        ? 'bg-[#F5F7FF] text-[#101012] shadow'
+                        : 'text-[#F5F7FF] hover:text-white'
                     "
                   >
                     Full AI
@@ -517,8 +517,8 @@ const capacityMetrics = computed(() => {
                     class="py-2.5 text-[10px] font-bold transition-all text-center cursor-pointer"
                     :class="
                       activeViewMode === 'mix'
-                        ? 'bg-[#4a7ebb] text-white shadow'
-                        : 'text-[#88888c] hover:text-white'
+                        ? 'bg-[#F5F7FF] text-[#101012] shadow'
+                        : 'text-[#F5F7FF] hover:text-white'
                     "
                   >
                     50/50 Mix
@@ -528,8 +528,8 @@ const capacityMetrics = computed(() => {
                     class="py-2.5 text-[10px] font-bold transition-all text-center cursor-pointer"
                     :class="
                       activeViewMode === 'stream'
-                        ? 'bg-[#3d8b5e] text-white shadow'
-                        : 'text-[#88888c] hover:text-white'
+                        ? 'bg-[#F5F7FF] text-[#101012] shadow'
+                        : 'text-[#F5F7FF] hover:text-white'
                     "
                   >
                     Stream Only
@@ -541,18 +541,18 @@ const capacityMetrics = computed(() => {
               <div class="space-y-3">
                 <!-- Streaming Card -->
                 <div
-                  class="p-4 bg-[#111113] border border-[#3d8b5e]/40 flex items-center justify-between transition-all hover:border-[#3d8b5e]"
+                  class="p-4 bg-[#101012] border border-[#F5F7FF]/40 flex items-center justify-between transition-all hover:border-[#F5F7FF]"
                 >
                   <div>
-                    <span class="text-[10px] text-[#88888c] uppercase font-bold block"
+                    <span class="text-[10px] text-[#F5F7FF] uppercase font-bold block"
                       >SHADOWWATCH (STREAMING)</span
                     >
-                    <span class="text-xs text-[#3d8b5e] font-bold"
+                    <span class="text-xs text-[#F5F7FF] font-bold"
                       >Pure Video Stream Ingestion</span
                     >
                   </div>
                   <div class="text-right">
-                    <div class="text-2xl font-black text-[#3d8b5e] leading-none">
+                    <div class="text-2xl font-black text-[#F5F7FF] leading-none">
                       <template v-if="activeViewMode === 'stream'">
                         {{ capacityMetrics.minStreamOnly }} – {{ capacityMetrics.maxStreamOnly }}
                       </template>
@@ -561,24 +561,24 @@ const capacityMetrics = computed(() => {
                       </template>
                       <template v-else>—</template>
                     </div>
-                    <span class="text-[10px] text-[#88888c] font-normal">Streams</span>
+                    <span class="text-[10px] text-[#F5F7FF] font-normal">Streams</span>
                   </div>
                 </div>
 
                 <!-- AI Feeds Card -->
                 <div
-                  class="p-4 bg-[#111113] border border-[#750d37]/40 flex items-center justify-between transition-all hover:border-[#750d37]"
+                  class="p-4 bg-[#101012] border border-[#F5F7FF]/40 flex items-center justify-between transition-all hover:border-[#F5F7FF]"
                 >
                   <div>
-                    <span class="text-[10px] text-[#88888c] uppercase font-bold block"
+                    <span class="text-[10px] text-[#F5F7FF] uppercase font-bold block"
                       >SHADOWVISION (VISION AI)</span
                     >
-                    <span class="text-xs text-[#750d37] font-bold"
+                    <span class="text-xs text-[#F5F7FF] font-bold"
                       >Streaming + Active AI Features</span
                     >
                   </div>
                   <div class="text-right">
-                    <div class="text-2xl font-black text-[#9a1a4e] leading-none">
+                    <div class="text-2xl font-black text-[#F5F7FF] leading-none">
                       <template v-if="activeViewMode === 'stream'">—</template>
                       <template v-else-if="activeViewMode === 'mix'">
                         {{ capacityMetrics.minMixAi }} – {{ capacityMetrics.maxMixAi }}
@@ -587,67 +587,67 @@ const capacityMetrics = computed(() => {
                         {{ capacityMetrics.minAiStreams }} – {{ capacityMetrics.maxAiStreams }}
                       </template>
                     </div>
-                    <span class="text-[10px] text-[#88888c] font-normal">AI Streams</span>
+                    <span class="text-[10px] text-[#F5F7FF] font-normal">AI Streams</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Detailed Multi-Segment VRAM Utilization Meter Gauge -->
-            <div class="space-y-3 pt-4 border-t border-[#1e1e20]">
+            <div class="space-y-3 pt-4 border-t border-[#26262C]">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-[#88888c] uppercase"
+                <span class="text-[#F5F7FF] uppercase"
                   >// VRAM METRICS ({{ activeGpu.vramGb }} GB TOTAL)</span
                 >
-                <span class="text-[#3d8b5e]">{{ capacityMetrics.usedPercent }}% USED</span>
+                <span class="text-[#F5F7FF]">{{ capacityMetrics.usedPercent }}% USED</span>
               </div>
 
               <!-- Multi-Segment Progress Bar -->
               <div
-                class="h-4 w-full bg-[#111113] border border-[#1e1e20] overflow-hidden flex shadow-inner"
+                class="h-4 w-full bg-[#101012] border border-[#26262C] overflow-hidden flex shadow-inner"
               >
                 <!-- AI VRAM Segment -->
                 <div
-                  class="h-full bg-[#750d37] transition-all duration-300 relative group"
+                  class="h-full bg-[#F5F7FF] transition-all duration-300 relative group"
                   :style="{ width: `${capacityMetrics.aiPercent}%` }"
                   :title="`Vision AI VRAM: ${capacityMetrics.aiVramMb} MB`"
                 ></div>
                 <!-- Streaming VRAM Segment -->
                 <div
-                  class="h-full bg-[#3d8b5e] transition-all duration-300 relative group"
+                  class="h-full bg-[#F5F7FF] transition-all duration-300 relative group"
                   :style="{ width: `${capacityMetrics.streamPercent}%` }"
                   :title="`Streaming VRAM: ${capacityMetrics.streamVramMb} MB`"
                 ></div>
                 <!-- Spike Buffer Segment -->
                 <div
-                  class="h-full bg-[#4a7ebb]/60 transition-all duration-300 relative group"
+                  class="h-full bg-[#F5F7FF]/60 transition-all duration-300 relative group"
                   :style="{ width: `${capacityMetrics.bufferPercent}%` }"
                   :title="`Spike Buffer: ${capacityMetrics.bufferMb} MB`"
                 ></div>
                 <!-- Free VRAM Segment -->
                 <div
-                  class="h-full bg-[#1a1a20] transition-all duration-300"
+                  class="h-full bg-[#17171B] transition-all duration-300"
                   :style="{ width: `${capacityMetrics.freePercent}%` }"
                   :title="`Free VRAM: ${capacityMetrics.freeMb} MB`"
                 ></div>
               </div>
 
               <!-- VRAM Meter Color Legend -->
-              <div class="grid grid-cols-2 gap-2 text-[10px] font-bold text-[#88888c] pt-1">
+              <div class="grid grid-cols-2 gap-2 text-[10px] font-bold text-[#F5F7FF] pt-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 bg-[#750d37] shrink-0"></span>
+                  <span class="w-2.5 h-2.5 bg-[#F5F7FF] shrink-0"></span>
                   <span class="truncate">Vision AI: {{ capacityMetrics.aiVramMb }} MB</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 bg-[#3d8b5e] shrink-0"></span>
+                  <span class="w-2.5 h-2.5 bg-[#F5F7FF] shrink-0"></span>
                   <span class="truncate">Streaming: {{ capacityMetrics.streamVramMb }} MB</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 bg-[#4a7ebb]/60 shrink-0"></span>
+                  <span class="w-2.5 h-2.5 bg-[#F5F7FF]/60 shrink-0"></span>
                   <span class="truncate">Spike Buffer: {{ capacityMetrics.bufferMb }} MB</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 bg-[#1a1a20] shrink-0"></span>
+                  <span class="w-2.5 h-2.5 bg-[#17171B] shrink-0"></span>
                   <span class="truncate">Free: {{ capacityMetrics.freeMb }} MB</span>
                 </div>
               </div>

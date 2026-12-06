@@ -63,9 +63,9 @@ onMounted(() => {
   particlePositions = new Float32Array(PARTICLE_COUNT * 3)
   const particleColors = new Float32Array(PARTICLE_COUNT * 3)
 
-  const crimson = new THREE.Color('#750d37')
-  const emerald = new THREE.Color('#3d8b5e')
-  const blue = new THREE.Color('#4a7ebb')
+  const crimson = new THREE.Color('#F5F7FF')
+  const emerald = new THREE.Color('#F5F7FF')
+  const blue = new THREE.Color('#F5F7FF')
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const x = (Math.random() - 0.5) * 800
@@ -103,7 +103,7 @@ onMounted(() => {
   canvas.height = 32
   const ctx = canvas.getContext('2d')
   if (ctx) {
-    ctx.fillStyle = '#ffffff'
+    ctx.fillStyle = '#F5F7FF'
     ctx.beginPath()
     ctx.arc(16, 16, 12, 0, Math.PI * 2)
     ctx.fill()
@@ -215,10 +215,10 @@ onMounted(() => {
           linePositions[vertexIdx++] = p2y
           linePositions[vertexIdx++] = p2z
 
-          // Color fade based on distance
-          const r = 0.46 * alpha
-          const g = 0.05 * alpha
-          const b = 0.21 * alpha
+          // Color fade based on distance (pure Space White)
+          const r = 0.96 * alpha
+          const g = 0.97 * alpha
+          const b = 1.0 * alpha
 
           lineColors[colorIdx++] = r
           lineColors[colorIdx++] = g

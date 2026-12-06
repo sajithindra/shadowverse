@@ -8,7 +8,7 @@ const useCases = [
     title: 'PEOPLE WHERE THEY SHOULD NOT BE',
     desc: 'Someone walks into the stockroom, the server room or the yard after hours. You know within seconds, not on Monday.',
     tag: 'UNAUTHORISED ACCESS',
-    accentColor: '#750d37',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Know the moment someone enters a restricted area',
       metrics: [
@@ -29,7 +29,7 @@ const useCases = [
     title: 'KNOW YOUR REGULARS BY SIGHT',
     desc: 'A customer who usually shops at your Kochi branch walks into Thrissur. Staff are told before they reach the counter.',
     tag: 'VIP & REPEAT CUSTOMERS',
-    accentColor: '#3d8b5e',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Recognise your best customers at any branch',
       metrics: [
@@ -50,7 +50,7 @@ const useCases = [
     title: 'STOCK THAT WALKS OUT',
     desc: 'Items leaving without being paid for, till irregularities, loading-bay losses. Flagged as it happens, with the footage ready.',
     tag: 'THEFT & SHRINKAGE',
-    accentColor: '#4a7ebb',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Catch losses while you can still do something about them',
       metrics: [
@@ -71,7 +71,7 @@ const useCases = [
     title: 'SOMEONE GETS HURT',
     desc: 'A fall, a slip, a forklift too close to someone on foot, helmets not worn. Somebody is told straight away.',
     tag: 'WORKPLACE SAFETY',
-    accentColor: '#750d37',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Help arrives in minutes, not whenever someone notices',
       metrics: [
@@ -92,7 +92,7 @@ const useCases = [
     title: 'WHERE THE DAY GOES',
     desc: 'How long queues get, how long a bay turnaround takes, which machines sit idle. Measured from the cameras you already have.',
     tag: 'STAFF & OPERATIONS',
-    accentColor: '#3d8b5e',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Numbers on how the floor actually runs',
       metrics: [
@@ -113,7 +113,7 @@ const useCases = [
     title: 'FEWER SCREENS TO WATCH',
     desc: 'One person can cover what used to take a room of monitors, because they are only shown the moments that matter.',
     tag: 'LOWER GUARDING COST',
-    accentColor: '#4a7ebb',
+    accentColor: '#F5F7FF',
     socialImpact: {
       headline: 'Same coverage, far fewer people staring at screens',
       metrics: [
@@ -133,15 +133,15 @@ const useCases = [
 </script>
 
 <template>
-  <section id="problem" class="py-10 md:py-20 px-4 md:px-12 lg:px-20 border-t border-[#1e1e20] bg-[#0a0a0c] relative">
+  <section id="problem" class="py-10 md:py-20 px-4 md:px-12 lg:px-20 border-t border-[#26262C] bg-[#0A0A0C] relative">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col items-start mb-8 md:mb-10">
         <div class="section-tag mb-3 text-xs sm:text-sm font-bold">// WHAT IT CATCHES</div>
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.15]">
           A GUARD BLINKS 15,000 TIMES A DAY.<br/>
-          <span style="color: #750d37">THIS DOESN'T.</span>
+          <span style="color: #F5F7FF">THIS DOESN'T.</span>
         </h2>
-        <p class="text-[#c8c8cc] text-sm sm:text-base mt-2 leading-relaxed">
+        <p class="text-[#F5F7FF] text-sm sm:text-base mt-2 leading-relaxed">
           Six things it watches for, on the cameras you already have. Tap any one to see what you get.
         </p>
       </div>
@@ -152,7 +152,7 @@ const useCases = [
           v-for="uc in useCases"
           :key="uc.id"
           @click="emit('openImpactModal', uc)"
-          class="industrial-card p-6 border-t-4 bg-[#111113] flex flex-col justify-between items-center text-center cursor-pointer hover:border-white transition-all group shadow-xl relative overflow-hidden"
+          class="industrial-card p-6 border-t-4 bg-[#101012] flex flex-col justify-between items-center text-center cursor-pointer hover:border-white transition-all group shadow-xl relative overflow-hidden"
           :style="{ borderTopColor: uc.accentColor }"
         >
           <div class="flex flex-col items-center">
@@ -165,12 +165,12 @@ const useCases = [
             </div>
 
             <!-- Title -->
-            <h3 class="text-lg sm:text-xl font-black uppercase text-white tracking-tight mb-2 group-hover:text-[#9a1a4e] transition-colors">
+            <h3 class="text-lg sm:text-xl font-black uppercase text-white tracking-tight mb-2 group-hover:text-[#F5F7FF] transition-colors">
               {{ uc.title }}
             </h3>
 
             <!-- 1-Sentence Emotional Description -->
-            <p class="text-[#c8c8cc] text-xs sm:text-sm font-normal leading-relaxed max-w-xs mb-4">
+            <p class="text-[#F5F7FF] text-xs sm:text-sm font-normal leading-relaxed max-w-xs mb-4">
               {{ uc.desc }}
             </p>
           </div>
@@ -178,7 +178,7 @@ const useCases = [
           <!-- Bottom Status Pill -->
           <div
             class="px-3 py-1 border text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider rounded-xs w-full text-center"
-            :style="{ backgroundColor: `${uc.accentColor}20`, borderColor: uc.accentColor, color: '#ffffff' }"
+            :style="{ backgroundColor: `${uc.accentColor}20`, borderColor: uc.accentColor, color: '#F5F7FF' }"
           >
             {{ uc.tag }}
           </div>

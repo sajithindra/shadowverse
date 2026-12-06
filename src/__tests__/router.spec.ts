@@ -1,6 +1,16 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import router from '../router'
+import { useAuthStore } from '../stores/authStore'
+
+vi.mock('firebase/auth', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('firebase/auth')>()
+  return {
+    ...actual,
+    onAuthStateChanged: vi.fn(),
+    signOut: vi.fn(() => Promise.resolve()),
+  }
+})
 
 vi.mock('lottie-web/build/player/lottie_light', () => ({
   default: {
@@ -41,5 +51,14 @@ describe('Router Configuration', () => {
   it('navigates to /shadowhops correctly', async () => {
     await router.push('/shadowhops')
     expect(router.currentRoute.value.path).toBe('/shadowhops')
+  })
+
+  it('redirects authenticated users from public pages to /dashboard', async () => {
+    const authStore = useAuthStore()
+    authStore.firebaseUser = { email: 'alice@gmail.com', uid: 'uid-alice' } as any
+    await authStore.setGoogleUser({ uid: 'uid-alice', email: 'alice@gmail.com', displayName: 'Alice' }, true)
+
+    await router.push('/shadowwatch')
+    expect(router.currentRoute.value.path).toBe('/dashboard')
   })
 })

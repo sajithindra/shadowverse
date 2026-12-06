@@ -15,6 +15,8 @@ vi.mock('../firebase', () => ({
 vi.mock('firebase/auth', () => ({
   onAuthStateChanged: vi.fn(),
   signOut: vi.fn(() => Promise.resolve()),
+  signInWithPopup: vi.fn(),
+  GoogleAuthProvider: { credentialFromResult: vi.fn(() => null) },
 }))
 
 vi.mock('firebase/firestore', () => ({

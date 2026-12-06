@@ -49,15 +49,15 @@ const comparisons = [
 </script>
 
 <template>
-  <section id="facts" class="py-12 md:py-24 px-4 md:px-12 lg:px-20 border-t border-[#1e1e20] bg-[#111113]">
+  <section id="facts" class="py-12 md:py-24 px-4 md:px-12 lg:px-20 border-t border-[#26262C] bg-[#101012]">
     <div class="max-w-7xl mx-auto space-y-8 md:space-y-12">
       <div class="flex flex-col items-start">
         <div class="section-tag mb-3 md:mb-4 text-xs sm:text-sm font-bold">// SIDE BY SIDE</div>
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.15]">
           WHAT YOU HAVE NOW<br/>
-          <span style="color: #750d37">VERSUS WHAT YOU COULD HAVE..</span>
+          <span style="color: #F5F7FF">VERSUS WHAT YOU COULD HAVE..</span>
         </h2>
-        <p class="text-[#c8c8cc] text-sm sm:text-base md:text-lg max-w-3xl mt-3 leading-relaxed">
+        <p class="text-[#F5F7FF] text-sm sm:text-base md:text-lg max-w-3xl mt-3 leading-relaxed">
           The same cameras, the same building. The difference is whether anything is actually watching them.
         </p>
 
@@ -72,17 +72,17 @@ const comparisons = [
       <div class="space-y-4">
         <!-- Comparison Header Banners (Desktop) -->
         <div class="hidden md:grid md:grid-cols-12 gap-4 font-mono text-xs font-bold uppercase tracking-wider px-2">
-          <div class="md:col-span-3 text-[#88888c]">// </div>
-          <div class="md:col-span-4 text-[#c44a4a] flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#c44a4a]"></span>
+          <div class="md:col-span-3 text-[#F5F7FF]">// </div>
+          <div class="md:col-span-4 text-[#F5F7FF] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#F5F7FF]"></span>
             <span>ORDINARY CCTV</span>
           </div>
-          <div class="md:col-span-5 text-[#3d8b5e] flex items-center gap-1.5 justify-between">
+          <div class="md:col-span-5 text-[#F5F7FF] flex items-center gap-1.5 justify-between">
             <div class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#3d8b5e] animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-pulse"></span>
               <span>WITH SHADOWVERSE</span>
             </div>
-            <span class="text-[10px] text-[#3d8b5e] bg-[#3d8b5e]/10 px-2 py-0.5 border border-[#3d8b5e]/30">BENCHMARK</span>
+            <span class="text-[10px] text-[#F5F7FF] bg-[#F5F7FF]/10 px-2 py-0.5 border border-[#F5F7FF]/30">BENCHMARK</span>
           </div>
         </div>
 
@@ -90,33 +90,33 @@ const comparisons = [
         <div
           v-for="c in comparisons"
           :key="c.feature"
-          class="industrial-card p-4 md:p-5 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#750d37]"
+          class="industrial-card p-4 md:p-5 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#F5F7FF]"
         >
           <div class="grid md:grid-cols-12 gap-3 md:gap-4 items-center">
             <!-- Feature Label & Metric Tag -->
-            <div class="md:col-span-3 flex flex-row md:flex-col items-center md:items-start justify-between gap-2 border-b md:border-b-0 border-[#1e1e20] pb-2 md:pb-0">
+            <div class="md:col-span-3 flex flex-row md:flex-col items-center md:items-start justify-between gap-2 border-b md:border-b-0 border-[#26262C] pb-2 md:pb-0">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-base text-[#750d37]">{{ c.icon }}</span>
+                <span class="material-symbols-outlined text-base text-[#F5F7FF]">{{ c.icon }}</span>
                 <span class="font-mono text-xs font-bold text-white uppercase tracking-wide">{{ c.feature }}</span>
               </div>
-              <span class="px-2 py-0.5 bg-[#750d37]/20 border border-[#750d37]/60 text-[9px] font-mono text-[#9a1a4e] font-bold tracking-widest uppercase shrink-0">
+              <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF]/60 text-[9px] font-mono text-[#F5F7FF] font-bold tracking-widest uppercase shrink-0">
                 {{ c.metric }}
               </span>
             </div>
 
             <!-- Current System Box -->
-            <div class="md:col-span-4 p-3 bg-[#0a0a0c] border-l-2 border-l-[#c44a4a] border border-[#1e1e20] space-y-1">
-              <div class="text-[9px] font-mono text-[#c44a4a] font-bold uppercase tracking-wider md:hidden">// ORDINARY CCTV</div>
-              <p class="text-xs text-[#c8c8cc] leading-relaxed font-mono">
+            <div class="md:col-span-4 p-3 bg-[#0A0A0C] border-l-2 border-l-[#F5F7FF] border border-[#26262C] space-y-1">
+              <div class="text-[9px] font-mono text-[#F5F7FF] font-bold uppercase tracking-wider md:hidden">// ORDINARY CCTV</div>
+              <p class="text-xs text-[#F5F7FF] leading-relaxed font-mono">
                 {{ c.traditional }}
               </p>
             </div>
 
             <!-- ShadowVision AI System Box -->
-            <div class="md:col-span-5 p-3 bg-[#0a0a0c] border-l-2 border-l-[#3d8b5e] border border-[#1e1e20] space-y-1">
-              <div class="text-[9px] font-mono text-[#3d8b5e] font-bold uppercase tracking-wider md:hidden">// SHADOWVISION AI SYSTEM</div>
+            <div class="md:col-span-5 p-3 bg-[#0A0A0C] border-l-2 border-l-[#F5F7FF] border border-[#26262C] space-y-1">
+              <div class="text-[9px] font-mono text-[#F5F7FF] font-bold uppercase tracking-wider md:hidden">// SHADOWVISION AI SYSTEM</div>
               <div class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-[#3d8b5e] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-[#F5F7FF] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                 </svg>
                 <p class="text-xs text-white leading-relaxed font-mono font-semibold">
@@ -128,9 +128,9 @@ const comparisons = [
         </div>
       </div>
 
-      <div class="industrial-card p-4 md:p-6 bg-[#0a0a0c] flex flex-col md:flex-row items-center justify-between gap-4 border-t-2 border-t-[#750d37]">
+      <div class="industrial-card p-4 md:p-6 bg-[#0A0A0C] flex flex-col md:flex-row items-center justify-between gap-4 border-t-2 border-t-[#F5F7FF]">
         <div class="flex items-center gap-3">
-          <div class="text-[11px] md:text-sm font-mono text-[#e8e8ea] leading-relaxed">
+          <div class="text-[11px] md:text-sm font-mono text-[#F5F7FF] leading-relaxed">
             Want the numbers for your own site? Tell us how many cameras and branches you have.
           </div>
         </div>

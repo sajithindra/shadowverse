@@ -4,8 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 
 import HeaderNav from '../components/HeaderNav.vue'
 import HeroSection from '../components/HeroSection.vue'
+import AgentCollectiveSection from '../components/AgentCollectiveSection.vue'
+import UseCasesSection from '../components/UseCasesSection.vue'
 import CoreSummarySection from '../components/CoreSummarySection.vue'
-import LogicLockSection from '../components/LogicLockSection.vue'
 import ContactCtaSection from '../components/ContactCtaSection.vue'
 import FooterSection from '../components/FooterSection.vue'
 import IndustrialToast from '../components/IndustrialToast.vue'
@@ -72,21 +73,24 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0a0a0c] text-[#e8e8ea] font-sans antialiased selection:bg-[#750d37] selection:text-white overflow-x-hidden">
+  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans antialiased selection:bg-[#F5F7FF] selection:text-[#101012] overflow-x-hidden">
     <!-- Top Header App Bar -->
     <HeaderNav
       @openDpdpPortal="showDpdpPortalModal = true"
       @openSignIn="handleOpenSiteSignIn"
     />
 
-    <!-- Hero Section with Live Product Console -->
+    <!-- Hero Section with Clean Surveillance Videos -->
     <HeroSection />
+
+    <!-- Resident 24-Agent Collective, Compliance Scope & Hardware Interop -->
+    <AgentCollectiveSection />
+
+    <!-- Industry Use Cases: Enterprise Compliance & Hospital Accreditation -->
+    <UseCasesSection />
 
     <!-- Two Flagship Products: ShadowWatch & ShadowHOps + ShadowVision AI -->
     <CoreSummarySection />
-
-    <!-- Cross-System Integrations (Biometric, HRMS, HVAC, ERP) -->
-    <LogicLockSection />
 
     <!-- Enterprise Deployment Call to Action -->
     <ContactCtaSection />

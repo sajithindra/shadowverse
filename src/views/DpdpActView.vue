@@ -338,17 +338,17 @@ const templateCategoryTabs: { id: string; label: string; count: number }[] = [
 function getCategoryColor(cat: TemplateCategory) {
   switch (cat) {
     case 'POLICIES':
-      return { badge: 'bg-[#4a7ebb]/15 border-[#4a7ebb] text-[#4a7ebb]', border: 'border-[#4a7ebb]', text: 'text-[#4a7ebb]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
     case 'AGREEMENTS':
-      return { badge: 'bg-[#8b5cf6]/15 border-[#8b5cf6] text-[#8b5cf6]', border: 'border-[#8b5cf6]', text: 'text-[#8b5cf6]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
     case 'FORMS':
-      return { badge: 'bg-[#3d8b5e]/15 border-[#3d8b5e] text-[#3d8b5e]', border: 'border-[#3d8b5e]', text: 'text-[#3d8b5e]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
     case 'ASSESSMENTS':
-      return { badge: 'bg-[#c49a3c]/15 border-[#c49a3c] text-[#c49a3c]', border: 'border-[#c49a3c]', text: 'text-[#c49a3c]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
     case 'NOTICES':
-      return { badge: 'bg-[#c44a4a]/15 border-[#c44a4a] text-[#c44a4a]', border: 'border-[#c44a4a]', text: 'text-[#c44a4a]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
     default:
-      return { badge: 'bg-[#750d37]/15 border-[#750d37] text-[#750d37]', border: 'border-[#750d37]', text: 'text-[#750d37]' }
+      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
   }
 }
 
@@ -517,7 +517,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0a0a0c] text-[#e8e8ea] font-sans selection:bg-[#750d37] selection:text-white flex flex-col overflow-x-hidden w-full max-w-full">
+  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans selection:bg-[#F5F7FF] selection:text-[#101012] flex flex-col overflow-x-hidden w-full max-w-full">
     <!-- Top Global Appbar -->
     <HeaderNav
       @open-sign-in="showSignInModal = true"
@@ -525,23 +525,23 @@ onBeforeUnmount(() => {
     />
 
     <!-- Main Container with Header Offset -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-3.5 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-28 pb-16 space-y-6 sm:space-y-8 md:space-y-10">
+    <main class="flex-1 w-full w-full px-3.5 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-28 pb-16 space-y-6 sm:space-y-8 md:space-y-10">
       
       <!-- HERO HEADER: THE DPDPA 2023 SOVEREIGN HUB -->
-      <section class="industrial-card p-4.5 sm:p-6 md:p-10 border-[#750d37] bg-gradient-to-b from-[#161619] to-[#0a0a0c] relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-80 h-80 bg-[#750d37]/10 blur-[100px] pointer-events-none -z-0"></div>
-        <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-[#3d8b5e]/10 blur-[90px] pointer-events-none -z-0"></div>
+      <section class="industrial-card p-4.5 sm:p-6 md:p-10 border-[#F5F7FF] bg-gradient-to-b from-[#17171B] to-[#0A0A0C] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-[#F5F7FF]/10 blur-[100px] pointer-events-none -z-0"></div>
+        <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-[#F5F7FF]/10 blur-[90px] pointer-events-none -z-0"></div>
 
         <div class="relative z-10 space-y-5">
           <!-- Sovereign Badge Line -->
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               GAZETTE OF INDIA · NO. 25
             </span>
-            <span class="px-2.5 py-1 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               ACT NO. 22 OF 2023 · ASSENT 11 AUG 2023
             </span>
-            <span class="px-2.5 py-1 bg-[#4a7ebb]/15 border border-[#4a7ebb] text-[#4a7ebb] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               4 SECTORS · 9 CHAPTERS · 44 SECTIONS · 1 SCHEDULE
             </span>
           </div>
@@ -551,7 +551,7 @@ onBeforeUnmount(() => {
             <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight break-words">
               DIGITAL PERSONAL DATA PROTECTION ACT, 2023
             </h1>
-            <p class="text-xs sm:text-sm md:text-base text-[#c8c8cc] max-w-4xl leading-relaxed">
+            <p class="text-xs sm:text-sm md:text-base text-[#F5F7FF] max-w-4xl leading-relaxed">
               India’s comprehensive legal charter for digital privacy and processing governance. Explore how the Act works in practice across 
               <span class="text-white font-bold">Hospitals</span>, 
               <span class="text-white font-bold">Hotels</span>, 
@@ -562,7 +562,7 @@ onBeforeUnmount(() => {
 
           <!-- Fast-Track Visual Launchpad Portals -->
           <div class="pt-2 space-y-2">
-            <div class="font-mono text-[11px] text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <div class="font-mono text-[11px] text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
               <span class="material-symbols-outlined text-sm">explore</span>
               <span>// WHAT DO YOU NEED TO DO? CHOOSE YOUR PATH:</span>
             </div>
@@ -571,64 +571,64 @@ onBeforeUnmount(() => {
               <!-- Portal 1: Industry Playbooks -->
               <button
                 @click="activeTab = 'MASTERCLASS'; scrollToTab()"
-                class="industrial-card p-4 bg-[#111113] border-[#750d37] hover:bg-[#161619] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
+                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
               >
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#750d37]">domain</span>
-                  <span class="px-2 py-0.5 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[9px] font-bold uppercase">4 SECTORS</span>
+                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">domain</span>
+                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[9px] font-bold uppercase">4 SECTORS</span>
                 </div>
                 <div>
-                  <div class="text-[10px] font-mono text-[#88888c] uppercase font-bold">STEP-BY-STEP GUIDES</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#750d37] transition-colors">1. INDUSTRY PLAYBOOKS</div>
-                  <div class="text-[11px] text-[#c8c8cc] mt-0.5">Hospital, Hotel, Enterprise & Website roadmaps.</div>
+                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">STEP-BY-STEP GUIDES</div>
+                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">1. INDUSTRY PLAYBOOKS</div>
+                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Hospital, Hotel, Enterprise & Website roadmaps.</div>
                 </div>
               </button>
 
               <!-- Portal 2: 17 Compliance Templates -->
               <button
                 @click="activeTab = 'TEMPLATES'; scrollToTab()"
-                class="industrial-card p-4 bg-[#111113] border-[#3d8b5e] hover:bg-[#161619] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
+                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
               >
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#3d8b5e]">description</span>
-                  <span class="px-2 py-0.5 bg-[#3d8b5e]/20 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[9px] font-bold uppercase">17 DOCUMENTS</span>
+                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">description</span>
+                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">17 DOCUMENTS</span>
                 </div>
                 <div>
-                  <div class="text-[10px] font-mono text-[#88888c] uppercase font-bold">READY TO COPY & FILL</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#3d8b5e] transition-colors">2. COMPLIANCE TEMPLATES</div>
-                  <div class="text-[11px] text-[#c8c8cc] mt-0.5">Policies, DPA contracts, rights forms & notices.</div>
+                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">READY TO COPY & FILL</div>
+                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">2. COMPLIANCE TEMPLATES</div>
+                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Policies, DPA contracts, rights forms & notices.</div>
                 </div>
               </button>
 
               <!-- Portal 3: 72H Breach Protocol -->
               <button
                 @click="activeTab = 'INCIDENTS'; scrollToTab()"
-                class="industrial-card p-4 bg-[#111113] border-[#c44a4a] hover:bg-[#161619] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
+                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
               >
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#c44a4a]">timer</span>
-                  <span class="px-2 py-0.5 bg-[#c44a4a]/20 border border-[#c44a4a] text-[#c44a4a] font-mono text-[9px] font-bold uppercase">72H SCENARIO</span>
+                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">timer</span>
+                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">72H SCENARIO</span>
                 </div>
                 <div>
-                  <div class="text-[10px] font-mono text-[#88888c] uppercase font-bold">EMERGENCY PROTOCOL</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#c44a4a] transition-colors">3. 72H BREACH ACTION</div>
-                  <div class="text-[11px] text-[#c8c8cc] mt-0.5">Dual breach notice timeline & containment steps.</div>
+                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">EMERGENCY PROTOCOL</div>
+                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">3. 72H BREACH ACTION</div>
+                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Dual breach notice timeline & containment steps.</div>
                 </div>
               </button>
 
               <!-- Portal 4: Penalties & Statute -->
               <button
                 @click="activeTab = 'PENALTIES'; scrollToTab()"
-                class="industrial-card p-4 bg-[#111113] border-[#4a7ebb] hover:bg-[#161619] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
+                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
               >
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#4a7ebb]">gavel</span>
-                  <span class="px-2 py-0.5 bg-[#4a7ebb]/20 border border-[#4a7ebb] text-[#4a7ebb] font-mono text-[9px] font-bold uppercase">MAX ₹250 CR</span>
+                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">gavel</span>
+                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">MAX ₹250 CR</span>
                 </div>
                 <div>
-                  <div class="text-[10px] font-mono text-[#88888c] uppercase font-bold">LEGAL SCHEDULE</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#4a7ebb] transition-colors">4. PENALTIES & THE LAW</div>
-                  <div class="text-[11px] text-[#c8c8cc] mt-0.5">Statutory penalties, 44 sections & 23 rules.</div>
+                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">LEGAL SCHEDULE</div>
+                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">4. PENALTIES & THE LAW</div>
+                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Statutory penalties, 44 sections & 23 rules.</div>
                 </div>
               </button>
             </div>
@@ -637,7 +637,7 @@ onBeforeUnmount(() => {
             <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
               <button
                 @click="router.push('/dpdp-portal')"
-                class="text-[#3d8b5e] hover:text-[#56ab79] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
+                class="text-[#F5F7FF] hover:text-[#F5F7FF] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
               >
                 <span class="material-symbols-outlined text-sm shrink-0">support_agent</span>
                 <span class="leading-relaxed">LOOKING TO EXERCISE RIGHTS? OPEN DATA PRINCIPAL GRIEVANCE PORTAL →</span>
@@ -645,7 +645,7 @@ onBeforeUnmount(() => {
 
               <button
                 @click="scrollToPersonalDataDirectory()"
-                class="text-[#4a7ebb] hover:text-[#70a1dd] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
+                class="text-[#F5F7FF] hover:text-[#F5F7FF] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
               >
                 <span class="material-symbols-outlined text-sm shrink-0">manage_search</span>
                 <span class="leading-relaxed">CHECK WHAT DATA QUALIFIES: 50+ REAL EXAMPLES DIRECTORY →</span>
@@ -656,50 +656,50 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- NAVIGATION TABS: SLEEK EXECUTIVE SEGMENTED DOCK -->
-      <nav class="p-1 sm:p-1.5 bg-[#0a0a0c] border border-[#1e1e24] rounded-lg shadow-inner overflow-hidden" aria-label="DPDPA Hub Modes">
+      <nav class="p-1 sm:p-1.5 bg-[#0A0A0C] border border-[#26262C] shadow-inner overflow-hidden" aria-label="DPDPA Hub Modes">
         <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-1.5">
           <button
             @click="activeTab = 'MASTERCLASS'"
-            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-md font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'MASTERCLASS' ? 'bg-[#750d37] text-white border-[#8e1445] shadow-sm font-bold' : 'bg-[#111114] text-[#9ca3af] hover:text-white hover:bg-[#16161a] border-[#1e1e24] font-medium'"
+            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
+            :class="activeTab === 'MASTERCLASS' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'MASTERCLASS' ? 'text-white' : 'text-[#88888c]'">domain</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'MASTERCLASS' ? 'text-white' : 'text-[#F5F7FF]'">domain</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">1. INTERACTIVE MASTERCLASS</span>
           </button>
 
           <button
             @click="activeTab = 'INCIDENTS'"
-            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-md font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'INCIDENTS' ? 'bg-[#750d37] text-white border-[#8e1445] shadow-sm font-bold' : 'bg-[#111114] text-[#9ca3af] hover:text-white hover:bg-[#16161a] border-[#1e1e24] font-medium'"
+            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
+            :class="activeTab === 'INCIDENTS' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'INCIDENTS' ? 'text-white' : 'text-[#88888c]'">notification_important</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'INCIDENTS' ? 'text-white' : 'text-[#F5F7FF]'">notification_important</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">2. INCIDENT & ENFORCEMENT</span>
           </button>
 
           <button
             @click="activeTab = 'PENALTIES'"
-            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-md font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'PENALTIES' ? 'bg-[#750d37] text-white border-[#8e1445] shadow-sm font-bold' : 'bg-[#111114] text-[#9ca3af] hover:text-white hover:bg-[#16161a] border-[#1e1e24] font-medium'"
+            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
+            :class="activeTab === 'PENALTIES' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'PENALTIES' ? 'text-white' : 'text-[#88888c]'">gavel</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'PENALTIES' ? 'text-white' : 'text-[#F5F7FF]'">gavel</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">3. PENALTIES & THE SCHEDULE</span>
           </button>
 
           <button
             @click="activeTab = 'STATUTE'"
-            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-md font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'STATUTE' ? 'bg-[#750d37] text-white border-[#8e1445] shadow-sm font-bold' : 'bg-[#111114] text-[#9ca3af] hover:text-white hover:bg-[#16161a] border-[#1e1e24] font-medium'"
+            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
+            :class="activeTab === 'STATUTE' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'STATUTE' ? 'text-white' : 'text-[#88888c]'">library_books</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'STATUTE' ? 'text-white' : 'text-[#F5F7FF]'">library_books</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">4. ALL 44 SECTIONS (STATUTE)</span>
           </button>
 
           <button
             @click="activeTab = 'TEMPLATES'"
-            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-md font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'TEMPLATES' ? 'bg-[#750d37] text-white border-[#8e1445] shadow-sm font-bold' : 'bg-[#111114] text-[#9ca3af] hover:text-white hover:bg-[#16161a] border-[#1e1e24] font-medium'"
+            class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
+            :class="activeTab === 'TEMPLATES' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'TEMPLATES' ? 'text-white' : 'text-[#88888c]'">description</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'TEMPLATES' ? 'text-white' : 'text-[#F5F7FF]'">description</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">5. COMPLIANCE TEMPLATES (17)</span>
           </button>
         </div>
@@ -708,13 +708,13 @@ onBeforeUnmount(() => {
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <!-- GLOBAL SECTOR SWITCHER (SHOWN ON MASTERCLASS & INCIDENTS)      -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
-      <section v-if="activeTab === 'MASTERCLASS' || activeTab === 'INCIDENTS'" class="industrial-card p-3.5 sm:p-5 md:p-6 bg-[#111113] border-[#750d37] space-y-3.5 sm:space-y-4">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-2 border-b border-[#1e1e20]">
+      <section v-if="activeTab === 'MASTERCLASS' || activeTab === 'INCIDENTS'" class="industrial-card p-3.5 sm:p-5 md:p-6 bg-[#101012] border-[#F5F7FF] space-y-3.5 sm:space-y-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-2 border-b border-[#26262C]">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[#3d8b5e]">domain</span>
-            <span class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-wider">// SELECT REAL-WORLD SECTOR LENS:</span>
+            <span class="material-symbols-outlined text-[#F5F7FF]">domain</span>
+            <span class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider">// SELECT REAL-WORLD SECTOR LENS:</span>
           </div>
-          <span class="font-mono text-[10px] text-[#88888c] uppercase">
+          <span class="font-mono text-[10px] text-[#F5F7FF] uppercase">
             CLICK TO SWITCH ENTITIES, WORKFLOWS & INCIDENT SCENARIOS
           </span>
         </div>
@@ -726,7 +726,7 @@ onBeforeUnmount(() => {
             :key="sec.id"
             @click="selectedSector = sec.id"
             class="p-2.5 sm:p-3.5 border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 hover:translate-y-[-1px] rounded-xs"
-            :class="selectedSector === sec.id ? 'bg-[#750d37] text-white font-bold shadow-xl border-l-4' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+            :class="selectedSector === sec.id ? 'bg-[#F5F7FF] text-[#101012] font-bold shadow-xl border-l-4' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             :style="selectedSector === sec.id ? { borderColor: sec.accentColor } : {}"
           >
             <div class="flex items-center justify-between">
@@ -741,13 +741,13 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Sector Active Banner -->
-        <div class="p-3 bg-[#0a0a0c] border border-[#27272a] flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+        <div class="p-3 bg-[#0A0A0C] border border-[#34343C] flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="w-2.5 h-2.5 rounded-full animate-pulse shrink-0" :style="{ backgroundColor: currentSectorMeta.accentColor }"></span>
             <span class="font-bold text-white uppercase">{{ currentSectorMeta.fiduciaryName }} (Data Fiduciary)</span>
-            <span class="text-[#88888c]">· Principal: <strong class="text-[#e8e8ea]">{{ currentSectorMeta.principalName }}</strong></span>
+            <span class="text-[#F5F7FF]">· Principal: <strong class="text-[#F5F7FF]">{{ currentSectorMeta.principalName }}</strong></span>
           </div>
-          <p class="text-[11px] text-[#a0a0a4] italic md:text-right">{{ currentSectorMeta.tagline }}</p>
+          <p class="text-[11px] text-[#F5F7FF] italic md:text-right">{{ currentSectorMeta.tagline }}</p>
         </div>
       </section>
 
@@ -757,10 +757,10 @@ onBeforeUnmount(() => {
       <div v-if="activeTab === 'MASTERCLASS'" class="space-y-6 sm:space-y-8 md:space-y-10">
         
         <!-- SECTION 1A: THE SECTOR ECOSYSTEM & ROLE ARCHITECTURE -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">hub</span>
                 <span>// STEP 01: STATUTORY ROLES & ACTORS IN {{ currentSectorMeta.id }}</span>
               </div>
@@ -768,7 +768,7 @@ onBeforeUnmount(() => {
                 WHO IS WHO IN {{ currentSectorMeta.fiduciaryName.toUpperCase() }}?
               </h2>
             </div>
-            <span class="text-[10px] font-mono px-2 py-1 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] font-bold uppercase">
+            <span class="text-[10px] font-mono px-2 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase">
               INTERACTIVE ROLE MATRIX
             </span>
           </div>
@@ -779,8 +779,8 @@ onBeforeUnmount(() => {
               v-for="entity in currentEntities"
               :key="entity.id"
               @click="selectedEntityId = entity.id"
-              class="p-2.5 sm:p-3 border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[78px] sm:min-h-[82px] hover:border-[#750d37] rounded-xs"
-              :class="selectedEntityId === entity.id ? 'bg-[#750d37] border-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white'"
+              class="p-2.5 sm:p-3 border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[78px] sm:min-h-[82px] hover:border-[#F5F7FF] rounded-xs"
+              :class="selectedEntityId === entity.id ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
             >
               <div class="flex items-center justify-between">
                 <span class="material-symbols-outlined text-base sm:text-lg">{{ entity.icon }}</span>
@@ -794,51 +794,51 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Entity Detailed Card -->
-          <div class="industrial-card p-4 sm:p-5 md:p-6 bg-[#0a0a0c] border-[#27272a] space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#1e1e20]">
+          <div class="industrial-card p-4 sm:p-5 md:p-6 bg-[#0A0A0C] border-[#34343C] space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#26262C]">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded bg-[#750d37]/20 border border-[#750d37] flex items-center justify-center text-white shrink-0">
+                <div class="w-10 h-10 rounded bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-white shrink-0">
                   <span class="material-symbols-outlined text-xl">{{ currentEntity.icon }}</span>
                 </div>
                 <div>
                   <h3 class="text-base md:text-lg font-black text-white uppercase">{{ currentEntity.sectorPersona }}</h3>
-                  <p class="text-xs font-mono text-[#3d8b5e] font-bold">{{ currentEntity.statutoryRole }}</p>
+                  <p class="text-xs font-mono text-[#F5F7FF] font-bold">{{ currentEntity.statutoryRole }}</p>
                 </div>
               </div>
-              <span class="text-xs font-mono text-[#88888c] bg-[#161619] px-3 py-1 border border-[#27272a] self-start md:self-auto">
+              <span class="text-xs font-mono text-[#F5F7FF] bg-[#17171B] px-3 py-1 border border-[#34343C] self-start md:self-auto">
                 LEGAL STATUS: RECOGNIZED UNDER ACT NO. 22 OF 2023
               </span>
             </div>
 
             <!-- Statutory Definition -->
-            <div class="p-3 bg-[#161619] border-l-4 border-[#750d37] text-xs text-[#e8e8ea] leading-relaxed">
+            <div class="p-3 bg-[#17171B] border-l-4 border-[#F5F7FF] text-xs text-[#F5F7FF] leading-relaxed">
               <strong class="text-white font-mono uppercase tracking-wider block text-[10px] mb-1">Statutory Definition:</strong>
               {{ currentEntity.statutoryDefinition }}
             </div>
 
             <!-- Rights & Duties Split with Distinct Card Badges -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 pt-2">
-              <div class="p-4 bg-[#0e1611] border border-[#3d8b5e]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">verified</span>
                   <span>ENFORCEABLE LEGAL RIGHTS</span>
                 </h4>
-                <ul class="space-y-2 text-xs text-[#d8e2dc]">
+                <ul class="space-y-2 text-xs text-[#F5F7FF]">
                   <li v-for="(right, idx) in currentEntity.sectorRights" :key="idx" class="flex items-start gap-2">
-                    <span class="text-[#3d8b5e] font-bold shrink-0">✓</span>
+                    <span class="text-[#F5F7FF] font-bold shrink-0">✓</span>
                     <span class="leading-relaxed">{{ right }}</span>
                   </li>
                 </ul>
               </div>
 
-              <div class="p-4 bg-[#180e12] border border-[#c44a4a]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#c44a4a] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">assignment_late</span>
                   <span>MANDATORY STATUTORY DUTIES</span>
                 </h4>
-                <ul class="space-y-2 text-xs text-[#e5d4d6]">
+                <ul class="space-y-2 text-xs text-[#F5F7FF]">
                   <li v-for="(duty, idx) in currentEntity.sectorDuties" :key="idx" class="flex items-start gap-2">
-                    <span class="text-[#c44a4a] font-bold shrink-0">!</span>
+                    <span class="text-[#F5F7FF] font-bold shrink-0">!</span>
                     <span class="leading-relaxed">{{ duty }}</span>
                   </li>
                 </ul>
@@ -848,10 +848,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- SECTION 1B: DATA SCOPE SANDBOX (WHAT IS COVERED VS EXCLUDED) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#4a7ebb] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">filter_alt</span>
                 <span>// STEP 02: WHAT DATA COMES UNDER DPDPA IN {{ currentSectorMeta.id }}?</span>
               </div>
@@ -861,13 +861,13 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Filter Buttons -->
-            <div class="flex flex-wrap items-center gap-1 bg-[#0a0a0c] p-1 border border-[#1e1e20] font-mono text-[10px] no-scrollbar">
+            <div class="flex flex-wrap items-center gap-1 bg-[#0A0A0C] p-1 border border-[#26262C] font-mono text-[10px] no-scrollbar">
               <button
                 v-for="flt in (['ALL', 'COVERED', 'EXEMPTED', 'EXCLUDED'] as const)"
                 :key="flt"
                 @click="selectedScopeFilter = flt"
                 class="px-2.5 py-1 uppercase font-bold cursor-pointer transition-colors whitespace-nowrap"
-                :class="selectedScopeFilter === flt ? 'bg-[#750d37] text-white' : 'text-[#88888c] hover:text-white'"
+                :class="selectedScopeFilter === flt ? 'bg-[#F5F7FF] text-[#101012]' : 'text-[#F5F7FF] hover:text-white'"
               >
                 {{ flt }}
               </button>
@@ -875,21 +875,21 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Visual Traffic Light Legend -->
-          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 p-3 bg-[#0a0a0c] border border-[#1e1e20] text-[10px] sm:text-[11px] font-mono rounded-xs">
-            <span class="text-[#88888c] uppercase font-bold flex items-center gap-1">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 p-3 bg-[#0A0A0C] border border-[#26262C] text-[10px] sm:text-[11px] font-mono rounded-xs">
+            <span class="text-[#F5F7FF] uppercase font-bold flex items-center gap-1">
               <span class="material-symbols-outlined text-xs">traffic</span>
               <span>VISUAL GUIDE:</span>
             </span>
-            <span class="flex items-center gap-1.5 text-[#3d8b5e]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#3d8b5e] inline-block shrink-0"></span>
+            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
               <strong>COVERED:</strong> Personal data requiring notice & consent (§6)
             </span>
-            <span class="flex items-center gap-1.5 text-[#4a7ebb]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#4a7ebb] inline-block shrink-0"></span>
+            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
               <strong>EXEMPTED:</strong> Legitimate use (emergency trauma / payroll §7)
             </span>
-            <span class="flex items-center gap-1.5 text-[#c44a4a]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#c44a4a] inline-block shrink-0"></span>
+            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
               <strong>EXCLUDED:</strong> Outside DPDP Act (offline non-digitized §3)
             </span>
           </div>
@@ -900,28 +900,21 @@ onBeforeUnmount(() => {
               v-for="item in filteredScopeItems"
               :key="item.id"
               @click="selectedScopeItem = item"
-              class="industrial-card p-4 border transition-all cursor-pointer flex flex-col justify-between gap-3 hover:translate-y-[-2px] hover:border-[#750d37]"
-              :class="selectedScopeItem.id === item.id ? 'border-[#3d8b5e] bg-[#161619] shadow-md ring-1 ring-[#3d8b5e]' : 'border-[#1e1e20] bg-[#0a0a0c]'"
+              class="industrial-card p-4 border transition-all cursor-pointer flex flex-col justify-between gap-3 hover:translate-y-[-2px] hover:border-[#F5F7FF]"
+              :class="selectedScopeItem.id === item.id ? 'border-[#F5F7FF] bg-[#17171B] shadow-md ring-1 ring-[#F5F7FF]' : 'border-[#26262C] bg-[#0A0A0C]'"
             >
               <div class="space-y-2">
                 <div class="flex items-center justify-between font-mono text-[10px]">
-                  <span
-                    class="px-2 py-0.5 font-bold uppercase rounded-xs"
-                    :class="{
-                      'bg-[#3d8b5e]/20 text-[#3d8b5e] border border-[#3d8b5e]/40': item.category === 'COVERED',
-                      'bg-[#4a7ebb]/20 text-[#4a7ebb] border border-[#4a7ebb]/40': item.category === 'EXEMPTED',
-                      'bg-[#c44a4a]/20 text-[#c44a4a] border border-[#c44a4a]/40': item.category === 'EXCLUDED',
-                    }"
-                  >
+                  <span class="px-2 py-0.5 font-bold uppercase bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF]/40">
                     {{ item.category }}
                   </span>
-                  <span class="text-[#88888c]">{{ item.sectionRef }}</span>
+                  <span class="text-[#F5F7FF]">{{ item.sectionRef }}</span>
                 </div>
                 <h4 class="font-bold text-white text-sm leading-snug">{{ item.name }}</h4>
-                <p class="text-xs text-[#a0a0a4] leading-relaxed line-clamp-3">{{ item.scenario }}</p>
+                <p class="text-xs text-[#F5F7FF] leading-relaxed line-clamp-3">{{ item.scenario }}</p>
               </div>
 
-              <div class="pt-2 border-t border-[#1e1e20] flex items-center justify-between text-[11px] font-mono text-[#3d8b5e]">
+              <div class="pt-2 border-t border-[#26262C] flex items-center justify-between text-[11px] font-mono text-[#F5F7FF]">
                 <span>VIEW REASONING</span>
                 <span class="material-symbols-outlined text-xs">arrow_forward</span>
               </div>
@@ -929,74 +922,74 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Selected Scope Item Explanation Box -->
-          <div class="industrial-card p-4 sm:p-5 bg-[#0a0a0c] border-[#3d8b5e] space-y-3">
+          <div class="industrial-card p-4 sm:p-5 bg-[#0A0A0C] border-[#F5F7FF] space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#3d8b5e]">rule</span>
+                <span class="material-symbols-outlined text-[#F5F7FF]">rule</span>
                 <span class="font-bold text-white uppercase text-sm md:text-base">{{ selectedScopeItem.name }}</span>
               </div>
-              <span class="font-mono text-xs px-2 py-0.5 bg-[#3d8b5e]/20 text-[#3d8b5e] border border-[#3d8b5e] font-bold">
+              <span class="font-mono text-xs px-2 py-0.5 bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF] font-bold">
                 STATUTE CITATION: {{ selectedScopeItem.sectionRef }}
               </span>
             </div>
 
             <div class="grid md:grid-cols-2 gap-4 text-xs pt-1">
-              <div class="p-3 bg-[#111113] border border-[#1e1e20] space-y-1">
-                <span class="text-[10px] font-mono text-[#88888c] uppercase tracking-wider block">{{ currentSectorMeta.label }} Context:</span>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ selectedScopeItem.scenario }}</p>
+              <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
+                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider block">{{ currentSectorMeta.label }} Context:</span>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ selectedScopeItem.scenario }}</p>
               </div>
-              <div class="p-3 bg-[#111113] border border-[#1e1e20] space-y-1">
-                <span class="text-[10px] font-mono text-[#3d8b5e] uppercase tracking-wider block">Legal Analysis & Rule:</span>
-                <p class="text-[#c8c8cc] leading-relaxed">{{ selectedScopeItem.explanation }}</p>
+              <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
+                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider block">Legal Analysis & Rule:</span>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ selectedScopeItem.explanation }}</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- SECTION 1B-2: EXHAUSTIVE PERSONAL DATA DIRECTORY & STATUTORY CHECKER (50+ EXAMPLES) -->
-        <div id="personal-data-directory" class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#4a7ebb] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div id="personal-data-directory" class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#F5F7FF] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#4a7ebb] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">manage_search</span>
                 <span>// ALL-INDIA STATUTORY DIRECTORY · SECTION 2(t) & SECTION 3</span>
               </div>
               <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
                 WHAT QUALIFIES AS PERSONAL DATA UNDER THE DPDP ACT?
               </h2>
-              <p class="text-xs text-[#a0a0a4] mt-1 max-w-3xl leading-relaxed">
+              <p class="text-xs text-[#F5F7FF] mt-1 max-w-3xl leading-relaxed">
                 Exhaustive real-world dictionary of 50+ digital data points across 10 statutory categories with direct legal citations, identifiability criteria, and mandatory fiduciary compliance rules.
               </p>
             </div>
 
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-mono px-2 py-1 bg-[#4a7ebb]/15 border border-[#4a7ebb] text-[#4a7ebb] font-bold uppercase whitespace-nowrap">
+              <span class="text-[10px] font-mono px-2 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase whitespace-nowrap">
                 50+ EXAMPLES CATALOG
               </span>
             </div>
           </div>
 
           <!-- Statutory Three-Tier Traffic Light Legend -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 p-3 sm:p-3.5 bg-[#0a0a0c] border border-[#1e1e20] text-xs font-mono rounded-xs">
-            <div class="flex items-start gap-2 text-[#3d8b5e]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#3d8b5e] inline-block shrink-0 mt-0.5"></span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 p-3 sm:p-3.5 bg-[#0A0A0C] border border-[#26262C] text-xs font-mono rounded-xs">
+            <div class="flex items-start gap-2 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0 mt-0.5"></span>
               <div>
                 <strong class="text-white block text-[11px]">YES: PERSONAL DATA (§2(t))</strong>
-                <span class="text-[#88888c] text-[10px] leading-snug">Identifies an individual directly or in relation. Notice & Consent mandatory.</span>
+                <span class="text-[#F5F7FF] text-[10px] leading-snug">Identifies an individual directly or in relation. Notice & Consent mandatory.</span>
               </div>
             </div>
-            <div class="flex items-start gap-2 text-[#c084fc]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6] inline-block shrink-0 mt-0.5"></span>
+            <div class="flex items-start gap-2 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0 mt-0.5"></span>
               <div>
                 <strong class="text-white block text-[11px]">SPECIAL CHILD REGIME (§9)</strong>
-                <span class="text-[#88888c] text-[10px] leading-snug">Minors &lt;18: Verifiable parental consent + total ban on tracking and targeted ads.</span>
+                <span class="text-[#F5F7FF] text-[10px] leading-snug">Minors &lt;18: Verifiable parental consent + total ban on tracking and targeted ads.</span>
               </div>
             </div>
-            <div class="flex items-start gap-2 text-[#a1a1aa]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#71717a] inline-block shrink-0 mt-0.5"></span>
+            <div class="flex items-start gap-2 text-[#F5F7FF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#8E8E98] inline-block shrink-0 mt-0.5"></span>
               <div>
                 <strong class="text-white block text-[11px]">EXCLUDED / ANONYMOUS (§3(c))</strong>
-                <span class="text-[#88888c] text-[10px] leading-snug">Irreversible anonymization, corporate entities (CIN), or personal/domestic use.</span>
+                <span class="text-[#F5F7FF] text-[10px] leading-snug">Irreversible anonymization, corporate entities (CIN), or personal/domestic use.</span>
               </div>
             </div>
           </div>
@@ -1006,17 +999,17 @@ onBeforeUnmount(() => {
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
               <!-- Search Input Bar -->
               <div class="relative flex-1">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-lg">search</span>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-lg">search</span>
                 <input
                   v-model="personalDataSearchQuery"
                   type="text"
                   placeholder="Search 50+ data points (e.g. Aadhaar, CCTV, IP Address, Biometrics, Child Marks, Salary, Cookies)..."
-                  class="w-full bg-[#0a0a0c] border border-[#27272a] focus:border-[#4a7ebb] pl-10 pr-9 py-2 text-xs text-white placeholder-[#66666a] font-mono outline-hidden transition-colors rounded-xs"
+                  class="w-full bg-[#0A0A0C] border border-[#34343C] focus:border-[#F5F7FF] pl-10 pr-9 py-2 text-xs text-white placeholder-[#8E8E98] font-mono outline-hidden transition-colors rounded-xs"
                 />
                 <button
                   v-if="personalDataSearchQuery"
                   @click="personalDataSearchQuery = ''"
-                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#88888c] hover:text-white text-xs cursor-pointer"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white text-xs cursor-pointer"
                   title="Clear search"
                 >
                   ✕
@@ -1025,13 +1018,13 @@ onBeforeUnmount(() => {
 
               <!-- Status Filter Dropdown / Buttons -->
               <div class="flex items-center gap-1.5 font-mono text-[11px] self-start md:self-auto shrink-0 overflow-x-auto no-scrollbar">
-                <span class="text-[#88888c] uppercase font-bold text-[10px] mr-1 hidden sm:inline">STATUS:</span>
+                <span class="text-[#F5F7FF] uppercase font-bold text-[10px] mr-1 hidden sm:inline">STATUS:</span>
                 <button
                   v-for="st in (['ALL', 'YES', 'NO'] as const)"
                   :key="st"
                   @click="selectedPersonalDataStatus = st"
                   class="px-2.5 py-1.5 uppercase font-bold transition-all cursor-pointer rounded-xs border text-[10px] shrink-0"
-                  :class="selectedPersonalDataStatus === st ? 'bg-[#4a7ebb] text-white border-[#4a7ebb]' : 'bg-[#0a0a0c] text-[#88888c] border-[#1e1e20] hover:text-white'"
+                  :class="selectedPersonalDataStatus === st ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]' : 'bg-[#0A0A0C] text-[#F5F7FF] border-[#26262C] hover:text-white'"
                 >
                   {{ st === 'ALL' ? 'ALL STATUS' : st === 'YES' ? 'YES: COVERED' : 'EXCLUDED' }}
                 </button>
@@ -1045,11 +1038,11 @@ onBeforeUnmount(() => {
                 :key="cat.id"
                 @click="selectedPersonalDataCategory = cat.id"
                 class="px-3 py-1.5 uppercase font-bold whitespace-nowrap transition-all cursor-pointer rounded-xs border flex items-center gap-1.5 shrink-0"
-                :class="selectedPersonalDataCategory === cat.id ? 'bg-[#750d37] text-white border-[#750d37] shadow-sm' : 'bg-[#0a0a0c] text-[#88888c] border-[#1e1e20] hover:text-white hover:border-[#27272a]'"
+                :class="selectedPersonalDataCategory === cat.id ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm' : 'bg-[#0A0A0C] text-[#F5F7FF] border-[#26262C] hover:text-white hover:border-[#34343C]'"
               >
                 <span class="material-symbols-outlined text-xs">{{ cat.icon }}</span>
                 <span>{{ cat.label }}</span>
-                <span class="px-1 py-0.2 rounded-xs text-[9px]" :class="selectedPersonalDataCategory === cat.id ? 'bg-white/20 text-white' : 'bg-[#1e1e20] text-[#71717a]'">
+                <span class="px-1 py-0.2 rounded-xs text-[9px]" :class="selectedPersonalDataCategory === cat.id ? 'bg-white/20 text-white' : 'bg-[#26262C] text-[#F5F7FF]'">
                   {{ cat.count }}
                 </span>
               </button>
@@ -1057,7 +1050,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Results Summary Bar -->
-          <div class="flex items-center justify-between text-[11px] font-mono text-[#88888c] pt-1 border-t border-[#1e1e20]">
+          <div class="flex items-center justify-between text-[11px] font-mono text-[#F5F7FF] pt-1 border-t border-[#26262C]">
             <div>
               <span>SHOWING </span>
               <strong class="text-white">{{ filteredPersonalDataExamples.length }}</strong>
@@ -1068,7 +1061,7 @@ onBeforeUnmount(() => {
             <button
               v-if="personalDataSearchQuery || selectedPersonalDataCategory !== 'ALL' || selectedPersonalDataStatus !== 'ALL'"
               @click="clearPersonalDataFilters"
-              class="text-[#4a7ebb] hover:text-[#70a1dd] flex items-center gap-1 cursor-pointer transition-colors"
+              class="text-[#F5F7FF] hover:text-[#F5F7FF] flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span class="material-symbols-outlined text-xs">restart_alt</span>
               <span>RESET ALL FILTERS</span>
@@ -1080,22 +1073,18 @@ onBeforeUnmount(() => {
             <div
               v-for="item in filteredPersonalDataExamples"
               :key="item.id"
-              class="industrial-card p-3.5 sm:p-4.5 bg-[#0a0a0c] border border-[#1e1e24] flex flex-col justify-between gap-3.5 hover:border-[#4a7ebb] hover:translate-y-[-1px] transition-all rounded-xs group"
+              class="industrial-card p-3.5 sm:p-4.5 bg-[#0A0A0C] border border-[#26262C] flex flex-col justify-between gap-3.5 hover:border-[#F5F7FF] hover:translate-y-[-1px] transition-all rounded-xs group"
             >
               <div class="space-y-2.5">
                 <!-- Card Header -->
                 <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-1.5 font-mono text-[10px] text-[#88888c] truncate">
-                    <span class="material-symbols-outlined text-sm text-[#4a7ebb] shrink-0">{{ item.categoryIcon }}</span>
+                  <div class="flex items-center gap-1.5 font-mono text-[10px] text-[#F5F7FF] truncate">
+                    <span class="material-symbols-outlined text-sm text-[#F5F7FF] shrink-0">{{ item.categoryIcon }}</span>
                     <span class="truncate font-bold uppercase">{{ item.categoryLabel }}</span>
                   </div>
                   <span
-                    class="px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider rounded-xs shrink-0"
-                    :class="{
-                      'bg-[#3d8b5e]/20 text-[#3d8b5e] border border-[#3d8b5e]/40': item.isPersonalData === 'YES' && item.category !== 'CHILDREN',
-                      'bg-[#8b5cf6]/20 text-[#c084fc] border border-[#8b5cf6]/40': item.category === 'CHILDREN',
-                      'bg-[#71717a]/20 text-[#a1a1aa] border border-[#71717a]/40': item.isPersonalData === 'NO',
-                    }"
+                    class="px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider shrink-0"
+                    :class="item.isPersonalData === 'NO' ? 'bg-[#8E8E98]/20 text-[#F5F7FF] border border-[#8E8E98]/40' : 'bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF]/40'"
                   >
                     {{ item.statusBadge }}
                   </span>
@@ -1103,44 +1092,36 @@ onBeforeUnmount(() => {
 
                 <!-- Data Point Title -->
                 <div>
-                  <h4 class="font-bold text-white text-sm leading-snug group-hover:text-[#4a7ebb] transition-colors">
+                  <h4 class="font-bold text-white text-sm leading-snug group-hover:text-[#F5F7FF] transition-colors">
                     {{ item.dataPoint }}
                   </h4>
                   <div class="flex items-center gap-2 mt-1 font-mono text-[10px]">
-                    <span class="text-[#4a7ebb] font-bold">{{ item.statutoryRef }}</span>
-                    <span class="text-[#88888c]">·</span>
-                    <span
-                      class="font-bold uppercase"
-                      :class="{
-                        'text-[#c44a4a]': item.riskLevel === 'CRITICAL',
-                        'text-[#c49a3c]': item.riskLevel === 'HIGH',
-                        'text-[#4a7ebb]': item.riskLevel === 'MEDIUM',
-                        'text-[#88888c]': item.riskLevel === 'EXEMPT',
-                      }"
-                    >
+                    <span class="text-[#F5F7FF] font-bold">{{ item.statutoryRef }}</span>
+                    <span class="text-[#F5F7FF]">·</span>
+                    <span class="font-bold uppercase text-[#F5F7FF]">
                       {{ item.riskLevel }} RISK
                     </span>
                   </div>
                 </div>
 
                 <!-- Real-World Scenario Inset -->
-                <div class="p-2.5 bg-[#121215] border border-[#1e1e24] text-xs text-[#c8c8cc] rounded-xs space-y-1">
-                  <span class="font-mono text-[9px] uppercase text-[#88888c] font-bold block">REAL-WORLD CONTEXT:</span>
-                  <p class="leading-relaxed line-clamp-2 text-[#d4d4d8]">{{ item.realWorldScenario }}</p>
+                <div class="p-2.5 bg-[#101012] border border-[#26262C] text-xs text-[#F5F7FF] rounded-xs space-y-1">
+                  <span class="font-mono text-[9px] uppercase text-[#F5F7FF] font-bold block">REAL-WORLD CONTEXT:</span>
+                  <p class="leading-relaxed line-clamp-2 text-[#F5F7FF]">{{ item.realWorldScenario }}</p>
                 </div>
 
                 <!-- Compliance Rule Inset -->
-                <div class="p-2.5 bg-[#180e12] border border-[#750d37]/40 text-xs rounded-xs space-y-1">
-                  <span class="font-mono text-[9px] uppercase text-[#750d37] font-bold block">STATUTORY MANDATE:</span>
-                  <p class="leading-relaxed line-clamp-2 text-[#fca5a5]">{{ item.complianceRule }}</p>
+                <div class="p-2.5 bg-[#0A0A0C] border border-[#F5F7FF]/40 text-xs rounded-xs space-y-1">
+                  <span class="font-mono text-[9px] uppercase text-[#F5F7FF] font-bold block">STATUTORY MANDATE:</span>
+                  <p class="leading-relaxed line-clamp-2 text-[#F5F7FF]">{{ item.complianceRule }}</p>
                 </div>
               </div>
 
               <!-- Card Action Buttons -->
-              <div class="pt-2 border-t border-[#1e1e24] flex items-center justify-between gap-2 text-xs">
+              <div class="pt-2 border-t border-[#26262C] flex items-center justify-between gap-2 text-xs">
                 <button
                   @click="activeModalPersonalData = item"
-                  class="text-[#4a7ebb] hover:text-[#70a1dd] font-mono text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                  class="text-[#F5F7FF] hover:text-[#F5F7FF] font-mono text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>FULL ANALYSIS</span>
                   <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -1148,7 +1129,7 @@ onBeforeUnmount(() => {
 
                 <button
                   @click="copyPersonalDataNote(item)"
-                  class="text-[#88888c] hover:text-white p-1 hover:bg-[#161619] rounded-xs cursor-pointer transition-colors"
+                  class="text-[#F5F7FF] hover:text-white p-1 hover:bg-[#17171B] rounded-xs cursor-pointer transition-colors"
                   title="Copy Legal Citation Note"
                 >
                   <span class="material-symbols-outlined text-sm">content_copy</span>
@@ -1158,13 +1139,13 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Empty State -->
-          <div v-else class="p-8 text-center bg-[#0a0a0c] border border-[#1e1e20] rounded-xs space-y-2">
-            <span class="material-symbols-outlined text-3xl text-[#88888c]">search_off</span>
+          <div v-else class="p-8 text-center bg-[#0A0A0C] border border-[#26262C] rounded-xs space-y-2">
+            <span class="material-symbols-outlined text-3xl text-[#F5F7FF]">search_off</span>
             <p class="text-white font-mono text-xs font-bold uppercase">NO MATCHING DATA POINTS FOUND</p>
-            <p class="text-[#88888c] text-xs">Try searching for keywords like "Aadhaar", "CCTV", "Salary", or "Phone".</p>
+            <p class="text-[#F5F7FF] text-xs">Try searching for keywords like "Aadhaar", "CCTV", "Salary", or "Phone".</p>
             <button
               @click="clearPersonalDataFilters"
-              class="mt-2 px-3 py-1 bg-[#161619] border border-[#27272a] text-[#4a7ebb] font-mono text-xs cursor-pointer hover:bg-[#202024]"
+              class="mt-2 px-3 py-1 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-xs cursor-pointer hover:bg-[#26262C]"
             >
               CLEAR SEARCH FILTERS
             </button>
@@ -1172,10 +1153,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- SECTION 1C: USER JOURNEY (STEPPER) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#750d37] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">timeline</span>
                 <span>// STEP 03: THE COMPLETE {{ currentSectorMeta.id }} DATA LIFECYCLE</span>
               </div>
@@ -1188,17 +1169,17 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-2">
               <button
                 @click="prevJourneyStep"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Previous Journey Step"
               >
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
               </button>
-              <span class="font-mono text-xs text-[#88888c]">
+              <span class="font-mono text-xs text-[#F5F7FF]">
                 STEP {{ currentJourneyStep.step }} OF {{ currentJourneySteps.length }}
               </span>
               <button
                 @click="nextJourneyStep"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Next Journey Step"
               >
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1213,10 +1194,10 @@ onBeforeUnmount(() => {
               :key="step.step"
               @click="activeJourneyIndex = idx"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[66px] rounded-xs shrink-0 min-w-[140px] sm:min-w-0 sm:shrink"
-              :class="activeJourneyIndex === idx ? 'bg-[#750d37] border-[#750d37] text-white font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+              :class="activeJourneyIndex === idx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="flex items-center justify-between">
-                <span class="w-5 h-5 rounded-xs flex items-center justify-center text-[10px] font-bold shrink-0" :class="activeJourneyIndex === idx ? 'bg-white text-black' : 'bg-[#1e1e20] text-white border border-[#27272a]'">
+                <span class="w-5 h-5 rounded-xs flex items-center justify-center text-[10px] font-bold shrink-0" :class="activeJourneyIndex === idx ? 'bg-white text-black' : 'bg-[#26262C] text-white border border-[#34343C]'">
                   0{{ step.step }}
                 </span>
                 <span class="text-[9px] opacity-75 uppercase truncate">{{ step.phaseName }}</span>
@@ -1226,18 +1207,18 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Active Journey Step Display -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0a0a0c] border-[#750d37] space-y-4 sm:space-y-5">
-            <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-[#1e1e20]">
+          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4 sm:space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-[#26262C]">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xs bg-[#750d37]/20 border border-[#750d37] flex items-center justify-center text-white shrink-0">
+                <div class="w-10 h-10 rounded-xs bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-white shrink-0">
                   <span class="material-symbols-outlined text-xl">{{ currentJourneyStep.icon }}</span>
                 </div>
                 <div>
                   <h3 class="text-base sm:text-lg font-black text-white uppercase">{{ currentJourneyStep.title }}</h3>
-                  <p class="text-xs font-mono text-[#88888c]">Touchpoint: {{ currentJourneyStep.phaseName }} · Statutory Basis: {{ currentJourneyStep.sectionRef }}</p>
+                  <p class="text-xs font-mono text-[#F5F7FF]">Touchpoint: {{ currentJourneyStep.phaseName }} · Statutory Basis: {{ currentJourneyStep.sectionRef }}</p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-xs font-bold uppercase">
+              <span class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-xs font-bold uppercase">
                 ACTIVE PHASE: 0{{ currentJourneyStep.step }} / 05
               </span>
             </div>
@@ -1245,40 +1226,40 @@ onBeforeUnmount(() => {
             <!-- 3-Way Comparative Box -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
               <!-- Principal Action -->
-              <div class="p-3.5 sm:p-4 bg-[#0e1611] border border-[#3d8b5e]/40 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#3d8b5e] font-mono font-bold uppercase tracking-wider text-[11px]">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
                   <span class="material-symbols-outlined text-sm">person</span>
                   <span>{{ currentSectorMeta.principalName }} (Principal)</span>
                 </div>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ currentJourneyStep.principalAction }}</p>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.principalAction }}</p>
               </div>
 
               <!-- Fiduciary Obligation -->
-              <div class="p-3.5 sm:p-4 bg-[#180e12] border border-[#c44a4a]/40 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#c44a4a] font-mono font-bold uppercase tracking-wider text-[11px]">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
                   <span class="material-symbols-outlined text-sm">domain</span>
                   <span>{{ currentSectorMeta.fiduciaryName }} (Fiduciary)</span>
                 </div>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ currentJourneyStep.fiduciaryObligation }}</p>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.fiduciaryObligation }}</p>
               </div>
 
               <!-- Legal Statutory Takeaway -->
-              <div class="p-3.5 sm:p-4 bg-[#0f141c] border border-[#4a7ebb]/50 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#4a7ebb] font-mono font-bold uppercase tracking-wider text-[11px]">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/50 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
                   <span class="material-symbols-outlined text-sm">gavel</span>
                   <span>Legal Statutory Takeaway</span>
                 </div>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ currentJourneyStep.legalTakeaway }}</p>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.legalTakeaway }}</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- SECTION 1D: DPDP COMPLIANCE IMPLEMENTATION ROADMAP (6-STAGE ACTION PLAN) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">rocket_launch</span>
                 <span>// STEP 04: {{ currentSectorMeta.id }} DPDP COMPLIANCE IMPLEMENTATION ROADMAP</span>
               </div>
@@ -1291,17 +1272,17 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-2">
               <button
                 @click="prevComplianceStage"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Previous Compliance Stage"
               >
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
               </button>
-              <span class="font-mono text-xs text-[#88888c]">
+              <span class="font-mono text-xs text-[#F5F7FF]">
                 STAGE {{ currentComplianceStage.stageNumber }} OF 6
               </span>
               <button
                 @click="nextComplianceStage"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Next Compliance Stage"
               >
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1316,7 +1297,7 @@ onBeforeUnmount(() => {
               :key="stg.stageNumber"
               @click="activeComplianceStageIndex = idx"
               class="p-2 sm:p-2.5 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[74px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink"
-              :class="activeComplianceStageIndex === idx ? 'bg-[#750d37] border-[#750d37] text-white font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#88888c] hover:text-white hover:border-[#750d37]'"
+              :class="activeComplianceStageIndex === idx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold">STAGE 0{{ stg.stageNumber }}</span>
@@ -1327,14 +1308,14 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Active Stage Card -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0a0a0c] border-[#750d37] space-y-4 sm:space-y-5">
-            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#1e1e20]">
+          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4 sm:space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#26262C]">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 bg-[#3d8b5e]/20 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[10px] font-bold uppercase">
+                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase">
                     TIMEFRAME: {{ currentComplianceStage.timeframe }}
                   </span>
-                  <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#88888c] font-mono text-[10px]">
+                  <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
                     STATUTORY BASIS: {{ currentComplianceStage.statutoryRef }}
                   </span>
                 </div>
@@ -1342,56 +1323,56 @@ onBeforeUnmount(() => {
                   {{ currentComplianceStage.stageNumber }}. {{ currentComplianceStage.stageTitle }}
                 </h3>
               </div>
-              <div class="p-2.5 bg-[#750d37]/15 border border-[#750d37] text-right max-w-sm">
-                <span class="text-[10px] font-mono text-[#c44a4a] font-bold uppercase block">PENAL RISK MITIGATED:</span>
-                <span class="text-xs text-[#e8e8ea] leading-tight block">{{ currentComplianceStage.riskAvoided }}</span>
+              <div class="p-2.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-right max-w-sm">
+                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">PENAL RISK MITIGATED:</span>
+                <span class="text-xs text-[#F5F7FF] leading-tight block">{{ currentComplianceStage.riskAvoided }}</span>
               </div>
             </div>
 
-            <p class="text-xs md:text-sm text-[#e8e8ea] leading-relaxed bg-[#111113] p-3 border-l-2 border-[#750d37]">
+            <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed bg-[#101012] p-3 border-l-2 border-[#F5F7FF]">
               {{ currentComplianceStage.summary }}
             </p>
 
             <!-- 3-Column Plan Breakdown -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
               <!-- Key Actions -->
-              <div class="p-3.5 sm:p-4 bg-[#0e1611] border border-[#3d8b5e]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">task_alt</span>
                   <span>MANDATORY KEY ACTIONS</span>
                 </h4>
-                <ul class="space-y-2 text-[#d8e2dc]">
+                <ul class="space-y-2 text-[#F5F7FF]">
                   <li v-for="(act, aIdx) in currentComplianceStage.keyActions" :key="aIdx" class="flex items-start gap-2">
-                    <span class="text-[#3d8b5e] font-bold shrink-0">▸</span>
+                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
                     <span class="leading-relaxed">{{ act }}</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Deliverables -->
-              <div class="p-3.5 sm:p-4 bg-[#0f141c] border border-[#4a7ebb]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#4a7ebb] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">folder_special</span>
                   <span>COMPLIANCE DELIVERABLES</span>
                 </h4>
-                <ul class="space-y-2 text-[#dbe7f5]">
+                <ul class="space-y-2 text-[#F5F7FF]">
                   <li v-for="(del, dIdx) in currentComplianceStage.deliverables" :key="dIdx" class="flex items-start gap-2">
-                    <span class="text-[#4a7ebb] font-bold shrink-0">■</span>
+                    <span class="text-[#F5F7FF] font-bold shrink-0">■</span>
                     <span class="text-white font-medium leading-relaxed">{{ del }}</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Audit Checklist -->
-              <div class="p-4 bg-[#14120c] border border-[#c49a3c]/50 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#c49a3c] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/50 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">fact_check</span>
                   <span>STATUTORY AUDIT VERIFICATION</span>
                 </h4>
-                <ul class="space-y-2 text-[#e8e8ea]">
+                <ul class="space-y-2 text-[#F5F7FF]">
                   <li v-for="(chk, cIdx) in currentComplianceStage.auditChecklist" :key="cIdx" class="flex items-start gap-2">
-                    <span class="text-[#c49a3c] font-mono font-bold shrink-0 text-xs mt-0.5">[?]</span>
-                    <span class="text-[#e8e8ea] leading-relaxed font-sans font-medium">{{ chk }}</span>
+                    <span class="text-[#F5F7FF] font-mono font-bold shrink-0 text-xs mt-0.5">[?]</span>
+                    <span class="text-[#F5F7FF] leading-relaxed font-sans font-medium">{{ chk }}</span>
                   </li>
                 </ul>
               </div>
@@ -1405,33 +1386,33 @@ onBeforeUnmount(() => {
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <div v-if="activeTab === 'TEMPLATES'" class="space-y-6">
         <!-- Templates Header Card -->
-        <div class="industrial-card p-4 sm:p-6 bg-[#111113] border-[#750d37] space-y-3">
+        <div class="industrial-card p-4 sm:p-6 bg-[#101012] border-[#F5F7FF] space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[#750d37] text-lg">folder_special</span>
-              <span class="font-mono text-xs text-[#750d37] font-bold tracking-widest uppercase">
+              <span class="material-symbols-outlined text-[#F5F7FF] text-lg">folder_special</span>
+              <span class="font-mono text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">
                 STATUTORY COMPLIANCE TEMPLATES & REPOSITORY
               </span>
             </div>
-            <span class="px-2.5 py-1 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[10px] font-bold uppercase tracking-widest">
+            <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase tracking-widest">
               17 STATUTORY DOCUMENTS
             </span>
           </div>
           <h3 class="text-lg md:text-xl font-black text-white uppercase">
             DPDP ACT 2023 & RULES 2025 COMPLIANCE TEMPLATES
           </h3>
-          <p class="text-xs text-[#c8c8cc] leading-relaxed max-w-4xl">
+          <p class="text-xs text-[#F5F7FF] leading-relaxed max-w-4xl">
             Turnkey statutory templates covering corporate policies, processor contracts, data principal rights forms, impact assessments, and breach notifications. Inspect individual legal clauses or view the complete turnkey text ready to copy.
           </p>
 
           <!-- Category Filter Tabs -->
-          <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-[#1e1e20]">
+          <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-[#26262C]">
             <button
               v-for="catTab in templateCategoryTabs"
               :key="catTab.id"
               @click="selectedTemplateCategory = catTab.id"
               class="px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-xs flex items-center gap-1.5 shrink-0"
-              :class="selectedTemplateCategory === catTab.id ? 'bg-[#750d37] text-white shadow-md' : 'bg-[#0a0a0c] text-[#88888c] hover:text-white border border-[#1e1e20]'"
+              :class="selectedTemplateCategory === catTab.id ? 'bg-[#F5F7FF] text-[#101012] shadow-md' : 'bg-[#0A0A0C] text-[#F5F7FF] hover:text-white border border-[#26262C]'"
             >
               <span>{{ catTab.label }}</span>
               <span class="text-[10px] opacity-75 font-mono">({{ catTab.count }})</span>
@@ -1440,24 +1421,24 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Search & Filter Controls -->
-        <div class="industrial-card p-3.5 sm:p-4 bg-[#111113] border-[#1e1e20] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="industrial-card p-3.5 sm:p-4 bg-[#101012] border-[#26262C] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div class="relative flex-1">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-sm">search</span>
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-sm">search</span>
             <input
               v-model="searchTemplateQuery"
               type="text"
               placeholder="Search templates by title, section (e.g. §8, §9, §11, §16), sector, or clause..."
-              class="w-full pl-9 pr-10 py-2 bg-[#0a0a0c] border border-[#27272a] text-white text-xs font-mono placeholder:text-[#88888c] focus:outline-none focus:border-[#750d37] rounded-xs"
+              class="w-full pl-9 pr-10 py-2 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
             />
             <button
               v-if="searchTemplateQuery"
               @click="searchTemplateQuery = ''"
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#88888c] hover:text-white text-xs cursor-pointer font-mono"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white text-xs cursor-pointer font-mono"
             >
               CLEAR
             </button>
           </div>
-          <div class="font-mono text-xs text-[#88888c] shrink-0 text-right">
+          <div class="font-mono text-xs text-[#F5F7FF] shrink-0 text-right">
             SHOWING <span class="text-white font-bold">{{ filteredTemplates.length }}</span> OF 17 TEMPLATES
           </div>
         </div>
@@ -1467,7 +1448,7 @@ onBeforeUnmount(() => {
           <div
             v-for="tpl in filteredTemplates"
             :key="tpl.id"
-            class="industrial-card p-4 sm:p-5 bg-[#111113] border-[#1e1e20] hover:border-[#750d37] transition-all flex flex-col justify-between space-y-4"
+            class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] hover:border-[#F5F7FF] transition-all flex flex-col justify-between space-y-4"
           >
             <div class="space-y-3">
               <!-- Badges Row -->
@@ -1479,11 +1460,11 @@ onBeforeUnmount(() => {
                   >
                     {{ tpl.category }}
                   </span>
-                  <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#1e1e20] text-[#c8c8cc] uppercase">
+                  <span class="px-2 py-0.5 bg-[#0A0A0C] border border-[#26262C] text-[#F5F7FF] uppercase">
                     {{ tpl.statutoryRef }}
                   </span>
                 </div>
-                <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#88888c] font-mono text-[10px] uppercase font-bold">
+                <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px] uppercase font-bold">
                   SECTOR: {{ tpl.targetSector }}
                 </span>
               </div>
@@ -1493,17 +1474,17 @@ onBeforeUnmount(() => {
                 <h4 class="text-base font-bold text-white leading-snug">
                   {{ tpl.title }}
                 </h4>
-                <p class="text-xs text-[#a0a0a4] mt-1.5 leading-relaxed">
+                <p class="text-xs text-[#F5F7FF] mt-1.5 leading-relaxed">
                   {{ tpl.purpose }}
                 </p>
               </div>
 
               <!-- Mandatory For -->
-              <div class="p-2.5 bg-[#0a0a0c] border border-[#1e1e20] rounded-xs font-mono text-[11px] space-y-1">
-                <div class="text-[10px] text-[#750d37] font-bold tracking-wider uppercase">
+              <div class="p-2.5 bg-[#0A0A0C] border border-[#26262C] rounded-xs font-mono text-[11px] space-y-1">
+                <div class="text-[10px] text-[#F5F7FF] font-bold tracking-wider uppercase">
                   STATUTORY APPLICABILITY
                 </div>
-                <div class="text-[#c8c8cc] leading-relaxed">
+                <div class="text-[#F5F7FF] leading-relaxed">
                   {{ tpl.mandatoryFor }}
                 </div>
               </div>
@@ -1512,10 +1493,10 @@ onBeforeUnmount(() => {
               <div v-if="tpl.keyClauses && tpl.keyClauses.length > 0" class="pt-1">
                 <button
                   @click="toggleTemplateClauses(tpl.id)"
-                  class="w-full flex items-center justify-between p-2 bg-[#161619] border border-[#27272a] text-left font-mono text-xs text-[#c8c8cc] hover:text-white transition-colors cursor-pointer rounded-xs"
+                  class="w-full flex items-center justify-between p-2 bg-[#17171B] border border-[#34343C] text-left font-mono text-xs text-[#F5F7FF] hover:text-white transition-colors cursor-pointer rounded-xs"
                 >
                   <span class="flex items-center gap-1.5 font-bold">
-                    <span class="material-symbols-outlined text-xs text-[#750d37]">gavel</span>
+                    <span class="material-symbols-outlined text-xs text-[#F5F7FF]">gavel</span>
                     <span>KEY STATUTORY CLAUSES ({{ tpl.keyClauses.length }})</span>
                   </span>
                   <span class="material-symbols-outlined text-sm">
@@ -1525,21 +1506,21 @@ onBeforeUnmount(() => {
 
                 <div
                   v-if="expandedTemplateClauses[tpl.id]"
-                  class="mt-2 space-y-2 p-3 bg-[#0a0a0c] border border-[#1e1e20] rounded-xs text-xs"
+                  class="mt-2 space-y-2 p-3 bg-[#0A0A0C] border border-[#26262C] rounded-xs text-xs"
                 >
                   <div
                     v-for="clause in tpl.keyClauses"
                     :key="clause.number"
-                    class="border-b border-[#161619] pb-2 last:border-b-0 last:pb-0 space-y-1"
+                    class="border-b border-[#17171B] pb-2 last:border-b-0 last:pb-0 space-y-1"
                   >
-                    <div class="font-mono text-[11px] text-[#e8e8ea] font-bold flex items-center gap-1.5">
-                      <span class="text-[#750d37]">{{ clause.number }}</span>
+                    <div class="font-mono text-[11px] text-[#F5F7FF] font-bold flex items-center gap-1.5">
+                      <span class="text-[#F5F7FF]">{{ clause.number }}</span>
                       <span>{{ clause.title }}</span>
                     </div>
-                    <p class="text-[11px] text-[#a0a0a4] leading-relaxed">
+                    <p class="text-[11px] text-[#F5F7FF] leading-relaxed">
                       {{ clause.clauseText }}
                     </p>
-                    <div v-if="clause.guidanceNote" class="font-mono text-[10px] text-[#3d8b5e]">
+                    <div v-if="clause.guidanceNote" class="font-mono text-[10px] text-[#F5F7FF]">
                       ✓ {{ clause.guidanceNote }}
                     </div>
                   </div>
@@ -1548,7 +1529,7 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Action Bar -->
-            <div class="pt-3 border-t border-[#1e1e20] flex flex-wrap items-center justify-between gap-2">
+            <div class="pt-3 border-t border-[#26262C] flex flex-wrap items-center justify-between gap-2">
               <button
                 @click="openTemplateViewer(tpl)"
                 class="industrial-btn industrial-btn-primary px-3 py-2 text-xs font-bold cursor-pointer flex items-center gap-1.5"
@@ -1561,7 +1542,7 @@ onBeforeUnmount(() => {
                 <button
                   @click="copyTemplateText(tpl)"
                   class="industrial-btn industrial-btn-outline px-3 py-2 text-xs font-bold cursor-pointer flex items-center gap-1.5"
-                  :class="copiedTemplateId === tpl.id ? '!border-[#3d8b5e] !text-[#3d8b5e]' : ''"
+                  :class="copiedTemplateId === tpl.id ? '!border-[#F5F7FF] !text-[#F5F7FF]' : ''"
                 >
                   <span class="material-symbols-outlined text-sm">
                     {{ copiedTemplateId === tpl.id ? 'check' : 'content_copy' }}
@@ -1571,7 +1552,7 @@ onBeforeUnmount(() => {
 
                 <button
                   @click="downloadTemplateDoc(tpl)"
-                  class="p-2 bg-[#0a0a0c] border border-[#27272a] hover:border-[#750d37] text-[#a0a0a4] hover:text-white transition-colors cursor-pointer rounded-xs"
+                  class="p-2 bg-[#0A0A0C] border border-[#34343C] hover:border-[#F5F7FF] text-[#F5F7FF] hover:text-white transition-colors cursor-pointer rounded-xs"
                   title="Download template as Markdown (.md)"
                 >
                   <span class="material-symbols-outlined text-sm">download</span>
@@ -1582,8 +1563,8 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Empty State -->
-        <div v-if="filteredTemplates.length === 0" class="industrial-card p-12 text-center text-[#88888c] font-mono text-xs space-y-3">
-          <span class="material-symbols-outlined text-4xl text-[#750d37]">search_off</span>
+        <div v-if="filteredTemplates.length === 0" class="industrial-card p-12 text-center text-[#F5F7FF] font-mono text-xs space-y-3">
+          <span class="material-symbols-outlined text-4xl text-[#F5F7FF]">search_off</span>
           <p>NO COMPLIANCE TEMPLATES MATCHING "{{ searchTemplateQuery }}".</p>
           <button
             @click="searchTemplateQuery = ''; selectedTemplateCategory = 'ALL'"
@@ -1600,10 +1581,10 @@ onBeforeUnmount(() => {
       <div v-if="activeTab === 'INCIDENTS'" class="space-y-6 sm:space-y-8 md:space-y-10">
         
         <!-- SECTION 2A: WHAT TRIGGERS AN INCIDENT REPORT? -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#c44a4a] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">warning</span>
                 <span>// STEP 01: REPORTABLE BREACH TRIGGERS IN {{ currentSectorMeta.id }} (§2(u))</span>
               </div>
@@ -1611,7 +1592,7 @@ onBeforeUnmount(() => {
                 BREACH SCENARIOS IN {{ currentSectorMeta.fiduciaryName.toUpperCase() }}
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 bg-[#c44a4a]/15 border border-[#c44a4a] text-[#c44a4a] font-bold uppercase">
+            <span class="text-xs font-mono px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase">
               MANDATORY DUAL NOTICE
             </span>
           </div>
@@ -1621,11 +1602,11 @@ onBeforeUnmount(() => {
             <button
               @click="activeBreachType = 'CONFIDENTIALITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'CONFIDENTIALITY' ? 'bg-[#750d37] border-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+              :class="activeBreachType === 'CONFIDENTIALITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>1. Confidentiality Leak</span>
-                <span class="material-symbols-outlined text-sm text-[#c44a4a]">lock_open_right</span>
+                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">lock_open_right</span>
               </div>
               <div class="text-[9px] opacity-80 mt-1">Unauthorized Exposure</div>
             </button>
@@ -1633,11 +1614,11 @@ onBeforeUnmount(() => {
             <button
               @click="activeBreachType = 'INTEGRITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'INTEGRITY' ? 'bg-[#750d37] border-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+              :class="activeBreachType === 'INTEGRITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>2. Integrity Tampering</span>
-                <span class="material-symbols-outlined text-sm text-[#c44a4a]">edit_off</span>
+                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">edit_off</span>
               </div>
               <div class="text-[9px] opacity-80 mt-1">Falsified Data</div>
             </button>
@@ -1645,11 +1626,11 @@ onBeforeUnmount(() => {
             <button
               @click="activeBreachType = 'AVAILABILITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'AVAILABILITY' ? 'bg-[#750d37] border-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+              :class="activeBreachType === 'AVAILABILITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>3. Availability Lock</span>
-                <span class="material-symbols-outlined text-sm text-[#c44a4a]">phonelink_erase</span>
+                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">phonelink_erase</span>
               </div>
               <div class="text-[9px] opacity-80 mt-1">Ransomware Lockout</div>
             </button>
@@ -1657,24 +1638,24 @@ onBeforeUnmount(() => {
             <button
               @click="activeBreachType = 'VIDEO'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'VIDEO' ? 'bg-[#750d37] border-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#a0a0a4] hover:text-white hover:border-[#750d37]'"
+              :class="activeBreachType === 'VIDEO' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>4. Video / Tracking Leak</span>
-                <span class="material-symbols-outlined text-sm text-[#c44a4a]">videocam_off</span>
+                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">videocam_off</span>
               </div>
               <div class="text-[9px] opacity-80 mt-1">Surveillance Exfiltration</div>
             </button>
           </div>
 
           <!-- Selected Breach Scenario Box -->
-          <div class="industrial-card p-4 sm:p-5 bg-[#0a0a0c] border-[#c44a4a] space-y-3">
+          <div class="industrial-card p-4 sm:p-5 bg-[#0A0A0C] border-[#F5F7FF] space-y-3">
             <div v-if="activeBreachType === 'CONFIDENTIALITY'" class="space-y-2 text-xs">
               <h3 class="font-bold text-white uppercase text-sm flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#c44a4a]">lock_open_right</span>
+                <span class="material-symbols-outlined text-[#F5F7FF]">lock_open_right</span>
                 <span>CONFIDENTIALITY BREACH: {{ currentIncidentScenarios.confidentiality.title }}</span>
               </h3>
-              <p class="text-[#c8c8cc] leading-relaxed">
+              <p class="text-[#F5F7FF] leading-relaxed">
                 {{ currentIncidentScenarios.confidentiality.scenario }}
                 <span class="text-white font-bold block mt-1">Statutory Mandate:</span> Under Section 8(6), {{ currentSectorMeta.fiduciaryName }} must immediately issue dual intimation to the Data Protection Board and all affected individuals.
               </p>
@@ -1682,10 +1663,10 @@ onBeforeUnmount(() => {
 
             <div v-else-if="activeBreachType === 'INTEGRITY'" class="space-y-2 text-xs">
               <h3 class="font-bold text-white uppercase text-sm flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#c44a4a]">edit_off</span>
+                <span class="material-symbols-outlined text-[#F5F7FF]">edit_off</span>
                 <span>INTEGRITY COMPROMISE: {{ currentIncidentScenarios.integrity.title }}</span>
               </h3>
-              <p class="text-[#c8c8cc] leading-relaxed">
+              <p class="text-[#F5F7FF] leading-relaxed">
                 {{ currentIncidentScenarios.integrity.scenario }}
                 <span class="text-white font-bold block mt-1">Statutory Mandate:</span> Poses severe operational risk under Section 2(u). DPB can issue immediate binding mitigation orders under Section 27(1)(a).
               </p>
@@ -1693,10 +1674,10 @@ onBeforeUnmount(() => {
 
             <div v-else-if="activeBreachType === 'AVAILABILITY'" class="space-y-2 text-xs">
               <h3 class="font-bold text-white uppercase text-sm flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#c44a4a]">phonelink_erase</span>
+                <span class="material-symbols-outlined text-[#F5F7FF]">phonelink_erase</span>
                 <span>AVAILABILITY LOSS: {{ currentIncidentScenarios.availability.title }}</span>
               </h3>
-              <p class="text-[#c8c8cc] leading-relaxed">
+              <p class="text-[#F5F7FF] leading-relaxed">
                 {{ currentIncidentScenarios.availability.scenario }}
                 <span class="text-white font-bold block mt-1">Statutory Mandate:</span> Concealing ransomware or paying ransoms in secret violates Section 8(6), attracting maximum penalties up to ₹200 Crore.
               </p>
@@ -1704,10 +1685,10 @@ onBeforeUnmount(() => {
 
             <div v-else class="space-y-2 text-xs">
               <h3 class="font-bold text-white uppercase text-sm flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#c44a4a]">videocam_off</span>
+                <span class="material-symbols-outlined text-[#F5F7FF]">videocam_off</span>
                 <span>SURVEILLANCE & TRACKING BREACH: {{ currentIncidentScenarios.videoOrTracking.title }}</span>
               </h3>
-              <p class="text-[#c8c8cc] leading-relaxed">
+              <p class="text-[#F5F7FF] leading-relaxed">
                 {{ currentIncidentScenarios.videoOrTracking.scenario }}
                 <span class="text-white font-bold block mt-1">Statutory Mandate:</span> Failure to implement reasonable security safeguards on IP cameras or background tracking algorithms triggers penalties up to ₹250 Crore under Section 8(5).
               </p>
@@ -1716,10 +1697,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- SECTION 2B: MANDATORY INCIDENT REPORT CHECKLIST -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">checklist</span>
                 <span>// STEP 02: MANDATORY INCIDENT REPORT CONTENTS (§8(6)) FOR {{ currentSectorMeta.id }}</span>
               </div>
@@ -1727,7 +1708,7 @@ onBeforeUnmount(() => {
                 REQUIRED REPORT FIELDS FOR {{ currentSectorMeta.fiduciaryName.toUpperCase() }}
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] font-bold uppercase">
+            <span class="text-xs font-mono px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase">
               STATUTORY COMPLIANCE
             </span>
           </div>
@@ -1736,17 +1717,17 @@ onBeforeUnmount(() => {
             <div
               v-for="(item, idx) in currentIncidentChecklist"
               :key="idx"
-              class="industrial-card p-3.5 sm:p-4 bg-[#0a0a0c] border-[#1e1e20] space-y-3"
+              class="industrial-card p-3.5 sm:p-4 bg-[#0A0A0C] border-[#26262C] space-y-3"
             >
               <div class="flex items-center justify-between font-mono text-[10px]">
-                <span class="text-[#3d8b5e] font-bold">{{ item.statutoryBasis }}</span>
-                <span class="text-[#88888c]">FIELD 0{{ idx + 1 }}</span>
+                <span class="text-[#F5F7FF] font-bold">{{ item.statutoryBasis }}</span>
+                <span class="text-[#F5F7FF]">FIELD 0{{ idx + 1 }}</span>
               </div>
               <h4 class="font-bold text-white text-sm">{{ item.fieldName }}</h4>
-              <p class="text-xs text-[#e8e8ea] leading-relaxed bg-[#161619] p-2.5 border-l-2 border-[#3d8b5e]">
+              <p class="text-xs text-[#F5F7FF] leading-relaxed bg-[#17171B] p-2.5 border-l-2 border-[#F5F7FF]">
                 {{ item.sectorDetail }}
               </p>
-              <p class="text-[11px] text-[#88888c] leading-normal">
+              <p class="text-[11px] text-[#F5F7FF] leading-normal">
                 <span class="text-white font-semibold">Statutory Purpose:</span> {{ item.whyRequired }}
               </p>
             </div>
@@ -1754,10 +1735,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- SECTION 2C: 72-HOUR BREACH REPORTING COUNTDOWN & ACTION PLAN SIMULATOR -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#c44a4a] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">timer</span>
                 <span>// STEP 03: 72-HOUR STATUTORY BREACH REPORTING COUNTDOWN & ACTION PLAN (§8(6))</span>
               </div>
@@ -1770,17 +1751,17 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-2">
               <button
                 @click="prevBreachPhase"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Previous Breach Window"
               >
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
               </button>
-              <span class="font-mono text-xs text-[#88888c]">
+              <span class="font-mono text-xs text-[#F5F7FF]">
                 WINDOW {{ activeBreachWindowIndex + 1 }} OF 5
               </span>
               <button
                 @click="nextBreachPhase"
-                class="p-2 border border-[#1e1e20] bg-[#0a0a0c] text-white hover:border-[#750d37] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
                 aria-label="Next Breach Window"
               >
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1789,17 +1770,17 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Visual Timeline Progress Bar -->
-          <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] rounded-xs">
-            <div class="flex items-center justify-between font-mono text-[10px] text-[#88888c] mb-2 px-1">
-              <span class="text-[#c44a4a] font-bold">T+00h: DISCOVERY</span>
+          <div class="p-3 bg-[#0A0A0C] border border-[#26262C] rounded-xs">
+            <div class="flex items-center justify-between font-mono text-[10px] text-[#F5F7FF] mb-2 px-1">
+              <span class="text-[#F5F7FF] font-bold">T+00h: DISCOVERY</span>
               <span>T+06h: CONTAIN</span>
-              <span class="text-[#3d8b5e] font-bold">T+24h: DUAL NOTICE</span>
+              <span class="text-[#F5F7FF] font-bold">T+24h: DUAL NOTICE</span>
               <span>T+48h: ADVISORY</span>
-              <span class="text-[#4a7ebb] font-bold">T+72h+: DOSSIER</span>
+              <span class="text-[#F5F7FF] font-bold">T+72h+: DOSSIER</span>
             </div>
-            <div class="relative w-full h-2 bg-[#161619] rounded-full overflow-hidden">
+            <div class="relative w-full h-2 bg-[#17171B] rounded-full overflow-hidden">
               <div
-                class="absolute left-0 top-0 h-full bg-gradient-to-r from-[#c44a4a] via-[#c49a3c] to-[#3d8b5e] transition-all duration-300 rounded-full"
+                class="absolute left-0 top-0 h-full bg-gradient-to-r from-[#F5F7FF] via-[#F5F7FF] to-[#F5F7FF] transition-all duration-300 rounded-full"
                 :style="{ width: `${((activeBreachWindowIndex + 1) / currentBreachPlan.length) * 100}%` }"
               ></div>
             </div>
@@ -1812,13 +1793,13 @@ onBeforeUnmount(() => {
               :key="phase.phaseId"
               @click="activeBreachWindowIndex = pIdx"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[76px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink"
-              :class="activeBreachWindowIndex === pIdx ? 'bg-[#750d37] border-[#750d37] text-white font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#88888c] hover:text-white hover:border-[#750d37]'"
+              :class="activeBreachWindowIndex === pIdx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold">{{ phase.timeRange.split(' ')[0] }}</span>
                 <span
                   class="text-[8px] px-1.5 py-0.5 rounded font-mono font-bold"
-                  :class="phase.priorityLevel === 'IMMEDIATE' ? 'bg-[#c44a4a] text-white' : phase.priorityLevel === 'CRITICAL' ? 'bg-[#c44a4a]/80 text-white' : phase.priorityLevel === 'MANDATORY' ? 'bg-[#3d8b5e] text-white' : 'bg-[#4a7ebb] text-white'"
+                  :class="phase.priorityLevel === 'IMMEDIATE' ? 'bg-[#F5F7FF] text-[#101012]' : phase.priorityLevel === 'CRITICAL' ? 'bg-[#F5F7FF]/80 text-white' : phase.priorityLevel === 'MANDATORY' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#F5F7FF] text-[#101012]'"
                 >
                   {{ phase.priorityLevel }}
                 </span>
@@ -1828,72 +1809,72 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Active Timeline Window Detail Card -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0a0a0c] border-[#c44a4a] space-y-4 sm:space-y-5">
-            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#1e1e20]">
+          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4 sm:space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#26262C]">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 bg-[#c44a4a]/20 border border-[#c44a4a] text-[#c44a4a] font-mono text-[10px] font-bold uppercase">
+                  <span class="px-2.5 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase">
                     WINDOW: {{ currentBreachPhase.timeRange }}
                   </span>
-                  <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#e8e8ea] font-mono text-[10px]">
+                  <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
                     STATUTORY DEADLINE: {{ currentBreachPhase.statutoryDeadline }}
                   </span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black text-white uppercase mt-1.5">
                   {{ currentBreachPhase.phaseTitle }}
                 </h3>
-                <p class="text-xs font-mono text-[#88888c] mt-0.5">
+                <p class="text-xs font-mono text-[#F5F7FF] mt-0.5">
                   <span class="text-white font-semibold">Lead Responder:</span> {{ currentBreachPhase.leadResponder }}
                 </p>
               </div>
 
               <!-- Penal Risk Warning Box -->
-              <div class="p-2.5 bg-[#c44a4a]/15 border border-[#c44a4a] text-right max-w-sm">
-                <span class="text-[10px] font-mono text-[#c44a4a] font-bold uppercase block">STATUTORY PENALTY EXPOSURE IF MISSED:</span>
-                <span class="text-xs text-[#e8e8ea] leading-tight block font-mono">{{ currentBreachPhase.penalRiskIfMissed }}</span>
+              <div class="p-2.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-right max-w-sm">
+                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">STATUTORY PENALTY EXPOSURE IF MISSED:</span>
+                <span class="text-xs text-[#F5F7FF] leading-tight block font-mono">{{ currentBreachPhase.penalRiskIfMissed }}</span>
               </div>
             </div>
 
             <!-- 3-Column Incident Response Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
               <!-- Action Items -->
-              <div class="p-3.5 sm:p-4 bg-[#180e12] border border-[#c44a4a]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#c44a4a] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">crisis_alert</span>
                   <span>MANDATORY EMERGENCY ACTIONS</span>
                 </h4>
-                <ul class="space-y-2 text-[#e5d4d6]">
+                <ul class="space-y-2 text-[#F5F7FF]">
                   <li v-for="(act, actIdx) in currentBreachPhase.actionItems" :key="actIdx" class="flex items-start gap-2">
-                    <span class="text-[#c44a4a] font-bold shrink-0">!</span>
+                    <span class="text-[#F5F7FF] font-bold shrink-0">!</span>
                     <span class="leading-relaxed">{{ act }}</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Reporting Requirements -->
-              <div class="p-3.5 sm:p-4 bg-[#0e1611] border border-[#3d8b5e]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">mark_email_read</span>
                   <span>STATUTORY DUAL NOTICE REQUIREMENTS</span>
                 </h4>
-                <p class="text-[#e8e8ea] leading-relaxed bg-[#111113] p-3 border-l-2 border-[#3d8b5e]">
+                <p class="text-[#F5F7FF] leading-relaxed bg-[#101012] p-3 border-l-2 border-[#F5F7FF]">
                   {{ currentBreachPhase.reportingRequirements }}
                 </p>
-                <div class="text-[11px] font-mono text-[#88888c]">
+                <div class="text-[11px] font-mono text-[#F5F7FF]">
                   Mandated under DPDPA Section 8(6) & CERT-In Cyber Security Directions.
                 </div>
               </div>
 
               <!-- Forensic Evidence Preservation -->
-              <div class="p-3.5 sm:p-4 bg-[#0f141c] border border-[#4a7ebb]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#4a7ebb] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">fingerprint</span>
                   <span>FORENSIC EVIDENCE & LOG PRESERVATION</span>
                 </h4>
-                <p class="text-[#dbe7f5] leading-relaxed">
+                <p class="text-[#F5F7FF] leading-relaxed">
                   {{ currentBreachPhase.evidencePreservation }}
                 </p>
-                <div class="p-2 bg-[#0a0a0c] border border-[#1e1e20] font-mono text-[10px] text-[#88888c]">
+                <div class="p-2 bg-[#0A0A0C] border border-[#26262C] font-mono text-[10px] text-[#F5F7FF]">
                   Chain of custody must be cryptographically hashed (SHA-256) for Board verification (§28).
                 </div>
               </div>
@@ -1902,10 +1883,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- SECTION 2D: HOW LEGAL ACTION IS TAKEN (ENFORCEMENT PIPELINE) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#4a7ebb] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">balance</span>
                 <span>// STEP 04: HOW ACTION IS TAKEN BY THE BOARD & COURTS</span>
               </div>
@@ -1913,7 +1894,7 @@ onBeforeUnmount(() => {
                 THE 7-STAGE LEGAL ENFORCEMENT & ADJUDICATION PIPELINE
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 bg-[#4a7ebb]/15 border border-[#4a7ebb] text-[#4a7ebb] font-bold uppercase">
+            <span class="text-xs font-mono px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase">
               SECTIONS 27 – 37
             </span>
           </div>
@@ -1925,7 +1906,7 @@ onBeforeUnmount(() => {
               :key="stg.stage"
               @click="activeEnforcementStageIndex = idx"
               class="p-2 sm:p-2.5 border text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-1 min-h-[58px] rounded-xs shrink-0 min-w-[95px] sm:min-w-0 sm:shrink"
-              :class="activeEnforcementStageIndex === idx ? 'bg-[#750d37] border-[#750d37] text-white font-bold shadow-md ring-1 ring-white/20' : 'bg-[#0a0a0c] border-[#1e1e20] text-[#88888c] hover:text-white hover:border-[#750d37]'"
+              :class="activeEnforcementStageIndex === idx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-md ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
             >
               <span class="text-[10px]">STAGE {{ stg.stage }}</span>
               <span class="truncate text-[9px] uppercase font-bold">{{ stg.title.split(' ')[0] }}</span>
@@ -1933,31 +1914,31 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Active Stage Card -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0a0a0c] border-[#4a7ebb] space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#1e1e20]">
+          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#26262C]">
               <div>
-                <span class="text-xs font-mono text-[#4a7ebb] font-bold uppercase">STAGE {{ currentEnforcementStage.stage }} OF 7</span>
+                <span class="text-xs font-mono text-[#F5F7FF] font-bold uppercase">STAGE {{ currentEnforcementStage.stage }} OF 7</span>
                 <h3 class="text-base sm:text-lg font-black text-white uppercase mt-0.5">{{ currentEnforcementStage.title }}</h3>
               </div>
-              <span class="px-2.5 py-1 bg-[#4a7ebb]/20 border border-[#4a7ebb] text-white font-mono text-xs font-bold uppercase">
+              <span class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-xs font-bold uppercase">
                 STATUTORY BASIS: {{ currentEnforcementStage.statutorySection }}
               </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 text-xs pt-1">
-              <div class="p-3.5 sm:p-4 bg-[#180e12] border border-[#c44a4a]/40 rounded-xs space-y-2">
-                <span class="text-[10px] font-mono text-[#c44a4a] font-bold uppercase block">1. Legal Trigger Event:</span>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ currentEnforcementStage.trigger }}</p>
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
+                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">1. Legal Trigger Event:</span>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentEnforcementStage.trigger }}</p>
               </div>
 
-              <div class="p-3.5 sm:p-4 bg-[#0f141c] border border-[#4a7ebb]/40 rounded-xs space-y-2">
-                <span class="text-[10px] font-mono text-[#4a7ebb] font-bold uppercase block">2. Board & Tribunal Procedure:</span>
-                <p class="text-[#e8e8ea] leading-relaxed">{{ currentEnforcementStage.procedure }}</p>
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
+                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">2. Board & Tribunal Procedure:</span>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentEnforcementStage.procedure }}</p>
               </div>
 
-              <div class="p-3.5 sm:p-4 bg-[#0e1611] border border-[#3d8b5e]/40 rounded-xs space-y-2">
-                <span class="text-[10px] font-mono text-[#3d8b5e] font-bold uppercase block">3. Outcome for {{ currentSectorMeta.id }}:</span>
-                <p class="text-[#d8e2dc] leading-relaxed">{{ currentEnforcementStage.sectorOutcome }}</p>
+              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
+                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">3. Outcome for {{ currentSectorMeta.id }}:</span>
+                <p class="text-[#F5F7FF] leading-relaxed">{{ currentEnforcementStage.sectorOutcome }}</p>
               </div>
             </div>
           </div>
@@ -1968,10 +1949,10 @@ onBeforeUnmount(() => {
       <!-- TAB 3: PENALTIES & THE SCHEDULE                                -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <div v-if="activeTab === 'PENALTIES'" class="space-y-6 sm:space-y-8">
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#111113] border-[#1e1e20] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#1e1e20]">
+        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#c44a4a] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">monetization_on</span>
                 <span>// THE SCHEDULE [SECTION 33(1)] · {{ currentSectorMeta.id }} PERSPECTIVE</span>
               </div>
@@ -1979,12 +1960,12 @@ onBeforeUnmount(() => {
                 STATUTORY PENALTIES & FINANCIAL REPERCUSSIONS
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 bg-[#c44a4a]/20 border border-[#c44a4a] text-white font-bold uppercase">
+            <span class="text-xs font-mono px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-bold uppercase">
               MAX: ₹250 CRORE PER BREACH
             </span>
           </div>
 
-          <p class="text-xs md:text-sm text-[#c8c8cc] leading-relaxed">
+          <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed">
             All monetary penalties are determined based on the nature, gravity, duration, repetitive character, and mitigation efforts taken by the entity (§33(2)). All realised sums are credited directly to the <span class="text-white font-bold">Consolidated Fund of India (§34)</span>.
           </p>
 
@@ -1993,26 +1974,18 @@ onBeforeUnmount(() => {
             <div
               v-for="penalty in DPDPA_PENALTIES"
               :key="penalty.slNo"
-              class="industrial-card p-3.5 sm:p-5 bg-[#0a0a0c] border-[#1e1e20] hover:border-[#750d37] transition-all space-y-3"
+              class="industrial-card p-3.5 sm:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#F5F7FF] transition-all space-y-3"
             >
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#1e1e20]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#26262C]">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-xs text-[#750d37] font-bold">ITEM #0{{ penalty.slNo }}</span>
-                  <span class="text-xs font-mono text-[#88888c]">· {{ penalty.sectionRef }}</span>
+                  <span class="font-mono text-xs text-[#F5F7FF] font-bold">ITEM #0{{ penalty.slNo }}</span>
+                  <span class="text-xs font-mono text-[#F5F7FF]">· {{ penalty.sectionRef }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span
-                    class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-xs"
-                    :class="{
-                      'bg-[#c44a4a]/20 text-[#c44a4a] border border-[#c44a4a]': penalty.severityLevel === 'CRITICAL',
-                      'bg-[#750d37]/20 text-[#750d37] border border-[#750d37]': penalty.severityLevel === 'HIGH',
-                      'bg-[#4a7ebb]/20 text-[#4a7ebb] border border-[#4a7ebb]': penalty.severityLevel === 'MODERATE',
-                      'bg-[#3d8b5e]/20 text-[#3d8b5e] border border-[#3d8b5e]': penalty.severityLevel === 'STANDARD',
-                    }"
-                  >
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF]">
                     {{ penalty.severityLevel }}
                   </span>
-                  <span class="font-mono text-sm md:text-base font-black text-[#ff7b7b] bg-[#1a0e10] px-3.5 py-1 border border-[#c44a4a]/60 rounded-xs shadow-sm">
+                  <span class="font-mono text-sm md:text-base font-black text-[#F5F7FF] bg-[#0A0A0C] px-3.5 py-1 border border-[#F5F7FF]/60 rounded-xs shadow-sm">
                     {{ penalty.maxPenalty }}
                   </span>
                 </div>
@@ -2020,31 +1993,31 @@ onBeforeUnmount(() => {
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs">
                 <div class="space-y-1">
-                  <span class="font-mono text-[10px] text-[#88888c] uppercase tracking-wider block">Statutory Violation Description:</span>
+                  <span class="font-mono text-[10px] text-[#F5F7FF] uppercase tracking-wider block">Statutory Violation Description:</span>
                   <p class="text-white font-medium leading-relaxed">{{ penalty.breachDescription }}</p>
                 </div>
-                <div class="p-3 bg-[#111113] border border-[#1e1e20] space-y-1">
-                  <span class="font-mono text-[10px] text-[#3d8b5e] uppercase tracking-wider block">{{ currentSectorMeta.label }} Real-World Scenario:</span>
-                  <p class="text-[#c8c8cc] leading-relaxed">{{ penalty.sectorScenarios[selectedSector] }}</p>
+                <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
+                  <span class="font-mono text-[10px] text-[#F5F7FF] uppercase tracking-wider block">{{ currentSectorMeta.label }} Real-World Scenario:</span>
+                  <p class="text-[#F5F7FF] leading-relaxed">{{ penalty.sectorScenarios[selectedSector] }}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- The Nuclear Repercussion: Section 37 Blocking Order -->
-          <div class="industrial-card p-4.5 sm:p-6 bg-gradient-to-r from-[#2a0e14] via-[#1a0e10] to-[#0a0a0c] border-2 border-[#c44a4a] relative overflow-hidden space-y-3 shadow-xl rounded-xs">
-            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#c44a4a]/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="industrial-card p-4.5 sm:p-6 bg-gradient-to-r from-[#17171B] via-[#0A0A0C] to-[#0A0A0C] border-2 border-[#F5F7FF] relative overflow-hidden space-y-3 shadow-xl rounded-xs">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#F5F7FF]/10 rounded-full blur-2xl pointer-events-none"></div>
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-2.5 text-white">
-                <span class="material-symbols-outlined text-2xl text-[#c44a4a] animate-pulse">block</span>
+                <span class="material-symbols-outlined text-2xl text-[#F5F7FF] animate-pulse">block</span>
                 <h3 class="text-base md:text-lg font-black uppercase tracking-tight">THE NUCLEAR REPERCUSSION: SECTION 37 PLATFORM BLOCKING</h3>
               </div>
-              <span class="px-2.5 py-1 bg-[#c44a4a] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs">
+              <span class="px-2.5 py-1 bg-[#F5F7FF] text-[#101012] font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs">
                 FULL DIGITAL BLACKOUT REMEDY
               </span>
             </div>
-            <p class="text-xs md:text-sm text-[#e8e8ea] leading-relaxed">
-              If an entity incurs monetary penalties under the Act in <span class="text-white font-bold bg-[#c44a4a]/30 px-1.5 py-0.5 border border-[#c44a4a]/40">two or more instances</span> and continues habitual non-compliance, the Central Government—upon reference from the Board—can order telecom and internet intermediaries to <span class="text-white font-bold underline decoration-[#c44a4a] decoration-2">block public access</span> to the entity’s website, digital portal, or mobile app across India.
+            <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed">
+              If an entity incurs monetary penalties under the Act in <span class="text-white font-bold bg-[#F5F7FF]/30 px-1.5 py-0.5 border border-[#F5F7FF]/40">two or more instances</span> and continues habitual non-compliance, the Central Government—upon reference from the Board—can order telecom and internet intermediaries to <span class="text-white font-bold underline decoration-[#F5F7FF] decoration-2">block public access</span> to the entity’s website, digital portal, or mobile app across India.
             </p>
           </div>
         </div>
@@ -2056,11 +2029,11 @@ onBeforeUnmount(() => {
       <div v-if="activeTab === 'STATUTE'" class="space-y-6">
         
         <!-- Mode Sub-Switcher: 44 Sections (Act) vs 23 DPDP Rules 2025 vs 36 FAQs -->
-        <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 p-1.5 bg-[#111113] border border-[#1e1e20] rounded-xs font-mono text-xs">
+        <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 p-1.5 bg-[#101012] border border-[#26262C] rounded-xs font-mono text-xs">
           <button
             @click="statuteSubView = 'SECTIONS'"
             class="px-3.5 sm:px-4 py-2 sm:py-2.5 font-bold cursor-pointer transition-all flex items-center gap-2 rounded-xs whitespace-nowrap shrink-0"
-            :class="statuteSubView === 'SECTIONS' ? 'bg-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'text-[#88888c] hover:text-white hover:bg-[#161619]'"
+            :class="statuteSubView === 'SECTIONS' ? 'bg-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'text-[#F5F7FF] hover:text-white hover:bg-[#17171B]'"
           >
             <span class="material-symbols-outlined text-sm">menu_book</span>
             <span>ALL 44 SECTIONS (THE ACT)</span>
@@ -2069,7 +2042,7 @@ onBeforeUnmount(() => {
           <button
             @click="statuteSubView = 'RULES'"
             class="px-3.5 sm:px-4 py-2 sm:py-2.5 font-bold cursor-pointer transition-all flex items-center gap-2 rounded-xs whitespace-nowrap shrink-0"
-            :class="statuteSubView === 'RULES' ? 'bg-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'text-[#88888c] hover:text-white hover:bg-[#161619]'"
+            :class="statuteSubView === 'RULES' ? 'bg-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'text-[#F5F7FF] hover:text-white hover:bg-[#17171B]'"
           >
             <span class="material-symbols-outlined text-sm">policy</span>
             <span>23 DPDP RULES 2025</span>
@@ -2078,7 +2051,7 @@ onBeforeUnmount(() => {
           <button
             @click="statuteSubView = 'FAQS'"
             class="px-3.5 sm:px-4 py-2 sm:py-2.5 font-bold cursor-pointer transition-all flex items-center gap-2 rounded-xs whitespace-nowrap shrink-0"
-            :class="statuteSubView === 'FAQS' ? 'bg-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'text-[#88888c] hover:text-white hover:bg-[#161619]'"
+            :class="statuteSubView === 'FAQS' ? 'bg-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'text-[#F5F7FF] hover:text-white hover:bg-[#17171B]'"
           >
             <span class="material-symbols-outlined text-sm">help_outline</span>
             <span>COMPLIANCE FAQs (36)</span>
@@ -2087,7 +2060,7 @@ onBeforeUnmount(() => {
           <button
             @click="statuteSubView = 'TEMPLATES'"
             class="px-3.5 sm:px-4 py-2 sm:py-2.5 font-bold cursor-pointer transition-all flex items-center gap-2 rounded-xs whitespace-nowrap shrink-0"
-            :class="statuteSubView === 'TEMPLATES' ? 'bg-[#750d37] text-white shadow-lg ring-1 ring-white/20' : 'text-[#88888c] hover:text-white hover:bg-[#161619]'"
+            :class="statuteSubView === 'TEMPLATES' ? 'bg-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'text-[#F5F7FF] hover:text-white hover:bg-[#17171B]'"
           >
             <span class="material-symbols-outlined text-sm">description</span>
             <span>COMPLIANCE TEMPLATES (17)</span>
@@ -2097,28 +2070,28 @@ onBeforeUnmount(() => {
         <!-- 44 SECTIONS VIEW -->
         <div v-if="statuteSubView === 'SECTIONS'" class="space-y-6">
           <!-- Search & Filter Controls -->
-          <div class="industrial-card p-4 sm:p-5 bg-[#111113] border-[#1e1e20] space-y-4">
+          <div class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] space-y-4">
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               <!-- Search Bar -->
               <div class="relative flex-1">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-sm">search</span>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-sm">search</span>
                 <input
                   ref="searchInputRef"
                   v-model="searchQuery"
                   type="text"
                   placeholder="Search by section number, keyword (e.g. consent, children, CCTV, penalty, hotel, employment)..."
-                  class="w-full pl-9 pr-20 py-2.5 bg-[#0a0a0c] border border-[#27272a] text-white text-xs font-mono placeholder:text-[#88888c] focus:outline-none focus:border-[#750d37] rounded-xs"
+                  class="w-full pl-9 pr-20 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
                 />
                 <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                   <button
                     v-if="searchQuery"
                     @click="searchQuery = ''"
-                    class="p-1 text-[#88888c] hover:text-white cursor-pointer"
+                    class="p-1 text-[#F5F7FF] hover:text-white cursor-pointer"
                     title="Clear text"
                   >
                     <span class="material-symbols-outlined text-xs">close</span>
                   </button>
-                  <kbd class="hidden sm:inline-block px-1.5 py-0.5 bg-[#161619] border border-[#27272a] text-[10px] font-mono text-[#88888c] rounded-xs">
+                  <kbd class="hidden sm:inline-block px-1.5 py-0.5 bg-[#17171B] border border-[#34343C] text-[10px] font-mono text-[#F5F7FF] rounded-xs">
                     Ctrl+K
                   </kbd>
                 </div>
@@ -2128,15 +2101,15 @@ onBeforeUnmount(() => {
               <button
                 v-if="searchQuery || selectedChapterNum !== null"
                 @click="clearStatuteFilters"
-                class="px-3 py-2 text-xs font-mono text-[#88888c] hover:text-white border border-[#27272a] bg-[#0a0a0c] cursor-pointer rounded-xs shrink-0"
+                class="px-3 py-2 text-xs font-mono text-[#F5F7FF] hover:text-white border border-[#34343C] bg-[#0A0A0C] cursor-pointer rounded-xs shrink-0"
               >
                 RESET FILTERS
               </button>
             </div>
 
-            <div class="flex items-center justify-between text-[11px] font-mono text-[#88888c] pt-1 border-t border-[#1e1e20]">
+            <div class="flex items-center justify-between text-[11px] font-mono text-[#F5F7FF] pt-1 border-t border-[#26262C]">
               <span>FILTER BY CHAPTER:</span>
-              <span class="text-[#3d8b5e] font-bold">SHOWING {{ filteredSections.length }} OF {{ DPDPA_SECTIONS.length }} SECTIONS</span>
+              <span class="text-[#F5F7FF] font-bold">SHOWING {{ filteredSections.length }} OF {{ DPDPA_SECTIONS.length }} SECTIONS</span>
             </div>
 
             <!-- Chapter Filter Pills -->
@@ -2144,7 +2117,7 @@ onBeforeUnmount(() => {
               <button
                 @click="selectedChapterNum = null"
                 class="px-3 py-1 uppercase font-bold cursor-pointer whitespace-nowrap transition-colors rounded-xs shrink-0"
-                :class="selectedChapterNum === null ? 'bg-[#750d37] text-white' : 'bg-[#0a0a0c] border border-[#1e1e20] text-[#88888c] hover:text-white'"
+                :class="selectedChapterNum === null ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border border-[#26262C] text-[#F5F7FF] hover:text-white'"
               >
                 ALL CHAPTERS (44)
               </button>
@@ -2154,7 +2127,7 @@ onBeforeUnmount(() => {
                 :key="chap.num"
                 @click="selectedChapterNum = chap.num"
                 class="px-2.5 py-1 uppercase font-bold cursor-pointer whitespace-nowrap transition-colors rounded-xs shrink-0"
-                :class="selectedChapterNum === chap.num ? 'bg-[#750d37] text-white' : 'bg-[#0a0a0c] border border-[#1e1e20] text-[#88888c] hover:text-white'"
+                :class="selectedChapterNum === chap.num ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border border-[#26262C] text-[#F5F7FF] hover:text-white'"
               >
                 CH {{ chap.num }}
               </button>
@@ -2166,19 +2139,19 @@ onBeforeUnmount(() => {
             <div
               v-for="sec in filteredSections"
               :key="sec.num"
-              class="industrial-card p-4 md:p-5 bg-[#0a0a0c] border-[#1e1e20] hover:border-[#750d37] transition-all space-y-4"
+              class="industrial-card p-4 md:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#F5F7FF] transition-all space-y-4"
             >
               <!-- Card Header -->
               <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[10px] font-bold">
+                    <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] font-bold">
                       SECTION {{ sec.num }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#88888c] font-mono text-[10px]">
+                    <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
                       CHAPTER {{ sec.chapterNum }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#3d8b5e]/15 border border-[#3d8b5e]/40 text-[#3d8b5e] font-mono text-[10px]">
+                    <span class="px-2 py-0.5 bg-[#F5F7FF]/15 border border-[#F5F7FF]/40 text-[#F5F7FF] font-mono text-[10px]">
                       {{ sec.category }}
                     </span>
                   </div>
@@ -2189,14 +2162,14 @@ onBeforeUnmount(() => {
                 <div class="flex items-center gap-2 shrink-0">
                   <button
                     @click="copyCitation(sec)"
-                    class="p-1.5 bg-[#111113] border border-[#1e1e20] text-[#88888c] hover:text-white cursor-pointer rounded-xs"
+                    class="p-1.5 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white cursor-pointer rounded-xs"
                     title="Copy Citation"
                   >
                     <span class="material-symbols-outlined text-sm">content_copy</span>
                   </button>
                   <button
                     @click="toggleSection(sec.num)"
-                    class="px-2.5 py-1.5 bg-[#111113] border border-[#1e1e20] text-[#4a7ebb] hover:text-white hover:border-[#4a7ebb] cursor-pointer rounded-xs text-xs font-mono font-bold flex items-center gap-1 transition-colors"
+                    class="px-2.5 py-1.5 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] cursor-pointer rounded-xs text-xs font-mono font-bold flex items-center gap-1 transition-colors"
                     :title="expandedSections[sec.num] ? 'Collapse full text' : 'Read full statutory text'"
                   >
                     <span>{{ expandedSections[sec.num] ? 'COLLAPSE' : 'FULL STATUTE' }}</span>
@@ -2206,43 +2179,43 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- Statutory Summary -->
-              <div class="text-xs text-[#c8c8cc] leading-relaxed">
+              <div class="text-xs text-[#F5F7FF] leading-relaxed">
                 <strong class="text-white font-mono uppercase text-[10px] block mb-0.5">Statutory Provision Summary:</strong>
                 {{ sec.statutorySummary }}
               </div>
 
               <!-- Industry Context -->
-              <div class="p-3 bg-[#111113] border-l-2 border-[#3d8b5e] text-xs text-[#e8e8ea] leading-relaxed">
-                <strong class="text-[#3d8b5e] font-mono uppercase text-[10px] block mb-0.5">Real-World Industry Application:</strong>
+              <div class="p-3 bg-[#101012] border-l-2 border-[#F5F7FF] text-xs text-[#F5F7FF] leading-relaxed">
+                <strong class="text-[#F5F7FF] font-mono uppercase text-[10px] block mb-0.5">Real-World Industry Application:</strong>
                 {{ sec.hospitalContext }}
               </div>
 
               <!-- EXPANDED IN-APP STATUTE VIEWER (AUTHENTIC VERBATIM DATA) -->
-              <div v-if="expandedSections[sec.num]" class="space-y-4 pt-2 border-t border-[#1e1e20]">
+              <div v-if="expandedSections[sec.num]" class="space-y-4 pt-2 border-t border-[#26262C]">
                 
                 <!-- Full Verbatim Statutory Text -->
-                <div class="p-4 bg-[#08080a] border border-[#27272a] rounded-xs space-y-2">
+                <div class="p-4 bg-[#0A0A0C] border border-[#34343C] rounded-xs space-y-2">
                   <div class="flex items-center justify-between flex-wrap gap-2">
-                    <span class="font-mono text-[10px] text-[#3d8b5e] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="font-mono text-[10px] text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                       <span class="material-symbols-outlined text-xs">gavel</span>
                       <span>AUTHENTIC VERBATIM STATUTORY PROVISIONS (§{{ sec.num }})</span>
                     </span>
                     <button
                       @click="copyVerbatimText(sec)"
-                      class="text-[10px] font-mono text-[#88888c] hover:text-white flex items-center gap-1 cursor-pointer bg-[#111113] px-2 py-0.5 border border-[#1e1e20] rounded-xs"
+                      class="text-[10px] font-mono text-[#F5F7FF] hover:text-white flex items-center gap-1 cursor-pointer bg-[#101012] px-2 py-0.5 border border-[#26262C] rounded-xs"
                     >
                       <span class="material-symbols-outlined text-xs">content_copy</span>
                       <span>COPY VERBATIM TEXT</span>
                     </button>
                   </div>
-                  <div class="font-mono text-xs text-[#e8e8ea] leading-relaxed whitespace-pre-line bg-[#0a0a0c] p-3.5 border border-[#1e1e20] max-h-96 overflow-y-auto selection:bg-[#750d37] rounded-xs">
+                  <div class="font-mono text-xs text-[#F5F7FF] leading-relaxed whitespace-pre-line bg-[#0A0A0C] p-3.5 border border-[#26262C] max-h-96 overflow-y-auto selection:bg-[#F5F7FF] rounded-xs">
                     {{ sec.statutoryText }}
                   </div>
                 </div>
 
                 <!-- Official Statutory Illustrations (if present) -->
-                <div v-if="sec.illustrations && sec.illustrations.length > 0" class="p-4 bg-[#14120c] border border-[#c49a3c]/50 rounded-xs space-y-2">
-                  <span class="font-mono text-[10px] text-[#c49a3c] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <div v-if="sec.illustrations && sec.illustrations.length > 0" class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/50 rounded-xs space-y-2">
+                  <span class="font-mono text-[10px] text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-xs">lightbulb</span>
                     <span>OFFICIAL STATUTORY ILLUSTRATIONS (GAZETTE NO. 25)</span>
                   </span>
@@ -2250,32 +2223,32 @@ onBeforeUnmount(() => {
                     <div
                       v-for="(ill, illIdx) in sec.illustrations"
                       :key="illIdx"
-                      class="p-3 bg-[#0a0a0c] border border-[#c49a3c]/30 text-[#e8e8ea] leading-relaxed rounded-xs"
+                      class="p-3 bg-[#0A0A0C] border border-[#F5F7FF]/30 text-[#F5F7FF] leading-relaxed rounded-xs"
                     >
-                      <span class="text-[#c49a3c] font-bold font-mono mr-1.5">Illustration {{ illIdx + 1 }}:</span>
+                      <span class="text-[#F5F7FF] font-bold font-mono mr-1.5">Illustration {{ illIdx + 1 }}:</span>
                       {{ ill }}
                     </div>
                   </div>
                 </div>
 
                 <!-- Legal Interpretation & Core Principles (if present) -->
-                <div v-if="sec.executiveSummary || (sec.keyPrinciples && sec.keyPrinciples.length > 0)" class="p-4 bg-[#0f141c] border border-[#4a7ebb]/40 rounded-xs space-y-2.5 text-xs">
-                  <span class="font-mono text-[10px] text-[#4a7ebb] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <div v-if="sec.executiveSummary || (sec.keyPrinciples && sec.keyPrinciples.length > 0)" class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2.5 text-xs">
+                  <span class="font-mono text-[10px] text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-xs">balance</span>
                     <span>LEGAL INTERPRETATION & CORE PRINCIPLES</span>
                   </span>
-                  <p v-if="sec.executiveSummary" class="text-[#c8c8cc] leading-relaxed">
+                  <p v-if="sec.executiveSummary" class="text-[#F5F7FF] leading-relaxed">
                     {{ sec.executiveSummary }}
                   </p>
-                  <ul v-if="sec.keyPrinciples && sec.keyPrinciples.length > 0" class="space-y-1.5 pt-1 text-[#e8e8ea]">
+                  <ul v-if="sec.keyPrinciples && sec.keyPrinciples.length > 0" class="space-y-1.5 pt-1 text-[#F5F7FF]">
                     <li v-for="(pr, pIdx) in sec.keyPrinciples" :key="pIdx" class="flex items-start gap-2">
-                      <span class="text-[#4a7ebb] font-bold shrink-0">▸</span>
+                      <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
                       <span class="leading-relaxed">{{ pr }}</span>
                     </li>
                   </ul>
-                  <div v-if="sec.applicableRules && sec.applicableRules.length > 0" class="pt-2 border-t border-[#1e1e20] flex flex-wrap items-center gap-2 text-[10px] font-mono">
-                    <span class="text-[#88888c]">APPLICABLE DPDP RULES:</span>
-                    <span v-for="(rule, rIdx) in sec.applicableRules" :key="rIdx" class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#4a7ebb] rounded-xs">
+                  <div v-if="sec.applicableRules && sec.applicableRules.length > 0" class="pt-2 border-t border-[#26262C] flex flex-wrap items-center gap-2 text-[10px] font-mono">
+                    <span class="text-[#F5F7FF]">APPLICABLE DPDP RULES:</span>
+                    <span v-for="(rule, rIdx) in sec.applicableRules" :key="rIdx" class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] rounded-xs">
                       {{ rule }}
                     </span>
                   </div>
@@ -2283,18 +2256,18 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- Card Footer -->
-              <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#88888c]">
+              <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#F5F7FF]">
                 <span>Official Gazette: {{ sec.gazetteRef }}</span>
                 <button
                   @click="toggleSection(sec.num)"
-                  class="text-[#3d8b5e] hover:text-white cursor-pointer flex items-center gap-1 transition-colors"
+                  class="text-[#F5F7FF] hover:text-white cursor-pointer flex items-center gap-1 transition-colors"
                 >
                   <span>{{ expandedSections[sec.num] ? '▲ Collapse Verbatim Text' : '▼ Read Verbatim Clauses (' + (sec.statutoryText ? sec.statutoryText.length : 0) + ' chars)' }}</span>
                 </button>
               </div>
             </div>
 
-            <div v-if="filteredSections.length === 0" class="industrial-card p-12 text-center text-[#88888c] font-mono text-xs">
+            <div v-if="filteredSections.length === 0" class="industrial-card p-12 text-center text-[#F5F7FF] font-mono text-xs">
               NO SECTIONS MATCHING "{{ searchQuery }}". PLEASE TRY ANOTHER TERM.
             </div>
           </div>
@@ -2303,20 +2276,20 @@ onBeforeUnmount(() => {
         <!-- 23 DPDP RULES 2025 VIEW -->
         <div v-else-if="statuteSubView === 'RULES'" class="space-y-6">
           <!-- Search Rules -->
-          <div class="industrial-card p-5 bg-[#111113] border-[#1e1e20] space-y-4">
+          <div class="industrial-card p-5 bg-[#101012] border-[#26262C] space-y-4">
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               <div class="relative flex-1">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-sm">search</span>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-sm">search</span>
                 <input
                   v-model="searchRuleQuery"
                   type="text"
                   placeholder="Search across 23 DPDP Rules 2025 (e.g. notice, consent manager, security, breach, children, audit, digital office)..."
-                  class="w-full pl-9 pr-12 py-2.5 bg-[#0a0a0c] border border-[#27272a] text-white text-xs font-mono placeholder:text-[#88888c] focus:outline-none focus:border-[#750d37] rounded-xs"
+                  class="w-full pl-9 pr-12 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
                 />
                 <button
                   v-if="searchRuleQuery"
                   @click="searchRuleQuery = ''"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#88888c] hover:text-white cursor-pointer"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white cursor-pointer"
                   title="Clear rule search"
                 >
                   <span class="material-symbols-outlined text-xs">close</span>
@@ -2324,13 +2297,13 @@ onBeforeUnmount(() => {
               </div>
 
               <div class="flex items-center gap-2 shrink-0">
-                <span class="text-xs font-mono text-[#3d8b5e] font-bold">
+                <span class="text-xs font-mono text-[#F5F7FF] font-bold">
                   SHOWING {{ filteredRules.length }} OF {{ DPDP_RULES_2025.length }} RULES
                 </span>
                 <button
                   v-if="searchRuleQuery"
                   @click="searchRuleQuery = ''"
-                  class="px-3 py-2 text-xs font-mono text-[#88888c] hover:text-white border border-[#27272a] bg-[#0a0a0c] cursor-pointer rounded-xs"
+                  class="px-3 py-2 text-xs font-mono text-[#F5F7FF] hover:text-white border border-[#34343C] bg-[#0A0A0C] cursor-pointer rounded-xs"
                 >
                   RESET
                 </button>
@@ -2343,18 +2316,18 @@ onBeforeUnmount(() => {
             <div
               v-for="rule in filteredRules"
               :key="rule.ruleNum"
-              class="industrial-card p-4 md:p-5 bg-[#0a0a0c] border-[#1e1e20] hover:border-[#750d37] transition-all space-y-3"
+              class="industrial-card p-4 md:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#F5F7FF] transition-all space-y-3"
             >
               <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[10px] font-bold">
+                    <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] font-bold">
                       RULE {{ rule.ruleNum }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#4a7ebb] font-mono text-[10px]">
+                    <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
                       STATUTORY MANDATE: {{ rule.statutorySection }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#3d8b5e]/15 border border-[#3d8b5e]/40 text-[#3d8b5e] font-mono text-[10px]">
+                    <span class="px-2 py-0.5 bg-[#F5F7FF]/15 border border-[#F5F7FF]/40 text-[#F5F7FF] font-mono text-[10px]">
                       DPDP RULES 2025
                     </span>
                   </div>
@@ -2364,14 +2337,14 @@ onBeforeUnmount(() => {
                 <div class="flex items-center gap-2 shrink-0">
                   <button
                     @click="copyRuleText(rule)"
-                    class="p-1.5 bg-[#111113] border border-[#1e1e20] text-[#88888c] hover:text-white cursor-pointer rounded-xs"
+                    class="p-1.5 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white cursor-pointer rounded-xs"
                     title="Copy Rule Text"
                   >
                     <span class="material-symbols-outlined text-sm">content_copy</span>
                   </button>
                   <button
                     @click="toggleRule(rule.ruleNum)"
-                    class="px-2.5 py-1.5 bg-[#111113] border border-[#1e1e20] text-[#4a7ebb] hover:text-white hover:border-[#4a7ebb] cursor-pointer rounded-xs text-xs font-mono font-bold flex items-center gap-1 transition-colors"
+                    class="px-2.5 py-1.5 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] cursor-pointer rounded-xs text-xs font-mono font-bold flex items-center gap-1 transition-colors"
                   >
                     <span>{{ expandedRules[rule.ruleNum] ? 'COLLAPSE' : 'FULL RULE' }}</span>
                     <span class="material-symbols-outlined text-xs">{{ expandedRules[rule.ruleNum] ? 'expand_less' : 'expand_more' }}</span>
@@ -2380,27 +2353,27 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- Rule Text Preview or Full -->
-              <div class="p-3.5 bg-[#08080a] border border-[#1e1e20] rounded-xs space-y-2">
+              <div class="p-3.5 bg-[#0A0A0C] border border-[#26262C] rounded-xs space-y-2">
                 <div
-                  class="font-mono text-xs text-[#e8e8ea] leading-relaxed whitespace-pre-line selection:bg-[#750d37]"
+                  class="font-mono text-xs text-[#F5F7FF] leading-relaxed whitespace-pre-line selection:bg-[#F5F7FF]"
                   :class="expandedRules[rule.ruleNum] ? 'max-h-none' : 'line-clamp-3'"
                 >
                   {{ rule.ruleText }}
                 </div>
               </div>
 
-              <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#88888c]">
+              <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#F5F7FF]">
                 <span>Notified under Act No. 22 of 2023</span>
                 <button
                   @click="toggleRule(rule.ruleNum)"
-                  class="text-[#3d8b5e] hover:text-white cursor-pointer flex items-center gap-1 transition-colors"
+                  class="text-[#F5F7FF] hover:text-white cursor-pointer flex items-center gap-1 transition-colors"
                 >
                   <span>{{ expandedRules[rule.ruleNum] ? '▲ Collapse Rule Text' : '▼ Read Full Rule Provisions (' + rule.ruleText.length + ' chars)' }}</span>
                 </button>
               </div>
             </div>
 
-            <div v-if="filteredRules.length === 0" class="industrial-card p-12 text-center text-[#88888c] font-mono text-xs">
+            <div v-if="filteredRules.length === 0" class="industrial-card p-12 text-center text-[#F5F7FF] font-mono text-xs">
               NO DPDP RULES MATCHING "{{ searchRuleQuery }}". PLEASE TRY ANOTHER TERM.
             </div>
           </div>
@@ -2409,20 +2382,20 @@ onBeforeUnmount(() => {
         <!-- 36 AUTHORITATIVE FAQs VIEW -->
         <div v-else-if="statuteSubView === 'FAQS'" class="space-y-6">
           <!-- Search & Category Filters -->
-          <div class="industrial-card p-5 bg-[#111113] border-[#1e1e20] space-y-4">
+          <div class="industrial-card p-5 bg-[#101012] border-[#26262C] space-y-4">
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               <div class="relative flex-1">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-sm">search</span>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-sm">search</span>
                 <input
                   v-model="searchFaqQuery"
                   type="text"
                   placeholder="Search across 36 authoritative legal and compliance FAQs (e.g. consent, breach, penalty, child, DPO, auditor)..."
-                  class="w-full pl-9 pr-12 py-2.5 bg-[#0a0a0c] border border-[#27272a] text-white text-xs font-mono placeholder:text-[#88888c] focus:outline-none focus:border-[#750d37] rounded-xs"
+                  class="w-full pl-9 pr-12 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
                 />
                 <button
                   v-if="searchFaqQuery"
                   @click="searchFaqQuery = ''"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#88888c] hover:text-white cursor-pointer"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white cursor-pointer"
                   title="Clear FAQ search"
                 >
                   <span class="material-symbols-outlined text-xs">close</span>
@@ -2430,13 +2403,13 @@ onBeforeUnmount(() => {
               </div>
 
               <div class="flex items-center gap-2 shrink-0">
-                <span class="text-xs font-mono text-[#3d8b5e] font-bold">
+                <span class="text-xs font-mono text-[#F5F7FF] font-bold">
                   SHOWING {{ filteredFaqs.length }} OF {{ DPDPA_FAQS.length }} FAQs
                 </span>
                 <button
                   v-if="searchFaqQuery || selectedFaqCategory !== 'ALL'"
                   @click="searchFaqQuery = ''; selectedFaqCategory = 'ALL'"
-                  class="px-3 py-2 text-xs font-mono text-[#88888c] hover:text-white border border-[#27272a] bg-[#0a0a0c] cursor-pointer rounded-xs"
+                  class="px-3 py-2 text-xs font-mono text-[#F5F7FF] hover:text-white border border-[#34343C] bg-[#0A0A0C] cursor-pointer rounded-xs"
                 >
                   RESET
                 </button>
@@ -2450,7 +2423,7 @@ onBeforeUnmount(() => {
                 :key="cat"
                 @click="selectedFaqCategory = cat"
                 class="px-3 py-1 uppercase font-bold cursor-pointer whitespace-nowrap transition-colors rounded-xs shrink-0"
-                :class="selectedFaqCategory === cat ? 'bg-[#750d37] text-white' : 'bg-[#0a0a0c] border border-[#1e1e20] text-[#88888c] hover:text-white'"
+                :class="selectedFaqCategory === cat ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border border-[#26262C] text-[#F5F7FF] hover:text-white'"
               >
                 {{ cat }}
               </button>
@@ -2462,16 +2435,16 @@ onBeforeUnmount(() => {
             <div
               v-for="faq in filteredFaqs"
               :key="faq.id"
-              class="industrial-card p-4 md:p-5 bg-[#0a0a0c] border-[#1e1e20] hover:border-[#750d37] transition-all space-y-3 cursor-pointer"
+              class="industrial-card p-4 md:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#F5F7FF] transition-all space-y-3 cursor-pointer"
               @click="toggleFaq(faq.id)"
             >
               <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1.5">
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 bg-[#750d37]/20 border border-[#750d37] text-white font-mono text-[10px] font-bold">
+                    <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] font-bold">
                       Q #{{ faq.id }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#4a7ebb] font-mono text-[10px]">
+                    <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
                       {{ faq.category }}
                     </span>
                   </div>
@@ -2483,12 +2456,12 @@ onBeforeUnmount(() => {
                 <div class="flex items-center gap-2 shrink-0">
                   <button
                     @click.stop="copyFaq(faq)"
-                    class="p-1.5 bg-[#111113] border border-[#1e1e20] text-[#88888c] hover:text-white cursor-pointer rounded-xs"
+                    class="p-1.5 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white cursor-pointer rounded-xs"
                     title="Copy FAQ Q&A"
                   >
                     <span class="material-symbols-outlined text-sm">content_copy</span>
                   </button>
-                  <span class="material-symbols-outlined text-sm text-[#4a7ebb]">
+                  <span class="material-symbols-outlined text-sm text-[#F5F7FF]">
                     {{ expandedFaqs[faq.id] ? 'expand_less' : 'expand_more' }}
                   </span>
                 </div>
@@ -2497,13 +2470,13 @@ onBeforeUnmount(() => {
               <!-- Answer Container -->
               <div
                 v-if="expandedFaqs[faq.id]"
-                class="p-4 bg-[#111113] border-l-2 border-[#3d8b5e] text-xs text-[#e8e8ea] leading-relaxed whitespace-pre-line rounded-xs space-y-2"
+                class="p-4 bg-[#101012] border-l-2 border-[#F5F7FF] text-xs text-[#F5F7FF] leading-relaxed whitespace-pre-line rounded-xs space-y-2"
               >
                 {{ faq.answer }}
               </div>
             </div>
 
-            <div v-if="filteredFaqs.length === 0" class="industrial-card p-12 text-center text-[#88888c] font-mono text-xs">
+            <div v-if="filteredFaqs.length === 0" class="industrial-card p-12 text-center text-[#F5F7FF] font-mono text-xs">
               NO FAQs MATCHING "{{ searchFaqQuery }}". PLEASE TRY ANOTHER TERM.
             </div>
           </div>
@@ -2514,33 +2487,33 @@ onBeforeUnmount(() => {
         <!-- ═══════════════════════════════════════════════════════════════ -->
         <div v-else-if="statuteSubView === 'TEMPLATES'" class="space-y-6">
           <!-- Templates Header Card -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#111113] border-[#750d37] space-y-3">
+          <div class="industrial-card p-4 sm:p-6 bg-[#101012] border-[#F5F7FF] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#750d37] text-lg">folder_special</span>
-                <span class="font-mono text-xs text-[#750d37] font-bold tracking-widest uppercase">
+                <span class="material-symbols-outlined text-[#F5F7FF] text-lg">folder_special</span>
+                <span class="font-mono text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">
                   STATUTORY COMPLIANCE TEMPLATES & REPOSITORY
                 </span>
               </div>
-              <span class="px-2.5 py-1 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] font-mono text-[10px] font-bold uppercase tracking-widest">
+              <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase tracking-widest">
                 17 STATUTORY DOCUMENTS
               </span>
             </div>
             <h3 class="text-lg md:text-xl font-black text-white uppercase">
               DPDP ACT 2023 & RULES 2025 COMPLIANCE TEMPLATES
             </h3>
-            <p class="text-xs text-[#c8c8cc] leading-relaxed max-w-4xl">
+            <p class="text-xs text-[#F5F7FF] leading-relaxed max-w-4xl">
               Turnkey statutory templates covering corporate policies, processor contracts, data principal rights forms, impact assessments, and breach notifications. Inspect individual legal clauses or view the complete turnkey text ready to copy.
             </p>
 
             <!-- Category Filter Tabs -->
-            <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-[#1e1e20]">
+            <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-[#26262C]">
               <button
                 v-for="catTab in templateCategoryTabs"
                 :key="catTab.id"
                 @click="selectedTemplateCategory = catTab.id"
                 class="px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-xs flex items-center gap-1.5 shrink-0"
-                :class="selectedTemplateCategory === catTab.id ? 'bg-[#750d37] text-white shadow-md' : 'bg-[#0a0a0c] text-[#88888c] hover:text-white border border-[#1e1e20]'"
+                :class="selectedTemplateCategory === catTab.id ? 'bg-[#F5F7FF] text-[#101012] shadow-md' : 'bg-[#0A0A0C] text-[#F5F7FF] hover:text-white border border-[#26262C]'"
               >
                 <span>{{ catTab.label }}</span>
                 <span class="text-[10px] opacity-75 font-mono">({{ catTab.count }})</span>
@@ -2549,24 +2522,24 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Search & Filter Controls -->
-          <div class="industrial-card p-3.5 sm:p-4 bg-[#111113] border-[#1e1e20] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="industrial-card p-3.5 sm:p-4 bg-[#101012] border-[#26262C] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="relative flex-1">
-              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#88888c] text-sm">search</span>
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] text-sm">search</span>
               <input
                 v-model="searchTemplateQuery"
                 type="text"
                 placeholder="Search templates by title, section (e.g. §8, §9, §11, §16), sector, or clause..."
-                class="w-full pl-9 pr-10 py-2 bg-[#0a0a0c] border border-[#27272a] text-white text-xs font-mono placeholder:text-[#88888c] focus:outline-none focus:border-[#750d37] rounded-xs"
+                class="w-full pl-9 pr-10 py-2 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
               />
               <button
                 v-if="searchTemplateQuery"
                 @click="searchTemplateQuery = ''"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#88888c] hover:text-white text-xs cursor-pointer font-mono"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white text-xs cursor-pointer font-mono"
               >
                 CLEAR
               </button>
             </div>
-            <div class="font-mono text-xs text-[#88888c] shrink-0 text-right">
+            <div class="font-mono text-xs text-[#F5F7FF] shrink-0 text-right">
               SHOWING <span class="text-white font-bold">{{ filteredTemplates.length }}</span> OF 17 TEMPLATES
             </div>
           </div>
@@ -2576,7 +2549,7 @@ onBeforeUnmount(() => {
             <div
               v-for="tpl in filteredTemplates"
               :key="tpl.id"
-              class="industrial-card p-4 sm:p-5 bg-[#111113] border-[#1e1e20] hover:border-[#750d37] transition-all flex flex-col justify-between space-y-4"
+              class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] hover:border-[#F5F7FF] transition-all flex flex-col justify-between space-y-4"
             >
               <div class="space-y-3">
                 <!-- Badges Row -->
@@ -2588,11 +2561,11 @@ onBeforeUnmount(() => {
                     >
                       {{ tpl.category }}
                     </span>
-                    <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#1e1e20] text-[#c8c8cc] uppercase">
+                    <span class="px-2 py-0.5 bg-[#0A0A0C] border border-[#26262C] text-[#F5F7FF] uppercase">
                       {{ tpl.statutoryRef }}
                     </span>
                   </div>
-                  <span class="px-2 py-0.5 bg-[#161619] border border-[#27272a] text-[#88888c] font-mono text-[10px] uppercase font-bold">
+                  <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px] uppercase font-bold">
                     SECTOR: {{ tpl.targetSector }}
                   </span>
                 </div>
@@ -2602,17 +2575,17 @@ onBeforeUnmount(() => {
                   <h4 class="text-base font-bold text-white leading-snug">
                     {{ tpl.title }}
                   </h4>
-                  <p class="text-xs text-[#a0a0a4] mt-1.5 leading-relaxed">
+                  <p class="text-xs text-[#F5F7FF] mt-1.5 leading-relaxed">
                     {{ tpl.purpose }}
                   </p>
                 </div>
 
                 <!-- Mandatory For -->
-                <div class="p-2.5 bg-[#0a0a0c] border border-[#1e1e20] rounded-xs font-mono text-[11px] space-y-1">
-                  <div class="text-[10px] text-[#750d37] font-bold tracking-wider uppercase">
+                <div class="p-2.5 bg-[#0A0A0C] border border-[#26262C] rounded-xs font-mono text-[11px] space-y-1">
+                  <div class="text-[10px] text-[#F5F7FF] font-bold tracking-wider uppercase">
                     STATUTORY APPLICABILITY
                   </div>
-                  <div class="text-[#c8c8cc] leading-relaxed">
+                  <div class="text-[#F5F7FF] leading-relaxed">
                     {{ tpl.mandatoryFor }}
                   </div>
                 </div>
@@ -2621,10 +2594,10 @@ onBeforeUnmount(() => {
                 <div v-if="tpl.keyClauses && tpl.keyClauses.length > 0" class="pt-1">
                   <button
                     @click="toggleTemplateClauses(tpl.id)"
-                    class="w-full flex items-center justify-between p-2 bg-[#161619] border border-[#27272a] text-left font-mono text-xs text-[#c8c8cc] hover:text-white transition-colors cursor-pointer rounded-xs"
+                    class="w-full flex items-center justify-between p-2 bg-[#17171B] border border-[#34343C] text-left font-mono text-xs text-[#F5F7FF] hover:text-white transition-colors cursor-pointer rounded-xs"
                   >
                     <span class="flex items-center gap-1.5 font-bold">
-                      <span class="material-symbols-outlined text-xs text-[#750d37]">gavel</span>
+                      <span class="material-symbols-outlined text-xs text-[#F5F7FF]">gavel</span>
                       <span>KEY STATUTORY CLAUSES ({{ tpl.keyClauses.length }})</span>
                     </span>
                     <span class="material-symbols-outlined text-sm">
@@ -2634,21 +2607,21 @@ onBeforeUnmount(() => {
 
                   <div
                     v-if="expandedTemplateClauses[tpl.id]"
-                    class="mt-2 space-y-2 p-3 bg-[#0a0a0c] border border-[#1e1e20] rounded-xs text-xs"
+                    class="mt-2 space-y-2 p-3 bg-[#0A0A0C] border border-[#26262C] rounded-xs text-xs"
                   >
                     <div
                       v-for="clause in tpl.keyClauses"
                       :key="clause.number"
-                      class="border-b border-[#161619] pb-2 last:border-b-0 last:pb-0 space-y-1"
+                      class="border-b border-[#17171B] pb-2 last:border-b-0 last:pb-0 space-y-1"
                     >
-                      <div class="font-mono text-[11px] text-[#e8e8ea] font-bold flex items-center gap-1.5">
-                        <span class="text-[#750d37]">{{ clause.number }}</span>
+                      <div class="font-mono text-[11px] text-[#F5F7FF] font-bold flex items-center gap-1.5">
+                        <span class="text-[#F5F7FF]">{{ clause.number }}</span>
                         <span>{{ clause.title }}</span>
                       </div>
-                      <p class="text-[11px] text-[#a0a0a4] leading-relaxed">
+                      <p class="text-[11px] text-[#F5F7FF] leading-relaxed">
                         {{ clause.clauseText }}
                       </p>
-                      <div v-if="clause.guidanceNote" class="font-mono text-[10px] text-[#3d8b5e]">
+                      <div v-if="clause.guidanceNote" class="font-mono text-[10px] text-[#F5F7FF]">
                         ✓ {{ clause.guidanceNote }}
                       </div>
                     </div>
@@ -2657,7 +2630,7 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- Action Bar -->
-              <div class="pt-3 border-t border-[#1e1e20] flex flex-wrap items-center justify-between gap-2">
+              <div class="pt-3 border-t border-[#26262C] flex flex-wrap items-center justify-between gap-2">
                 <button
                   @click="openTemplateViewer(tpl)"
                   class="industrial-btn industrial-btn-primary px-3 py-2 text-xs font-bold cursor-pointer flex items-center gap-1.5"
@@ -2670,7 +2643,7 @@ onBeforeUnmount(() => {
                   <button
                     @click="copyTemplateText(tpl)"
                     class="industrial-btn industrial-btn-outline px-3 py-2 text-xs font-bold cursor-pointer flex items-center gap-1.5"
-                    :class="copiedTemplateId === tpl.id ? '!border-[#3d8b5e] !text-[#3d8b5e]' : ''"
+                    :class="copiedTemplateId === tpl.id ? '!border-[#F5F7FF] !text-[#F5F7FF]' : ''"
                   >
                     <span class="material-symbols-outlined text-sm">
                       {{ copiedTemplateId === tpl.id ? 'check' : 'content_copy' }}
@@ -2680,7 +2653,7 @@ onBeforeUnmount(() => {
 
                   <button
                     @click="downloadTemplateDoc(tpl)"
-                    class="p-2 bg-[#0a0a0c] border border-[#27272a] hover:border-[#750d37] text-[#a0a0a4] hover:text-white transition-colors cursor-pointer rounded-xs"
+                    class="p-2 bg-[#0A0A0C] border border-[#34343C] hover:border-[#F5F7FF] text-[#F5F7FF] hover:text-white transition-colors cursor-pointer rounded-xs"
                     title="Download template as Markdown (.md)"
                   >
                     <span class="material-symbols-outlined text-sm">download</span>
@@ -2691,8 +2664,8 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Empty State -->
-          <div v-if="filteredTemplates.length === 0" class="industrial-card p-12 text-center text-[#88888c] font-mono text-xs space-y-3">
-            <span class="material-symbols-outlined text-4xl text-[#750d37]">search_off</span>
+          <div v-if="filteredTemplates.length === 0" class="industrial-card p-12 text-center text-[#F5F7FF] font-mono text-xs space-y-3">
+            <span class="material-symbols-outlined text-4xl text-[#F5F7FF]">search_off</span>
             <p>NO COMPLIANCE TEMPLATES MATCHING "{{ searchTemplateQuery }}".</p>
             <button
               @click="searchTemplateQuery = ''; selectedTemplateCategory = 'ALL'"
@@ -2705,14 +2678,14 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- BOTTOM BANNER: ENTERPRISE SURVEILLANCE & NABH COMPLIANCE -->
-      <section class="industrial-card p-4.5 sm:p-6 md:p-8 bg-gradient-to-r from-[#111113] to-[#161619] border-[#3d8b5e] flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
+      <section class="industrial-card p-4.5 sm:p-6 md:p-8 bg-gradient-to-r from-[#101012] to-[#17171B] border-[#F5F7FF] flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[#3d8b5e]">security</span>
-            <span class="font-mono text-xs text-[#3d8b5e] font-bold uppercase">NEED CCTV PRIVACY & CROSS-SECTOR SURVEILLANCE AI?</span>
+            <span class="material-symbols-outlined text-[#F5F7FF]">security</span>
+            <span class="font-mono text-xs text-[#F5F7FF] font-bold uppercase">NEED CCTV PRIVACY & CROSS-SECTOR SURVEILLANCE AI?</span>
           </div>
           <h3 class="text-lg md:text-xl font-black text-white uppercase">SHADOWVERSE: SOVEREIGN CCTV VISION AI & DPDPA GOVERNANCE</h3>
-          <p class="text-xs text-[#c8c8cc] max-w-2xl leading-relaxed">
+          <p class="text-xs text-[#F5F7FF] max-w-2xl leading-relaxed">
             Deploy on-premise biometric redaction, restricted zone breach alerts, employee attendance verification, and customer privacy shields across existing camera hardware. Zero public cloud dependencies.
           </p>
         </div>
@@ -2758,9 +2731,9 @@ onBeforeUnmount(() => {
         class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xs"
         @click.self="closeTemplateViewer"
       >
-        <div class="industrial-card w-full max-w-4xl max-h-[90vh] bg-[#0a0a0c] border-2 border-[#750d37] shadow-2xl flex flex-col overflow-hidden rounded-xs">
+        <div class="industrial-card w-full max-w-4xl max-h-[90vh] bg-[#0A0A0C] border-2 border-[#F5F7FF] shadow-2xl flex flex-col overflow-hidden rounded-xs">
           <!-- Modal Header -->
-          <div class="p-4 sm:p-5 bg-[#111113] border-b border-[#1e1e20] flex items-center justify-between gap-4 shrink-0">
+          <div class="p-4 sm:p-5 bg-[#101012] border-b border-[#26262C] flex items-center justify-between gap-4 shrink-0">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 font-mono text-[10px] font-bold">
                 <span
@@ -2769,7 +2742,7 @@ onBeforeUnmount(() => {
                 >
                   {{ activeModalTemplate.category }}
                 </span>
-                <span class="text-[#88888c] truncate">
+                <span class="text-[#F5F7FF] truncate">
                   {{ activeModalTemplate.statutoryRef }}
                 </span>
               </div>
@@ -2798,7 +2771,7 @@ onBeforeUnmount(() => {
 
               <button
                 @click="closeTemplateViewer"
-                class="p-1.5 text-[#88888c] hover:text-white hover:bg-[#161619] transition-colors cursor-pointer rounded-xs"
+                class="p-1.5 text-[#F5F7FF] hover:text-white hover:bg-[#17171B] transition-colors cursor-pointer rounded-xs"
                 title="Close Viewer (Esc)"
               >
                 <span class="material-symbols-outlined text-xl">close</span>
@@ -2807,12 +2780,12 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Modal Document Text Content -->
-          <div class="p-5 sm:p-8 overflow-y-auto flex-1 font-mono text-xs sm:text-[13px] text-[#f0f0f4] leading-relaxed whitespace-pre-wrap selection:bg-[#750d37] selection:text-white bg-[#0a0a0c]">
+          <div class="p-5 sm:p-8 overflow-y-auto flex-1 font-mono text-xs sm:text-[13px] text-[#F5F7FF] leading-relaxed whitespace-pre-wrap selection:bg-[#F5F7FF] selection:text-[#101012] bg-[#0A0A0C]">
             {{ activeModalTemplate.fullTemplateText }}
           </div>
 
           <!-- Modal Footer -->
-          <div class="p-3 bg-[#111113] border-t border-[#1e1e20] flex items-center justify-between text-[11px] font-mono text-[#88888c] shrink-0">
+          <div class="p-3 bg-[#101012] border-t border-[#26262C] flex items-center justify-between text-[11px] font-mono text-[#F5F7FF] shrink-0">
             <span>PRESS ESC TO CLOSE</span>
             <span>READY TO FILL & CUSTOMIZE FOR YOUR ENTITY</span>
           </div>
@@ -2834,21 +2807,17 @@ onBeforeUnmount(() => {
         class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xs"
         @click.self="activeModalPersonalData = null"
       >
-        <div class="industrial-card w-full max-w-2xl max-h-[90vh] bg-[#0a0a0c] border-2 border-[#4a7ebb] shadow-2xl flex flex-col overflow-hidden rounded-xs">
+        <div class="industrial-card w-full max-w-2xl max-h-[90vh] bg-[#0A0A0C] border-2 border-[#F5F7FF] shadow-2xl flex flex-col overflow-hidden rounded-xs">
           <!-- Modal Header -->
-          <div class="p-4 sm:p-5 bg-[#111113] border-b border-[#1e1e20] flex items-center justify-between gap-4 shrink-0">
+          <div class="p-4 sm:p-5 bg-[#101012] border-b border-[#26262C] flex items-center justify-between gap-4 shrink-0">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 font-mono text-[10px] font-bold">
-                <span class="px-2 py-0.5 border uppercase tracking-wider rounded-xs bg-[#4a7ebb]/15 border-[#4a7ebb] text-[#4a7ebb]">
+                <span class="px-2 py-0.5 border uppercase tracking-wider rounded-xs bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]">
                   {{ activeModalPersonalData.categoryLabel }}
                 </span>
                 <span
-                  class="px-2 py-0.5 border uppercase tracking-wider rounded-xs font-bold"
-                  :class="{
-                    'bg-[#3d8b5e]/20 text-[#3d8b5e] border-[#3d8b5e]/40': activeModalPersonalData.isPersonalData === 'YES' && activeModalPersonalData.category !== 'CHILDREN',
-                    'bg-[#8b5cf6]/20 text-[#c084fc] border-[#8b5cf6]/40': activeModalPersonalData.category === 'CHILDREN',
-                    'bg-[#71717a]/20 text-[#a1a1aa] border-[#71717a]/40': activeModalPersonalData.isPersonalData === 'NO',
-                  }"
+                  class="px-2 py-0.5 border uppercase tracking-wider font-bold"
+                  :class="activeModalPersonalData.isPersonalData === 'NO' ? 'bg-[#8E8E98]/20 text-[#F5F7FF] border-[#8E8E98]/40' : 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'"
                 >
                   {{ activeModalPersonalData.statusBadge }}
                 </span>
@@ -2868,7 +2837,7 @@ onBeforeUnmount(() => {
               </button>
               <button
                 @click="activeModalPersonalData = null"
-                class="p-1.5 text-[#88888c] hover:text-white hover:bg-[#161619] transition-colors cursor-pointer rounded-xs"
+                class="p-1.5 text-[#F5F7FF] hover:text-white hover:bg-[#17171B] transition-colors cursor-pointer rounded-xs"
                 title="Close (Esc)"
               >
                 <span class="material-symbols-outlined text-xl">close</span>
@@ -2880,53 +2849,45 @@ onBeforeUnmount(() => {
           <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 text-xs">
             <!-- Statutory Provision & Risk Level -->
             <div class="grid grid-cols-2 gap-3">
-              <div class="p-3 bg-[#111113] border border-[#1e1e20] rounded-xs">
-                <span class="text-[10px] font-mono text-[#88888c] uppercase font-bold block mb-1">STATUTORY CITATION:</span>
+              <div class="p-3 bg-[#101012] border border-[#26262C] rounded-xs">
+                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold block mb-1">STATUTORY CITATION:</span>
                 <span class="font-mono text-xs font-bold text-white">{{ activeModalPersonalData.statutoryRef }}</span>
               </div>
-              <div class="p-3 bg-[#111113] border border-[#1e1e20] rounded-xs">
-                <span class="text-[10px] font-mono text-[#88888c] uppercase font-bold block mb-1">RISK LEVEL:</span>
-                <span
-                  class="font-mono text-xs font-bold uppercase"
-                  :class="{
-                    'text-[#c44a4a]': activeModalPersonalData.riskLevel === 'CRITICAL',
-                    'text-[#c49a3c]': activeModalPersonalData.riskLevel === 'HIGH',
-                    'text-[#4a7ebb]': activeModalPersonalData.riskLevel === 'MEDIUM',
-                    'text-[#88888c]': activeModalPersonalData.riskLevel === 'EXEMPT',
-                  }"
-                >
+              <div class="p-3 bg-[#101012] border border-[#26262C] rounded-xs">
+                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold block mb-1">RISK LEVEL:</span>
+                <span class="font-mono text-xs font-bold uppercase text-[#F5F7FF]">
                   {{ activeModalPersonalData.riskLevel }} RISK
                 </span>
               </div>
             </div>
 
             <!-- Legal Basis -->
-            <div class="p-3.5 bg-[#161619] border-l-4 border-[#4a7ebb] space-y-1">
-              <span class="text-[10px] font-mono uppercase text-[#4a7ebb] font-bold block">STATUTORY LEGAL BASIS:</span>
+            <div class="p-3.5 bg-[#17171B] border-l-4 border-[#F5F7FF] space-y-1">
+              <span class="text-[10px] font-mono uppercase text-[#F5F7FF] font-bold block">STATUTORY LEGAL BASIS:</span>
               <p class="text-white leading-relaxed">{{ activeModalPersonalData.legalBasis }}</p>
             </div>
 
             <!-- Identifiability Reason -->
-            <div class="p-3.5 bg-[#111113] border border-[#1e1e20] space-y-1">
-              <span class="text-[10px] font-mono uppercase text-[#3d8b5e] font-bold block">WHY IT IDENTIFIES AN INDIVIDUAL:</span>
-              <p class="text-[#e8e8ea] leading-relaxed">{{ activeModalPersonalData.identifiabilityReason }}</p>
+            <div class="p-3.5 bg-[#101012] border border-[#26262C] space-y-1">
+              <span class="text-[10px] font-mono uppercase text-[#F5F7FF] font-bold block">WHY IT IDENTIFIES AN INDIVIDUAL:</span>
+              <p class="text-[#F5F7FF] leading-relaxed">{{ activeModalPersonalData.identifiabilityReason }}</p>
             </div>
 
             <!-- Real-World Scenario -->
-            <div class="p-3.5 bg-[#111113] border border-[#1e1e20] space-y-1">
-              <span class="text-[10px] font-mono uppercase text-[#88888c] font-bold block">REAL-WORLD BUSINESS CONTEXT:</span>
-              <p class="text-[#c8c8cc] leading-relaxed">{{ activeModalPersonalData.realWorldScenario }}</p>
+            <div class="p-3.5 bg-[#101012] border border-[#26262C] space-y-1">
+              <span class="text-[10px] font-mono uppercase text-[#F5F7FF] font-bold block">REAL-WORLD BUSINESS CONTEXT:</span>
+              <p class="text-[#F5F7FF] leading-relaxed">{{ activeModalPersonalData.realWorldScenario }}</p>
             </div>
 
             <!-- Compliance Rule -->
-            <div class="p-3.5 bg-[#180e12] border border-[#750d37]/50 space-y-1">
-              <span class="text-[10px] font-mono uppercase text-[#750d37] font-bold block">MANDATORY FIDUCIARY COMPLIANCE RULE:</span>
-              <p class="text-[#fca5a5] leading-relaxed">{{ activeModalPersonalData.complianceRule }}</p>
+            <div class="p-3.5 bg-[#0A0A0C] border border-[#F5F7FF]/50 space-y-1">
+              <span class="text-[10px] font-mono uppercase text-[#F5F7FF] font-bold block">MANDATORY FIDUCIARY COMPLIANCE RULE:</span>
+              <p class="text-[#F5F7FF] leading-relaxed">{{ activeModalPersonalData.complianceRule }}</p>
             </div>
           </div>
 
           <!-- Modal Footer -->
-          <div class="p-3 bg-[#111113] border-t border-[#1e1e20] flex items-center justify-between text-[11px] font-mono text-[#88888c] shrink-0">
+          <div class="p-3 bg-[#101012] border-t border-[#26262C] flex items-center justify-between text-[11px] font-mono text-[#F5F7FF] shrink-0">
             <span>PRESS ESC TO CLOSE</span>
             <span class="text-white/80">ACT NO. 22 OF 2023 · SECTION 2(t) & SECTION 3</span>
           </div>

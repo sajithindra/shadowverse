@@ -14,30 +14,30 @@ export function getLeadStatusStyle(status: string): StatusStyle {
     case 'QUALIFIED':
       return {
         label: 'QUALIFIED',
-        bgClass: 'bg-[#3d8b5e]/20',
-        textClass: 'text-[#3d8b5e]',
-        borderClass: 'border-[#3d8b5e]/40',
+        bgClass: 'bg-[#F5F7FF]/20',
+        textClass: 'text-[#F5F7FF]',
+        borderClass: 'border-[#F5F7FF]/40',
       }
     case 'PROPOSAL_SENT':
       return {
         label: 'PROPOSAL SENT',
-        bgClass: 'bg-[#750d37]/20',
-        textClass: 'text-[#9a1a4e]',
-        borderClass: 'border-[#750d37]/40',
+        bgClass: 'bg-[#F5F7FF]/20',
+        textClass: 'text-[#F5F7FF]',
+        borderClass: 'border-[#F5F7FF]/40',
       }
     case 'DEPLOYED':
       return {
         label: 'DEPLOYED',
-        bgClass: 'bg-[#3d8b5e]/30',
+        bgClass: 'bg-[#F5F7FF]/30',
         textClass: 'text-white',
-        borderClass: 'border-[#3d8b5e]',
+        borderClass: 'border-[#F5F7FF]',
       }
     case 'NEW':
       return {
         label: 'NEW INQUIRY',
-        bgClass: 'bg-[#1e1e20]',
-        textClass: 'text-[#c8c8cc]',
-        borderClass: 'border-[#88888c]/40',
+        bgClass: 'bg-[#26262C]',
+        textClass: 'text-[#D4D4DC]',
+        borderClass: 'border-[#A1A1AA]/40',
       }
     case 'CONTACTED':
       return {
@@ -49,16 +49,16 @@ export function getLeadStatusStyle(status: string): StatusStyle {
     case 'REJECTED':
       return {
         label: 'REJECTED',
-        bgClass: 'bg-[#c44a4a]/20',
-        textClass: 'text-[#c44a4a]',
-        borderClass: 'border-[#c44a4a]/40',
+        bgClass: 'bg-[#F5F7FF]/20',
+        textClass: 'text-[#F5F7FF]',
+        borderClass: 'border-[#F5F7FF]/40',
       }
     default:
       return {
         label: status,
-        bgClass: 'bg-[#1e1e20]',
-        textClass: 'text-[#c8c8cc]',
-        borderClass: 'border-[#1e1e20]',
+        bgClass: 'bg-[#26262C]',
+        textClass: 'text-[#D4D4DC]',
+        borderClass: 'border-[#26262C]',
       }
   }
 }

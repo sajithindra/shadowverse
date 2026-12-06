@@ -475,7 +475,7 @@ onMounted(() => {
     id: 'col1-header',
     text: '1. INGESTION & DECODE',
     subtext: 'CCTV / NVR / GPU DECODE',
-    color: '#3d8b5e',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(-40.0, 9.0, 0),
     screenX: 0,
     screenY: 0,
@@ -590,7 +590,7 @@ onMounted(() => {
     id: 'col2-header',
     text: '2. SHADOWVISION AI AGENTS',
     subtext: 'AUTONOMOUS AI SWARM AGENTS',
-    color: '#e02870',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(-20.0, 9.0, 0),
     screenX: 0,
     screenY: 0,
@@ -627,28 +627,28 @@ onMounted(() => {
     {
       title: 'SAFETY AGENT',
       sub: 'PERSON HURT',
-      color: '#c44a4a',
+      color: '#F5F7FF',
       z: -5.2,
       detail: 'Monitors public spaces for fallen or distressed individuals using pose estimation.',
     },
     {
       title: 'PROTECTION AGENT',
       sub: 'CHILD ABANDONED',
-      color: '#c49a3c',
+      color: '#F5F7FF',
       z: -1.7,
       detail: 'Detects unattended or wandering children and alerts nearby safety personnel.',
     },
     {
       title: 'TRACKING AGENT',
       sub: 'TRACKING PERSON',
-      color: '#3d8b5e',
+      color: '#F5F7FF',
       z: 1.7,
       detail: 'Performs multi-camera ReID tracking across district edge camera networks.',
     },
     {
       title: 'LAW ENFORCEMENT AGENT',
       sub: 'STOLEN VEHICLE',
-      color: '#e02870',
+      color: '#F5F7FF',
       z: 5.2,
       detail: 'Scans plate numbers against stolen vehicle databases and dispatches CAD alerts.',
     },
@@ -712,7 +712,7 @@ onMounted(() => {
     id: 'col3-header',
     text: '3. MODELS & ACTIONS',
     subtext: 'SELECTIVE MODELS & ACTIONS STACK',
-    color: '#4a7ebb',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(-20.0, 14.5, 0),
     screenX: 0,
     screenY: 0,
@@ -743,16 +743,16 @@ onMounted(() => {
     id: 'models-box-lbl',
     text: 'SELECTIVE AI MODELS ROUTER',
     subtext: 'POSE · FACE · OBJECT/LPR',
-    color: '#4a7ebb',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(-20.0, 2.8, -12.0),
     screenX: 0,
     screenY: 0,
   })
 
   const aiModels = [
-    { name: 'POSE MODEL', desc: 'Hurt/Fall Detection', x: -23.5, color: '#c44a4a' },
-    { name: 'FACE MODEL', desc: 'Child ReID', x: -20.0, color: '#c49a3c' },
-    { name: 'OBJECT/LPR', desc: 'Stolen License Plate Search', x: -16.5, color: '#e02870' },
+    { name: 'POSE MODEL', desc: 'Hurt/Fall Detection', x: -23.5, color: '#F5F7FF' },
+    { name: 'FACE MODEL', desc: 'Child ReID', x: -20.0, color: '#F5F7FF' },
+    { name: 'OBJECT/LPR', desc: 'Stolen License Plate Search', x: -16.5, color: '#F5F7FF' },
   ]
 
   const modelMeshes: THREE.Mesh[] = []
@@ -801,17 +801,17 @@ onMounted(() => {
     id: 'actions-box-lbl',
     text: 'DYNAMIC ACTIONS DISPATCH BOX',
     subtext: 'AMBULANCE · HELPLINE · DB · POLICE',
-    color: '#e02870',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(-20.0, 2.8, 12.0),
     screenX: 0,
     screenY: 0,
   })
 
   const actionsData = [
-    { title: 'AMBULANCE CALLED', desc: 'Calling Emergency Ambulance', x: -24.5, color: '#c44a4a' },
-    { title: 'HELPLINE NOTIFIED', desc: 'Calling Help & Security', x: -21.5, color: '#c49a3c' },
-    { title: 'WRITE DATABASE', desc: 'Writing Log to Database', x: -18.5, color: '#3d8b5e' },
-    { title: 'ALERT POLICE', desc: 'Sending Alert to Police', x: -15.5, color: '#e02870' },
+    { title: 'AMBULANCE CALLED', desc: 'Calling Emergency Ambulance', x: -24.5, color: '#F5F7FF' },
+    { title: 'HELPLINE NOTIFIED', desc: 'Calling Help & Security', x: -21.5, color: '#F5F7FF' },
+    { title: 'WRITE DATABASE', desc: 'Writing Log to Database', x: -18.5, color: '#F5F7FF' },
+    { title: 'ALERT POLICE', desc: 'Sending Alert to Police', x: -15.5, color: '#F5F7FF' },
   ]
 
   const actionMeshes: THREE.Mesh[] = []
@@ -841,7 +841,7 @@ onMounted(() => {
     id: 'col4-header',
     text: '4. SHADOWWATCH & NATIONAL SERVERS',
     subtext: 'AADHAAR · COURTS · RTO · BANKING · CARDS · GIS',
-    color: '#3d8b5e',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(0, 9.5, -9.0),
     screenX: 0,
     screenY: 0,
@@ -870,7 +870,7 @@ onMounted(() => {
     id: 'shadowwatch-lbl',
     text: 'SHADOWWATCH HUB',
     subtext: 'FORWARD POLICE DISPATCH',
-    color: '#3d8b5e',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(0, 7.2, 0),
     screenX: 0,
     screenY: 0,
@@ -883,7 +883,7 @@ onMounted(() => {
       name: 'AADHAAR IDENTITY SERVER',
       city: 'UIDAI National Biometric Database',
       color: 0xc49a3c,
-      colorHex: '#c49a3c',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(-12.05, 0, -17.2),
       detail:
         'Sovereign Aadhaar biometric identity verification engine performing 1:N face & fingerprint matching.',
@@ -893,7 +893,7 @@ onMounted(() => {
       name: 'COURT & JUDICIAL SERVER',
       city: 'National E-Courts System',
       color: 0x4a7ebb,
-      colorHex: '#4a7ebb',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(-5.79, 0, -20.19),
       detail:
         'Judicial warrant ledger & e-courts case filing server executing real-time legal status verification.',
@@ -903,7 +903,7 @@ onMounted(() => {
       name: 'RTO VEHICLE SERVER',
       city: 'Vahan & Sarathi National Registry',
       color: 0x3d8b5e,
-      colorHex: '#3d8b5e',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(1.1, 0, -20.97),
       detail:
         'National RTO vehicle registration & driving license database validating ANPR plate queries under 10ms.',
@@ -913,7 +913,7 @@ onMounted(() => {
       name: 'BANKING & FINANCIAL SERVER',
       city: 'Core Banking AML Ledger',
       color: 0x10b981,
-      colorHex: '#10b981',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(7.87, 0, -19.47),
       detail:
         'Core banking transaction ledger monitoring anti-money laundering (AML) and financial fraud patterns.',
@@ -923,7 +923,7 @@ onMounted(() => {
       name: 'CREDIT CARD NETWORK SERVER',
       city: 'PCI-DSS Financial Intelligence',
       color: 0xe02870,
-      colorHex: '#e02870',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(13.78, 0, -15.85),
       detail:
         'PCI-DSS card network intelligence engine detecting suspicious transaction locations & stolen card usage.',
@@ -933,7 +933,7 @@ onMounted(() => {
       name: 'MAPS & SPATIAL GIS SERVER',
       city: 'National Spatial GIS System',
       color: 0x0284c7,
-      colorHex: '#0284c7',
+      colorHex: '#F5F7FF',
       pos: new THREE.Vector3(18.19, 0, -10.5),
       detail:
         'High-precision national 3D GIS spatial mapping engine managing geofences and live officer tracking.',
@@ -1038,7 +1038,7 @@ onMounted(() => {
     id: 'col5-header',
     text: '5. POLICE STATION ENDPOINTS',
     subtext: 'MOBILE · PATROL LAPTOP · COMMAND PC',
-    color: '#4a7ebb',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(18.0, 9.0, 0.0),
     screenX: 0,
     screenY: 0,
@@ -1303,18 +1303,18 @@ onBeforeUnmount(() => {
     :class="
       props.minimal
         ? 'w-full h-full relative overflow-hidden select-none bg-transparent'
-        : 'industrial-card p-3 sm:p-4 bg-[#09090b] border-[#e02870] relative overflow-hidden group shadow-2xl my-3 transition-all ' +
+        : 'industrial-card p-3 sm:p-4 bg-[#0A0A0C] border-[#F5F7FF] relative overflow-hidden group shadow-2xl my-3 transition-all ' +
           (isFullscreen ? 'fixed inset-0 z-50 my-0 rounded-none border-none p-6 bg-black' : '')
     "
   >
     <!-- Header Control Bar (Only shown when not in minimal presentation mode) -->
     <div
       v-if="!props.minimal"
-      class="flex items-center justify-between border-b border-[#27272a] pb-2 mb-1 font-mono text-xs z-10 relative"
+      class="flex items-center justify-between border-b border-[#34343C] pb-2 mb-1 font-mono text-xs z-10 relative"
     >
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#e02870] animate-ping"></span>
-        <span class="text-[#e02870] font-black uppercase tracking-wider"
+        <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-ping"></span>
+        <span class="text-[#F5F7FF] font-black uppercase tracking-wider"
           >// SHADOWVERSE REAL-TIME PIPELINE FLOW (GRAPH DATA MODEL)</span
         >
       </div>
@@ -1324,41 +1324,41 @@ onBeforeUnmount(() => {
         <button
           @click="setCameraPreset('OVERVIEW')"
           title="Overview Preset View"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           OVERVIEW
         </button>
         <button
           @click="setCameraPreset('PIPELINE')"
           title="Focus Pipeline Core"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-[#750d37] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           FOCUS PIPELINE
         </button>
         <button
           @click="zoomIn"
           title="Zoom In"
-          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#121216] border-[#27272a] text-white hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           +
         </button>
         <button
           @click="zoomOut"
           title="Zoom Out"
-          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#121216] border-[#27272a] text-white hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           -
         </button>
         <button
           @click="resetZoom"
           title="Reset Zoom & Pan"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden sm:inline"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden sm:inline"
         >
           RESET
         </button>
         <button
           @click="toggleFullscreen"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer flex items-center gap-1 bg-[#121216] border-[#27272a] text-white hover:border-[#e02870]"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer flex items-center gap-1 bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF]"
         >
           <span class="material-symbols-outlined text-xs">{{
             isFullscreen ? 'fullscreen_exit' : 'fullscreen'
@@ -1395,7 +1395,7 @@ onBeforeUnmount(() => {
         <!-- Stage Header: numbered pipeline stage, carries full weight -->
         <div
           v-if="lbl.isHeader"
-          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0a0a0e]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
+          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0A0A0C]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
           :style="{ borderColor: lbl.color, boxShadow: `0 0 20px -6px ${lbl.color}` }"
         >
           <div class="text-white font-black text-[10px] md:text-sm tracking-wider uppercase">
@@ -1409,7 +1409,7 @@ onBeforeUnmount(() => {
         <!-- Node Badge: lighter chrome so it reads as secondary to the stage headers -->
         <div
           v-else
-          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0a0a0e]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
+          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0A0A0C]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
           :style="{ borderLeftColor: lbl.color }"
         >
           <div class="text-white font-bold text-[10px] md:text-xs tracking-wide">
@@ -1430,10 +1430,10 @@ onBeforeUnmount(() => {
       <!-- SELECTED NODE TELEMETRY INSPECTION DRAWER CARD (UX) -->
       <div
         v-if="selectedNode"
-        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#121216] border-2 border-[#e02870] font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2 animate-fade-in"
+        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#101012] border-2 border-[#F5F7FF] font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2 animate-fade-in"
       >
-        <div class="flex items-center justify-between border-b border-[#27272a] pb-1.5">
-          <div class="text-[#e02870] font-black uppercase text-xs flex items-center gap-1.5">
+        <div class="flex items-center justify-between border-b border-[#34343C] pb-1.5">
+          <div class="text-[#F5F7FF] font-black uppercase text-xs flex items-center gap-1.5">
             <span class="material-symbols-outlined text-sm">info</span>
             <span>PIPELINE TELEMETRY INSPECTOR</span>
           </div>
@@ -1444,14 +1444,14 @@ onBeforeUnmount(() => {
             <span class="material-symbols-outlined text-base">close</span>
           </button>
         </div>
-        <div class="font-bold text-sm text-[#e02870]">{{ selectedNode.name }}</div>
+        <div class="font-bold text-sm text-[#F5F7FF]">{{ selectedNode.name }}</div>
         <div class="text-zinc-300 text-[11px] leading-relaxed">
           {{ selectedNode.detail || selectedNode.servers }}
         </div>
-        <div class="flex items-center justify-between text-[10px] pt-1 border-t border-[#27272a]">
+        <div class="flex items-center justify-between text-[10px] pt-1 border-t border-[#34343C]">
           <span class="text-emerald-400 font-bold">{{ selectedNode.latency }}</span>
           <span
-            class="px-2 py-0.5 bg-[#e02870]/20 text-[#e02870] font-bold border border-[#e02870]/40"
+            class="px-2 py-0.5 bg-[#F5F7FF]/20 text-[#F5F7FF] font-bold border border-[#F5F7FF]/40"
             >{{ selectedNode.status }}</span
           >
         </div>
@@ -1461,27 +1461,27 @@ onBeforeUnmount(() => {
     <!-- Footer Legend (Only shown when not minimal) -->
     <div
       v-if="!props.minimal"
-      class="flex flex-wrap items-center justify-between border-t border-[#27272a] pt-2 font-mono text-[10px] text-zinc-400 z-10 relative gap-2"
+      class="flex flex-wrap items-center justify-between border-t border-[#34343C] pt-2 font-mono text-[10px] text-zinc-400 z-10 relative gap-2"
     >
       <div class="flex flex-wrap items-center gap-3">
-        <span class="flex items-center gap-1 text-[#3d8b5e] font-bold">
-          <span class="w-2 h-2 bg-[#3d8b5e]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>4K INGESTION & NVR</span>
         </span>
-        <span class="flex items-center gap-1 text-[#4a7ebb] font-bold">
-          <span class="w-2 h-2 bg-[#4a7ebb]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>GPU DECODE & NEURAL MODELS</span>
         </span>
-        <span class="flex items-center gap-1 text-[#e02870] font-bold">
-          <span class="w-2 h-2 bg-[#e02870]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>AI AGENTS & ACTION DISPATCH</span>
         </span>
-        <span class="flex items-center gap-1 text-[#3d8b5e] font-bold">
-          <span class="w-2 h-2 bg-[#3d8b5e]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>SHADOWWATCH & NATIONAL SERVERS</span>
         </span>
       </div>
-      <span class="text-[#e02870] font-bold">CLICK NODE TO INSPECT · DRAG TO ROTATE/PAN</span>
+      <span class="text-[#F5F7FF] font-bold">CLICK NODE TO INSPECT · DRAG TO ROTATE/PAN</span>
     </div>
   </div>
 </template>

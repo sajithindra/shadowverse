@@ -242,14 +242,14 @@ async function handleDelete() {
     aria-modal="true"
     aria-labelledby="lead-modal-title"
   >
-    <div class="industrial-card max-w-xl w-full border-[#750d37]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden font-mono text-xs sm:text-sm relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#111113]">
+    <div class="industrial-card max-w-xl w-full border-[#F5F7FF]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden font-mono text-xs sm:text-sm relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012]">
       <!-- 2px Brand Top Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#750d37]"></div>
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
 
       <!-- Modal Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-[#1e1e20] shrink-0 pt-1">
+      <div class="flex items-center justify-between pb-3 border-b border-[#26262C] shrink-0 pt-1">
         <div>
-          <span class="text-[10px] sm:text-xs text-[#750d37] font-bold tracking-widest uppercase">// LEAD MANAGEMENT CONSOLE</span>
+          <span class="text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// LEAD MANAGEMENT CONSOLE</span>
           <h3 id="lead-modal-title" class="text-base sm:text-xl font-black uppercase text-white">
             {{ props.lead ? `INSPECT & UPDATE: ${props.lead.id}` : 'REGISTER NEW LEAD' }}
           </h3>
@@ -260,29 +260,29 @@ async function handleDelete() {
       </div>
 
       <!-- Two-Step Indicator -->
-      <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[#0a0a0c] border border-[#1e1e20] text-[10px] uppercase font-bold shrink-0">
+      <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[#0A0A0C] border border-[#26262C] text-[10px] uppercase font-bold shrink-0">
         <button
           type="button"
           @click="modalStep = 'customer'"
           class="flex items-center gap-2 cursor-pointer"
-          :class="modalStep === 'customer' ? 'text-white' : 'text-[#3d8b5e]'"
+          :class="modalStep === 'customer' ? 'text-white' : 'text-[#F5F7FF]'"
         >
           <span
             class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black"
-            :class="modalStep === 'customer' ? 'bg-[#750d37] text-white' : 'bg-[#3d8b5e] text-white'"
+            :class="modalStep === 'customer' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#F5F7FF] text-[#101012]'"
           >1</span>
           <span>1. CUSTOMER DETAILS</span>
         </button>
-        <span class="text-[#555558]">//</span>
+        <span class="text-[#F5F7FF]">//</span>
         <button
           type="button"
           @click="goToProductStep"
           class="flex items-center gap-2 cursor-pointer"
-          :class="modalStep === 'product' ? 'text-white' : 'text-[#88888c]'"
+          :class="modalStep === 'product' ? 'text-white' : 'text-[#F5F7FF]'"
         >
           <span
             class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black"
-            :class="modalStep === 'product' ? 'bg-[#750d37] text-white' : 'bg-[#1e1e20] text-[#88888c]'"
+            :class="modalStep === 'product' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]'"
           >2</span>
           <span>2. PRODUCT & PIPELINE</span>
         </button>
@@ -290,13 +290,13 @@ async function handleDelete() {
 
       <!-- STEP 1: CUSTOMER DETAILS -->
       <div v-if="modalStep === 'customer'" class="space-y-4 overflow-y-auto pr-1 flex-1">
-        <div class="p-3 bg-[#0a0a0c] border border-[#1e1e20] text-[10px] text-[#c8c8cc]">
+        <div class="p-3 bg-[#0A0A0C] border border-[#26262C] text-[10px] text-[#F5F7FF]">
           Customer details entered here also register/sync the customer record in Firestore for automatic org mapping on login.
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="lead-company-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">COMPANY NAME *</label>
+            <label for="lead-company-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">COMPANY NAME *</label>
             <input
               id="lead-company-input"
               v-model="company"
@@ -307,11 +307,11 @@ async function handleDelete() {
               :aria-invalid="!!formErrors.company"
               aria-describedby="company-err"
             />
-            <span id="company-err" v-if="formErrors.company" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.company }}</span>
+            <span id="company-err" v-if="formErrors.company" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.company }}</span>
           </div>
 
           <div>
-            <label for="lead-name-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">PERSON OF CONTACT *</label>
+            <label for="lead-name-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">PERSON OF CONTACT *</label>
             <input
               id="lead-name-input"
               v-model="name"
@@ -322,13 +322,13 @@ async function handleDelete() {
               :aria-invalid="!!formErrors.name"
               aria-describedby="name-err"
             />
-            <span id="name-err" v-if="formErrors.name" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.name }}</span>
+            <span id="name-err" v-if="formErrors.name" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.name }}</span>
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="lead-phone-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">PHONE NUMBER *</label>
+            <label for="lead-phone-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">PHONE NUMBER *</label>
             <input
               id="lead-phone-input"
               v-model="phone"
@@ -339,11 +339,11 @@ async function handleDelete() {
               :aria-invalid="!!formErrors.phone"
               aria-describedby="phone-err"
             />
-            <span id="phone-err" v-if="formErrors.phone" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.phone }}</span>
+            <span id="phone-err" v-if="formErrors.phone" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.phone }}</span>
           </div>
 
           <div>
-            <label for="lead-email-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">EMAIL ID (OPTIONAL)</label>
+            <label for="lead-email-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">EMAIL ID (OPTIONAL)</label>
             <input
               id="lead-email-input"
               v-model="email"
@@ -354,7 +354,7 @@ async function handleDelete() {
               :aria-invalid="!!formErrors.email"
               aria-describedby="email-err"
             />
-            <span id="email-err" v-if="formErrors.email" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.email }}</span>
+            <span id="email-err" v-if="formErrors.email" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.email }}</span>
           </div>
         </div>
       </div>
@@ -362,7 +362,7 @@ async function handleDelete() {
       <!-- STEP 2: PRODUCT & PIPELINE -->
       <div v-else class="space-y-4 overflow-y-auto pr-1 flex-1">
         <div>
-          <label class="text-[#88888c] block mb-2 uppercase text-[10px]">INTERESTED PRODUCTS *</label>
+          <label class="text-[#F5F7FF] block mb-2 uppercase text-[10px]">INTERESTED PRODUCTS *</label>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <button
               v-for="prod in PRODUCT_OPTIONS"
@@ -372,28 +372,28 @@ async function handleDelete() {
               class="p-3 border text-left transition-all cursor-pointer space-y-1"
               :class="
                 selectedProducts.includes(prod)
-                  ? 'bg-[#750d37]/20 border-[#750d37] text-white'
-                  : 'bg-[#0a0a0c] border-[#1e1e20] text-[#c8c8cc] hover:border-[#88888c]'
+                  ? 'bg-[#F5F7FF]/20 border-[#F5F7FF] text-white'
+                  : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:border-[#A1A1AA]'
               "
             >
               <div class="flex items-center justify-between">
                 <span class="font-bold text-xs uppercase">{{ prod }}</span>
                 <span
                   class="text-[9px] font-black px-1.5 py-0.5"
-                  :class="selectedProducts.includes(prod) ? 'bg-[#3d8b5e] text-white' : 'bg-[#1e1e20] text-[#88888c]'"
+                  :class="selectedProducts.includes(prod) ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]'"
                 >
                   {{ selectedProducts.includes(prod) ? 'SELECTED' : 'SELECT' }}
                 </span>
               </div>
-              <div class="text-[10px] text-[#88888c]">{{ PRODUCT_REQUIREMENTS[prod] }}</div>
+              <div class="text-[10px] text-[#F5F7FF]">{{ PRODUCT_REQUIREMENTS[prod] }}</div>
             </button>
           </div>
-          <span id="products-err" v-if="formErrors.products" class="text-[#c44a4a] text-[10px] block mt-1.5">{{ formErrors.products }}</span>
+          <span id="products-err" v-if="formErrors.products" class="text-[#F5F7FF] text-[10px] block mt-1.5">{{ formErrors.products }}</span>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="lead-domain-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">INDUSTRY / DOMAIN *</label>
+            <label for="lead-domain-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">INDUSTRY / DOMAIN *</label>
             <input
               id="lead-domain-input"
               v-model="domain"
@@ -404,11 +404,11 @@ async function handleDelete() {
               :aria-invalid="!!formErrors.domain"
               aria-describedby="domain-err"
             />
-            <span id="domain-err" v-if="formErrors.domain" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.domain }}</span>
+            <span id="domain-err" v-if="formErrors.domain" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.domain }}</span>
           </div>
 
           <div>
-            <label for="lead-budget-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">ESTIMATED BUDGET</label>
+            <label for="lead-budget-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">ESTIMATED BUDGET</label>
             <input
               id="lead-budget-input"
               v-model="budget"
@@ -421,7 +421,7 @@ async function handleDelete() {
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="lead-status-select" class="text-[#88888c] block mb-1 uppercase text-[10px]">PIPELINE STAGE / STATUS</label>
+            <label for="lead-status-select" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">PIPELINE STAGE / STATUS</label>
             <select
               id="lead-status-select"
               v-model="status"
@@ -437,7 +437,7 @@ async function handleDelete() {
           </div>
 
           <div>
-            <label for="lead-exec-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">ASSIGNED EXECUTIVE</label>
+            <label for="lead-exec-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">ASSIGNED EXECUTIVE</label>
             <input
               id="lead-exec-input"
               v-model="assignedAgent"
@@ -448,7 +448,7 @@ async function handleDelete() {
         </div>
 
         <div>
-          <label for="lead-notes-input" class="text-[#88888c] block mb-1 uppercase text-[10px]">LEAD NOTES & REQUIREMENTS</label>
+          <label for="lead-notes-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">LEAD NOTES & REQUIREMENTS</label>
           <textarea
             id="lead-notes-input"
             v-model="notes"
@@ -460,7 +460,7 @@ async function handleDelete() {
       </div>
 
       <!-- Footer Buttons -->
-      <div class="pt-3 border-t border-[#1e1e20] flex flex-wrap gap-3">
+      <div class="pt-3 border-t border-[#26262C] flex flex-wrap gap-3">
         <button
           v-if="modalStep === 'customer'"
           type="button"
@@ -493,8 +493,8 @@ async function handleDelete() {
           type="button"
           @click="handleDelete"
           :disabled="isSaving"
-          class="px-4 py-3 text-xs font-bold uppercase border border-[#c44a4a] text-white transition-all cursor-pointer"
-          :class="confirmDelete ? 'bg-[#c44a4a]' : 'bg-[#c44a4a]/20 hover:bg-[#c44a4a]'"
+          class="px-4 py-3 text-xs font-bold uppercase border border-[#F5F7FF] text-white transition-all cursor-pointer"
+          :class="confirmDelete ? 'bg-[#F5F7FF]' : 'bg-[#F5F7FF]/20 hover:bg-[#F5F7FF]'"
         >
           {{ confirmDelete ? 'CONFIRM DELETE' : 'DELETE' }}
         </button>

@@ -418,7 +418,7 @@ onMounted(() => {
     id: 'core-label',
     name: 'SHADOWVERSE SOVEREIGN CORE',
     subtext: 'GUJARAT STATE POLICE HQ',
-    color: '#750d37',
+    color: '#F5F7FF',
     worldPos: new THREE.Vector3(0, 6.4, 0),
     screenX: 0,
     screenY: 0,
@@ -434,7 +434,7 @@ onMounted(() => {
       region: 'Central Gujarat',
       servers: 250,
       color: 0xe02870,
-      colorHex: '#e02870',
+      colorHex: '#F5F7FF',
     },
     {
       id: 'dc2',
@@ -442,7 +442,7 @@ onMounted(() => {
       region: 'South Gujarat',
       servers: 220,
       color: 0x3d8b5e,
-      colorHex: '#3d8b5e',
+      colorHex: '#F5F7FF',
     },
     {
       id: 'dc3',
@@ -450,7 +450,7 @@ onMounted(() => {
       region: 'Saurashtra',
       servers: 200,
       color: 0x4a7ebb,
-      colorHex: '#4a7ebb',
+      colorHex: '#F5F7FF',
     },
     {
       id: 'dc4',
@@ -458,7 +458,7 @@ onMounted(() => {
       region: 'Central Gujarat',
       servers: 180,
       color: 0x3d8b5e,
-      colorHex: '#3d8b5e',
+      colorHex: '#F5F7FF',
     },
     {
       id: 'dc5',
@@ -466,7 +466,7 @@ onMounted(() => {
       region: 'Capital Region',
       servers: 160,
       color: 0xe02870,
-      colorHex: '#e02870',
+      colorHex: '#F5F7FF',
     },
     {
       id: 'dc6',
@@ -474,7 +474,7 @@ onMounted(() => {
       region: 'Kutch Region',
       servers: 140,
       color: 0x4a7ebb,
-      colorHex: '#4a7ebb',
+      colorHex: '#F5F7FF',
     },
   ]
 
@@ -823,18 +823,18 @@ onBeforeUnmount(() => {
     :class="
       props.minimal
         ? 'w-full h-full relative overflow-hidden select-none bg-transparent'
-        : 'industrial-card p-3 sm:p-4 bg-[#09090b] border-[#e02870] relative overflow-hidden group shadow-2xl my-3 transition-all ' +
+        : 'industrial-card p-3 sm:p-4 bg-[#0A0A0C] border-[#F5F7FF] relative overflow-hidden group shadow-2xl my-3 transition-all ' +
           (isFullscreen ? 'fixed inset-0 z-50 my-0 rounded-none border-none p-6 bg-black' : '')
     "
   >
     <!-- Header Control Bar (Only shown when not in minimal presentation mode) -->
     <div
       v-if="!props.minimal"
-      class="flex items-center justify-between border-b border-[#27272a] pb-2 mb-1 font-mono text-xs z-10 relative"
+      class="flex items-center justify-between border-b border-[#34343C] pb-2 mb-1 font-mono text-xs z-10 relative"
     >
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#e02870] animate-ping"></span>
-        <span class="text-[#e02870] font-black uppercase tracking-wider"
+        <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-ping"></span>
+        <span class="text-[#F5F7FF] font-black uppercase tracking-wider"
           >// SHADOWVERSE DIST DATA CENTER DESIGN</span
         >
       </div>
@@ -844,41 +844,41 @@ onBeforeUnmount(() => {
         <button
           @click="setCameraPreset('OVERVIEW')"
           title="Overview Preset View"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           OVERVIEW
         </button>
         <button
           @click="setCameraPreset('CORE')"
           title="Focus Core HQ"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-[#750d37] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           FOCUS CORE
         </button>
         <button
           @click="zoomIn"
           title="Zoom In"
-          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#121216] border-[#27272a] text-white hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           +
         </button>
         <button
           @click="zoomOut"
           title="Zoom Out"
-          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#121216] border-[#27272a] text-white hover:border-[#e02870] hover:text-[#e02870] transition-colors cursor-pointer"
+          class="px-2 py-0.5 text-[11px] font-mono font-black uppercase border bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF] hover:text-[#F5F7FF] transition-colors cursor-pointer"
         >
           -
         </button>
         <button
           @click="resetZoom"
           title="Reset Zoom & Pan"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#121216] border-[#27272a] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden sm:inline"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border bg-[#101012] border-[#34343C] text-zinc-300 hover:border-white transition-colors cursor-pointer hidden sm:inline"
         >
           RESET
         </button>
         <button
           @click="toggleFullscreen"
-          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer flex items-center gap-1 bg-[#121216] border-[#27272a] text-white hover:border-[#e02870]"
+          class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer flex items-center gap-1 bg-[#101012] border-[#34343C] text-white hover:border-[#F5F7FF]"
         >
           <span class="material-symbols-outlined text-xs">{{
             isFullscreen ? 'fullscreen_exit' : 'fullscreen'
@@ -915,7 +915,7 @@ onBeforeUnmount(() => {
         <!-- Header Badge: the one anchor label, carries full weight -->
         <div
           v-if="lbl.isHeader"
-          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0a0a0e]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
+          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0A0A0C]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
           :style="{ borderColor: lbl.color, boxShadow: `0 0 20px -6px ${lbl.color}` }"
         >
           <div class="text-white font-black text-[10px] md:text-sm tracking-wider uppercase">
@@ -929,7 +929,7 @@ onBeforeUnmount(() => {
         <!-- Node Badge: lighter chrome so six of them do not fight the geometry -->
         <div
           v-else
-          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0a0a0e]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
+          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0A0A0C]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
           :style="{ borderLeftColor: lbl.color }"
         >
           <div class="text-white font-bold text-[10px] md:text-xs tracking-wide">
@@ -950,10 +950,10 @@ onBeforeUnmount(() => {
       <!-- SELECTED NODE TELEMETRY INSPECTION DRAWER CARD (UX) -->
       <div
         v-if="selectedNode"
-        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#121216] border-2 border-[#e02870] font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2 animate-fade-in"
+        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#101012] border-2 border-[#F5F7FF] font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2 animate-fade-in"
       >
-        <div class="flex items-center justify-between border-b border-[#27272a] pb-1.5">
-          <div class="text-[#e02870] font-black uppercase text-xs flex items-center gap-1.5">
+        <div class="flex items-center justify-between border-b border-[#34343C] pb-1.5">
+          <div class="text-[#F5F7FF] font-black uppercase text-xs flex items-center gap-1.5">
             <span class="material-symbols-outlined text-sm">info</span>
             <span>NODE TELEMETRY INSPECTOR</span>
           </div>
@@ -964,14 +964,14 @@ onBeforeUnmount(() => {
             <span class="material-symbols-outlined text-base">close</span>
           </button>
         </div>
-        <div class="font-bold text-sm text-[#e02870]">{{ selectedNode.name }}</div>
+        <div class="font-bold text-sm text-[#F5F7FF]">{{ selectedNode.name }}</div>
         <div class="text-zinc-300 text-[11px] leading-relaxed">
           {{ selectedNode.detail || selectedNode.servers }}
         </div>
-        <div class="flex items-center justify-between text-[10px] pt-1 border-t border-[#27272a]">
+        <div class="flex items-center justify-between text-[10px] pt-1 border-t border-[#34343C]">
           <span class="text-emerald-400 font-bold">{{ selectedNode.latency }}</span>
           <span
-            class="px-2 py-0.5 bg-[#e02870]/20 text-[#e02870] font-bold border border-[#e02870]/40"
+            class="px-2 py-0.5 bg-[#F5F7FF]/20 text-[#F5F7FF] font-bold border border-[#F5F7FF]/40"
             >{{ selectedNode.status }}</span
           >
         </div>
@@ -981,27 +981,27 @@ onBeforeUnmount(() => {
     <!-- Footer Legend (Only shown when not minimal) -->
     <div
       v-if="!props.minimal"
-      class="flex flex-wrap items-center justify-between border-t border-[#27272a] pt-2 font-mono text-[10px] text-zinc-400 z-10 relative gap-2"
+      class="flex flex-wrap items-center justify-between border-t border-[#34343C] pt-2 font-mono text-[10px] text-zinc-400 z-10 relative gap-2"
     >
       <div class="flex flex-wrap items-center gap-3">
-        <span class="flex items-center gap-1 text-[#3d8b5e] font-bold">
-          <span class="w-2 h-2 bg-[#3d8b5e]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>DIRECT P2P INTER-EDGE MESH</span>
         </span>
-        <span class="flex items-center gap-1 text-[#750d37] font-bold">
-          <span class="w-2 h-2 bg-[#750d37]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>SOVEREIGN CORE HQ CLUSTER</span>
         </span>
-        <span class="flex items-center gap-1 text-[#e02870] font-bold">
-          <span class="w-2 h-2 bg-[#e02870]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>DISTRICT BLADE SERVER CABINETS</span>
         </span>
-        <span class="flex items-center gap-1 text-[#4a7ebb] font-bold">
-          <span class="w-2 h-2 bg-[#4a7ebb]"></span>
+        <span class="flex items-center gap-1 text-[#F5F7FF] font-bold">
+          <span class="w-2 h-2 bg-[#F5F7FF]"></span>
           <span>4K CCTV CAMERAS & NVRs</span>
         </span>
       </div>
-      <span class="text-[#e02870] font-bold">CLICK NODE TO INSPECT · DRAG TO ROTATE/PAN</span>
+      <span class="text-[#F5F7FF] font-bold">CLICK NODE TO INSPECT · DRAG TO ROTATE/PAN</span>
     </div>
   </div>
 </template>

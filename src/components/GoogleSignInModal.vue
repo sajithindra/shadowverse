@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
-import { signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase/auth'
+import { signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider } from 'firebase/auth'
 import { auth, googleProvider } from '../firebase'
 import { useAuthStore } from '../stores/authStore'
 import { useToast } from '../composables/useToast'
@@ -55,6 +55,8 @@ onMounted(async () => {
   try {
     const redirectResult = await getRedirectResult(auth)
     if (redirectResult && redirectResult.user) {
+      const cred = GoogleAuthProvider.credentialFromResult(redirectResult)
+      if (cred?.accessToken) authStore.setGoogleAccessToken(cred.accessToken)
       isAuthenticating.value = true
       await processAuthedUser(redirectResult.user)
       isAuthenticating.value = false
@@ -95,6 +97,8 @@ async function loginWithGoogle() {
 
   try {
     const result = await signInWithPopup(auth, googleProvider)
+    const cred = GoogleAuthProvider.credentialFromResult(result)
+    if (cred?.accessToken) authStore.setGoogleAccessToken(cred.accessToken)
     await processAuthedUser(result.user)
   } catch {
     // Popup blocked -> fallback to redirect sign-in
@@ -186,34 +190,34 @@ const stepTitle = computed(() => {
     aria-labelledby="google-signin-modal-title"
   >
     <div
-      class="industrial-card w-full border-[#750d37]/60 flex flex-col my-auto max-h-[92vh] sm:max-h-[88vh] overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#111113] transition-all"
+      class="industrial-card w-full border-[#F5F7FF]/60 flex flex-col my-auto max-h-[92vh] sm:max-h-[88vh] overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012] transition-all"
       :class="step === 'consent' ? 'max-w-2xl' : 'max-w-md'"
     >
       <!-- Top Brand Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#750d37]"></div>
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
 
       <!-- Step Progress Bar (Only shown for site onboarding flow) -->
-      <div v-if="!props.isPresentationOnly" class="px-5 pt-4 pb-2 border-b border-[#1e1e20] flex items-center justify-between font-mono text-[9px] uppercase tracking-wider shrink-0 bg-[#0a0a0c]">
-        <div class="flex items-center gap-1.5" :class="step === 'signin' ? 'text-white font-bold' : 'text-[#3d8b5e]'">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'signin' ? 'bg-[#750d37] text-white' : 'bg-[#3d8b5e] text-white'">1</span>
+      <div v-if="!props.isPresentationOnly" class="px-5 pt-4 pb-2 border-b border-[#26262C] flex items-center justify-between font-mono text-[9px] uppercase tracking-wider shrink-0 bg-[#0A0A0C]">
+        <div class="flex items-center gap-1.5" :class="step === 'signin' ? 'text-white font-bold' : 'text-[#F5F7FF]'">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'signin' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#F5F7FF] text-[#101012]'">1</span>
           <span>1. AUTHENTICATE</span>
         </div>
-        <span class="text-[#555558]">//</span>
-        <div class="flex items-center gap-1.5" :class="step === 'consent' ? 'text-white font-bold' : (step === 'profile' ? 'text-[#3d8b5e]' : 'text-[#555558]')">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'consent' ? 'bg-[#750d37] text-white' : (step === 'profile' ? 'bg-[#3d8b5e] text-white' : 'bg-[#1e1e20] text-[#88888c]')">2</span>
+        <span class="text-[#F5F7FF]">//</span>
+        <div class="flex items-center gap-1.5" :class="step === 'consent' ? 'text-white font-bold' : (step === 'profile' ? 'text-[#F5F7FF]' : 'text-[#F5F7FF]')">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'consent' ? 'bg-[#F5F7FF] text-[#101012]' : (step === 'profile' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]')">2</span>
           <span>2. DPDP TERMS</span>
         </div>
-        <span class="text-[#555558]">//</span>
-        <div class="flex items-center gap-1.5" :class="step === 'profile' ? 'text-white font-bold' : 'text-[#555558]'">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'profile' ? 'bg-[#750d37] text-white' : 'bg-[#1e1e20] text-[#88888c]'">3</span>
+        <span class="text-[#F5F7FF]">//</span>
+        <div class="flex items-center gap-1.5" :class="step === 'profile' ? 'text-white font-bold' : 'text-[#F5F7FF]'">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'profile' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]'">3</span>
           <span>3. CREATE PROFILE</span>
         </div>
       </div>
 
       <!-- Header -->
-      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[#1e1e20] shrink-0">
+      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[#26262C] shrink-0">
         <div>
-          <p class="font-mono text-[10px] sm:text-xs text-[#e02870] font-bold tracking-widest uppercase">
+          <p class="font-mono text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">
             // SHADOWVERSE SURVEILLANCE CLOUD
           </p>
           <h3 id="google-signin-modal-title" class="text-base sm:text-lg font-black uppercase text-white">{{ stepTitle }}</h3>
@@ -226,9 +230,9 @@ const stepTitle = computed(() => {
       <!-- ───────── STEP 1: SIGN IN ───────── -->
       <div v-if="step === 'signin'" class="p-4 sm:p-6 space-y-5 font-mono text-xs sm:text-sm overflow-y-auto">
         <!-- Notice Box -->
-        <div class="p-3.5 bg-[#0a0a0c] border border-[#1e1e20] space-y-1.5 text-[11px] text-[#c8c8cc]">
-          <div class="text-[#3d8b5e] font-bold uppercase text-[10px] flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#3d8b5e] animate-pulse"></span>
+        <div class="p-3.5 bg-[#0A0A0C] border border-[#26262C] space-y-1.5 text-[11px] text-[#F5F7FF]">
+          <div class="text-[#F5F7FF] font-bold uppercase text-[10px] flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F5F7FF] animate-pulse"></span>
             <span>SOVEREIGN GOOGLE AUTHENTICATION:</span>
           </div>
           <p v-if="props.isPresentationOnly">
@@ -255,20 +259,20 @@ const stepTitle = computed(() => {
         </button>
 
         <!-- Secondary Browser Redirect Option -->
-        <div class="pt-2 border-t border-[#1e1e20] text-center space-y-2">
-          <span class="text-[10px] text-[#88888c] uppercase font-bold">POPUP BLOCKED IN YOUR BROWSER?</span>
+        <div class="pt-2 border-t border-[#26262C] text-center space-y-2">
+          <span class="text-[10px] text-[#F5F7FF] uppercase font-bold">POPUP BLOCKED IN YOUR BROWSER?</span>
           <button
             type="button"
             @click="loginWithRedirectMode"
             :disabled="isAuthenticating"
-            class="industrial-btn industrial-btn-outline w-full py-2.5 text-xs text-[#3d8b5e] border-[#3d8b5e] font-bold hover:bg-[#3d8b5e]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+            class="industrial-btn industrial-btn-outline w-full py-2.5 text-xs text-[#F5F7FF] border-[#F5F7FF] font-bold hover:bg-[#F5F7FF]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             <span>SIGN IN VIA BROWSER REDIRECT →</span>
           </button>
         </div>
 
         <!-- Error Message -->
-        <div v-if="errorMessage" class="p-3.5 bg-[#c44a4a]/20 border border-[#c44a4a] text-[#c44a4a] text-[11px] font-bold flex items-start gap-2">
+        <div v-if="errorMessage" class="p-3.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] text-[11px] font-bold flex items-start gap-2">
           <span class="text-base leading-none shrink-0">⚠️</span>
           <span>{{ errorMessage }}</span>
         </div>
@@ -276,7 +280,7 @@ const stepTitle = computed(() => {
 
       <!-- ───────── STEP 2: CONSENT / POLICIES (For Site Onboarding Flow) ───────── -->
       <div v-else-if="step === 'consent'" class="flex flex-col min-h-0 flex-1">
-        <p class="px-5 pt-4 pb-2 font-mono text-[11px] text-[#a0a0a4] shrink-0">
+        <p class="px-5 pt-4 pb-2 font-mono text-[11px] text-[#F5F7FF] shrink-0">
           Please read and scroll through our policies. You must scroll to the bottom before you can agree.
         </p>
 
@@ -284,7 +288,7 @@ const stepTitle = computed(() => {
         <div
           ref="consentBox"
           @scroll="onConsentScroll"
-          class="flex-1 overflow-y-auto mx-5 mb-4 border border-[#1e1e20] bg-[#0a0a0c] p-4 space-y-6 font-mono text-[11px] text-[#a0a0a4] leading-relaxed"
+          class="flex-1 overflow-y-auto mx-5 mb-4 border border-[#26262C] bg-[#0A0A0C] p-4 space-y-6 font-mono text-[11px] text-[#F5F7FF] leading-relaxed"
           style="max-height: 50vh;"
         >
           <div class="space-y-2">
@@ -304,13 +308,13 @@ const stepTitle = computed(() => {
             <p>Access is provided to authenticated Google accounts under ShadowVerse organization roles (<strong class="text-white">Customer</strong>, <strong class="text-white">Co-Founder</strong>, and <strong class="text-white">Founder</strong>).</p>
           </div>
 
-          <div class="border-t border-[#1e1e20] pt-4 text-center">
-            <span class="text-[#3d8b5e] font-bold uppercase text-[10px]">— END OF POLICIES & TERMS —</span>
+          <div class="border-t border-[#26262C] pt-4 text-center">
+            <span class="text-[#F5F7FF] font-bold uppercase text-[10px]">— END OF POLICIES & TERMS —</span>
           </div>
         </div>
 
         <div class="px-5 pb-5 shrink-0 space-y-2">
-          <p v-if="!consentScrolled" class="text-[#555558] font-mono text-[10px] text-center">
+          <p v-if="!consentScrolled" class="text-[#F5F7FF] font-mono text-[10px] text-center">
             Scroll to the bottom to enable the agree button.
           </p>
           <button
@@ -326,12 +330,12 @@ const stepTitle = computed(() => {
 
       <!-- ───────── STEP 3: PROFILE FORM (For Site Onboarding Flow) ───────── -->
       <div v-else-if="step === 'profile'" class="p-5 space-y-4 font-mono text-xs">
-        <div class="p-2 bg-[#3d8b5e]/15 border border-[#3d8b5e] text-[#3d8b5e] text-[10px] font-bold uppercase">
+        <div class="p-2 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] text-[10px] font-bold uppercase">
           TERMS ACCEPTED · {{ authStore.userProfile?.email }}
         </div>
 
         <div>
-          <label for="onboarding-name-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">FULL NAME *</label>
+          <label for="onboarding-name-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">FULL NAME *</label>
           <input
             id="onboarding-name-input"
             v-model="onboardingName"
@@ -342,11 +346,11 @@ const stepTitle = computed(() => {
             :aria-invalid="!!formErrors.name"
             aria-describedby="onboarding-name-err"
           />
-          <span id="onboarding-name-err" v-if="formErrors.name" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.name }}</span>
+          <span id="onboarding-name-err" v-if="formErrors.name" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.name }}</span>
         </div>
 
         <div>
-          <label for="onboarding-phone-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">PHONE NUMBER *</label>
+          <label for="onboarding-phone-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">PHONE NUMBER *</label>
           <input
             id="onboarding-phone-input"
             v-model="onboardingPhone"
@@ -357,11 +361,11 @@ const stepTitle = computed(() => {
             :aria-invalid="!!formErrors.phone"
             aria-describedby="onboarding-phone-err"
           />
-          <span id="onboarding-phone-err" v-if="formErrors.phone" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.phone }}</span>
+          <span id="onboarding-phone-err" v-if="formErrors.phone" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.phone }}</span>
         </div>
 
         <div>
-          <label for="onboarding-company-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">COMPANY NAME (OPTIONAL)</label>
+          <label for="onboarding-company-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">COMPANY NAME (OPTIONAL)</label>
           <input
             id="onboarding-company-input"
             v-model="onboardingCompany"
@@ -372,7 +376,7 @@ const stepTitle = computed(() => {
         </div>
 
         <div>
-          <label for="onboarding-email-input" class="text-[#a0a0a4] block mb-1 uppercase text-[10px]">EMAIL ID (OPTIONAL)</label>
+          <label for="onboarding-email-input" class="text-[#F5F7FF] block mb-1 uppercase text-[10px]">EMAIL ID (OPTIONAL)</label>
           <input
             id="onboarding-email-input"
             v-model="onboardingEmail"
@@ -383,7 +387,7 @@ const stepTitle = computed(() => {
             :aria-invalid="!!formErrors.email"
             aria-describedby="onboarding-email-err"
           />
-          <span id="onboarding-email-err" v-if="formErrors.email" class="text-[#c44a4a] text-[10px] block mt-1">{{ formErrors.email }}</span>
+          <span id="onboarding-email-err" v-if="formErrors.email" class="text-[#F5F7FF] text-[10px] block mt-1">{{ formErrors.email }}</span>
         </div>
 
         <button

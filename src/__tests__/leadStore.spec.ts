@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { mount, flushPromises } from '@vue/test-utils'
 import { useLeadStore, areProductsCompatible, getMissingProductDependencies } from '../stores/leadStore'
 import { normalizePhone } from '../utils/validators'
+import { buildGoogleMapsUrl } from '../utils/googleCalendar'
 import LeadModal from '../components/LeadModal.vue'
 
 vi.mock('../firebase', () => ({
@@ -215,5 +216,81 @@ describe('leadStore & LeadModal', () => {
     const beforeAuditCount = store.auditLogs.length
     await store.updateLeadStatus(store.leads[0]!.id, 'NEW')
     expect(store.auditLogs.length).toBe(beforeAuditCount)
+  })
+
+  it('moves lead to pipeline, adds visit & document, and backfills missing email', async () => {
+    const store = useLeadStore()
+    await store.addLead({
+      company: 'Beta Labs',
+      name: 'Neha',
+      phone: '+91 91234 56789',
+      email: '',
+      domain: 'Healthcare',
+      source: 'Founder Console',
+      budget: '₹20,00,000',
+      status: 'NEW',
+      intentScore: 90,
+      notes: '',
+      assignedAgent: 'Sajithindra',
+    })
+
+    const lead = store.leads[0]!
+    expect(store.pipelineLeads.length).toBe(0)
+
+    await store.moveToPipeline(lead.id, { email: 'sajith@shadowverse.in', name: 'Sajith', role: 'FOUNDER' })
+    expect(lead.inPipeline).toBe(true)
+    expect(lead.status).toBe('CONTACTED')
+    expect(store.pipelineLeads.length).toBe(1)
+
+    await store.addPipelineVisit(
+      lead.id,
+      { scheduledAt: '2026-12-10T10:30', purpose: 'Site survey' },
+      'neha@betalabs.com',
+      { email: 'sajith@shadowverse.in', name: 'Sajith', role: 'FOUNDER' }
+    )
+    expect(lead.email).toBe('neha@betalabs.com')
+    expect(lead.visits?.length).toBe(1)
+
+    await store.sendPipelineDocument(
+      lead.id,
+      { title: 'Proposal', fileName: 'proposal.pdf', fileType: 'application/pdf', dataUrl: 'data:application/pdf;base64,AAA' },
+      undefined,
+      { email: 'sajith@shadowverse.in', name: 'Sajith', role: 'FOUNDER' }
+    )
+    expect(lead.documents?.length).toBe(1)
+    expect(lead.documents?.[0]?.title).toBe('Proposal')
+
+    // Verify Google Maps URL builder & calendar attendee status sync (e.g. declined)
+    expect(buildGoogleMapsUrl('Bengaluru Tech Park')).toBe(
+      'https://www.google.com/maps/search/?api=1&query=Bengaluru%20Tech%20Park'
+    )
+    const visitId = lead.visits![0]!.id
+    await store.syncPipelineVisitStatus(
+      lead.id,
+      visitId,
+      [{ email: 'neha@betalabs.com', responseStatus: 'declined' }],
+      { email: 'sajith@shadowverse.in', name: 'Sajith', role: 'FOUNDER' }
+    )
+    expect(lead.visits?.[0]?.attendees?.[0]?.responseStatus).toBe('declined')
+  })
+
+  it('allows Founder to update a user userType and records an audit log', async () => {
+    const store = useLeadStore()
+    store.allUsers.push({
+      uid: 'u-1',
+      email: 'arun@shadowverse.in',
+      fullName: 'Arun Kumar',
+      phone: '+91 90000 22222',
+      userType: 'CUSTOMER',
+    })
+
+    await store.updateUserType('u-1', 'CO_FOUNDER', {
+      email: 'sajith@shadowverse.in',
+      name: 'Sajithindra',
+      role: 'FOUNDER',
+    })
+
+    expect(store.allUsers[0]?.userType).toBe('CO_FOUNDER')
+    expect(store.auditLogs[0]?.details).toContain('CUSTOMER → CO_FOUNDER')
   })
 })

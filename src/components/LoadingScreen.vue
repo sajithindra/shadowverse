@@ -89,12 +89,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#050508] select-none p-4 overflow-hidden">
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0C] select-none p-4 overflow-hidden">
     <!-- Corner industrial brackets -->
-    <div class="absolute top-6 left-6 w-8 h-8 border-t-2 border-l-2 border-[#750d37]"></div>
-    <div class="absolute top-6 right-6 w-8 h-8 border-t-2 border-r-2 border-[#750d37]"></div>
-    <div class="absolute bottom-6 left-6 w-8 h-8 border-b-2 border-l-2 border-[#750d37]"></div>
-    <div class="absolute bottom-6 right-6 w-8 h-8 border-b-2 border-r-2 border-[#750d37]"></div>
+    <div class="absolute top-6 left-6 w-8 h-8 border-t-2 border-l-2 border-[#F5F7FF]"></div>
+    <div class="absolute top-6 right-6 w-8 h-8 border-t-2 border-r-2 border-[#F5F7FF]"></div>
+    <div class="absolute bottom-6 left-6 w-8 h-8 border-b-2 border-l-2 border-[#F5F7FF]"></div>
+    <div class="absolute bottom-6 right-6 w-8 h-8 border-b-2 border-r-2 border-[#F5F7FF]"></div>
 
     <!-- Main Container -->
     <div class="flex flex-col items-center gap-6 sm:gap-8 relative z-10 w-full max-w-sm sm:max-w-xl md:max-w-2xl text-center">
@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
       <div class="relative anim-float flex items-center justify-center">
         <div class="relative anim-scale">
           <!-- Outer HUD Orbit Ring -->
-          <div class="absolute -inset-4 rounded-full border border-[#750d37]/30 border-dashed animate-spin" style="animation-duration: 18s;"></div>
+          <div class="absolute -inset-4 rounded-full border border-[#F5F7FF]/30 border-dashed animate-spin" style="animation-duration: 18s;"></div>
           
           <div class="w-36 h-36 sm:w-48 sm:h-48 relative opacity-0 anim-rotate">
             <div ref="lottieContainer" class="w-full h-full logo-lottie"></div>
@@ -122,13 +122,13 @@ onBeforeUnmount(() => {
           </h1>
           
           <div class="flex items-center gap-3">
-            <span class="w-12 sm:w-16 h-px bg-[#750d37]"></span>
-            <span class="w-1.5 h-1.5 rotate-45 bg-[#9a1a4e]"></span>
-            <span class="w-12 sm:w-16 h-px bg-[#750d37]"></span>
+            <span class="w-12 sm:w-16 h-px bg-[#F5F7FF]"></span>
+            <span class="w-1.5 h-1.5 rotate-45 bg-[#F5F7FF]"></span>
+            <span class="w-12 sm:w-16 h-px bg-[#F5F7FF]"></span>
           </div>
 
           <!-- SECOND LINE -->
-          <p class="expand-effect inline-block text-[10px] sm:text-xs md:text-sm font-mono font-bold tracking-[2px] sm:tracking-[3px] md:tracking-[4px] text-[#9a1a4e] uppercase whitespace-normal sm:whitespace-nowrap px-2">
+          <p class="expand-effect inline-block text-[10px] sm:text-xs md:text-sm font-mono font-bold tracking-[2px] sm:tracking-[3px] md:tracking-[4px] text-[#F5F7FF] uppercase whitespace-normal sm:whitespace-nowrap px-2">
             [ SOVEREIGN PRIVATE AI CLOUD & SURVEILLANCE ECOSYSTEM ]
           </p>
         </div>
@@ -136,26 +136,26 @@ onBeforeUnmount(() => {
         <!-- Progress Bar & Realtime Telemetry -->
         <div class="flex flex-col items-center gap-3 w-full max-w-xs sm:max-w-md mt-2">
           <div class="flex justify-between items-center w-full font-mono text-[10px] sm:text-xs">
-            <span class="text-[#a0a0a4] font-bold tracking-wider">// SYSTEM INITIALIZATION</span>
-            <span class="text-[#3d8b5e] font-bold font-mono">{{ progress }}%</span>
+            <span class="text-[#F5F7FF] font-bold tracking-wider">// SYSTEM INITIALIZATION</span>
+            <span class="text-[#F5F7FF] font-bold font-mono">{{ progress }}%</span>
           </div>
 
           <!-- Solid Single-Color Brand Progress Bar -->
-          <div class="w-full h-3 bg-[#111113] border border-[#750d37]/50 relative overflow-hidden p-0.5">
+          <div class="w-full h-3 bg-[#101012] border border-[#F5F7FF]/50 relative overflow-hidden p-0.5">
             <div
-              class="h-full bg-[#750d37] transition-all duration-75 ease-out rounded-xs"
+              class="h-full bg-[#F5F7FF] transition-all duration-75 ease-out rounded-xs"
               :style="{ width: `${progress}%`, boxShadow: '0 0 12px rgba(117, 13, 55, 0.9)' }"
             ></div>
           </div>
 
           <!-- Rotating Status Messages -->
-          <p class="text-[10px] sm:text-xs font-mono font-bold tracking-[1.5px] sm:tracking-[2px] text-[#e8e8ea] h-5 flex items-center justify-center">
+          <p class="text-[10px] sm:text-xs font-mono font-bold tracking-[1.5px] sm:tracking-[2px] text-[#F5F7FF] h-5 flex items-center justify-center">
             {{ statusMessages[statusIndex] }}
           </p>
 
           <!-- Centered System Boot Indicator Badge -->
-          <div class="mt-1 text-[9px] sm:text-[10px] font-mono tracking-[2px] text-[#88888c] flex items-center justify-center gap-2 bg-[#111113] px-3 py-1 border border-[#1e1e20]">
-            <span class="w-2 h-2 rounded-full bg-[#3d8b5e] animate-pulse"></span>
+          <div class="mt-1 text-[9px] sm:text-[10px] font-mono tracking-[2px] text-[#F5F7FF] flex items-center justify-center gap-2 bg-[#101012] px-3 py-1 border border-[#26262C]">
+            <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-pulse"></span>
             <span>SOVEREIGN CLOUD ENGINE v2.4 // READY</span>
           </div>
         </div>
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
     <!-- Skip Action Button -->
     <button
       @click="skipLoading"
-      class="absolute bottom-6 right-6 z-20 px-3 py-1.5 bg-[#111113]/90 hover:bg-[#750d37] border border-[#27272a] hover:border-white text-[10px] font-mono text-[#a0a0a4] hover:text-white transition-all cursor-pointer flex items-center gap-1.5 shadow-lg"
+      class="absolute bottom-6 right-6 z-20 px-3 py-1.5 bg-[#101012]/90 hover:bg-[#F5F7FF] border border-[#34343C] hover:border-white text-[10px] font-mono text-[#F5F7FF] hover:text-[#101012] transition-all cursor-pointer flex items-center gap-1.5 shadow-lg"
       title="Skip boot sequence"
     >
       <span>SKIP INIT</span>

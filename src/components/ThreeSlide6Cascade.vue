@@ -36,10 +36,10 @@ const ACCENT = {
 } as const
 
 const HEX = {
-  all: '#e02870',
-  vehicle: '#4a90d9',
-  person: '#3d8b5e',
-  costly: '#c49a3c',
+  all: '#F5F7FF',
+  vehicle: '#F5F7FF',
+  person: '#F5F7FF',
+  costly: '#F5F7FF',
 } as const
 
 /** Per-stage throughput. The drop between rows is the whole point. */
@@ -541,7 +541,7 @@ onMounted(() => {
     cost: 'The saving',
     detail:
       'Frames with no vehicle and no person are dropped the moment the detection tier has looked at them. Nothing downstream ever sees them — no plate model, no face model, no vector search. This is where 88% of the potential GPU bill goes away.',
-    color: '#8b919b',
+    color: '#A1A1AA',
   })
 
   // Units arc over the rim and fall in, so the discard is visibly a discard.
@@ -561,7 +561,7 @@ onMounted(() => {
     'dropped',
     'DROPPED HERE',
     '88% — NO VEHICLE, NO PERSON',
-    '#8b919b',
+    '#A1A1AA',
     binPos.clone().add(new THREE.Vector3(0, 2.4, 0)),
   )
 
@@ -776,7 +776,7 @@ function onContextMenu(event: MouseEvent) {
     :class="
       props.minimal
         ? 'w-full h-full relative overflow-hidden select-none bg-transparent'
-        : 'industrial-card p-3 sm:p-4 bg-[#09090b] border-[#e02870] relative overflow-hidden shadow-2xl my-3'
+        : 'industrial-card p-3 sm:p-4 bg-[#0A0A0C] border-[#F5F7FF] relative overflow-hidden shadow-2xl my-3'
     "
   >
     <div
@@ -798,7 +798,7 @@ function onContextMenu(event: MouseEvent) {
       >
         <div
           v-if="lbl.isHeader"
-          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0a0a0e]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
+          class="px-3 md:px-4 py-1.5 md:py-2 bg-[#0A0A0C]/92 backdrop-blur-sm border-2 font-mono shadow-2xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-center"
           :style="{ borderColor: lbl.color, boxShadow: `0 0 20px -6px ${lbl.color}` }"
         >
           <div class="text-white font-black text-[10px] md:text-sm tracking-wider uppercase">
@@ -811,7 +811,7 @@ function onContextMenu(event: MouseEvent) {
 
         <div
           v-else
-          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0a0a0e]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
+          class="pl-2 pr-2.5 md:pl-2.5 md:pr-3 py-1 md:py-1.5 bg-[#0A0A0C]/88 backdrop-blur-sm border border-white/10 border-l-[3px] font-mono shadow-xl max-w-[42vw] md:max-w-none md:whitespace-nowrap text-left"
           :style="{ borderLeftColor: lbl.color }"
         >
           <div class="text-white font-bold text-[10px] md:text-xs tracking-wide">
@@ -830,7 +830,7 @@ function onContextMenu(event: MouseEvent) {
 
       <!-- Throughput readout: the quantitative half of the cascade argument -->
       <div
-        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-3 bg-[#0a0a0e]/90 backdrop-blur-sm border border-white/10 font-mono shadow-2xl z-20 w-[16.5rem] max-w-[calc(100%-1.5rem)]"
+        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-3 bg-[#0A0A0C]/90 backdrop-blur-sm border border-white/10 font-mono shadow-2xl z-20 w-[16.5rem] max-w-[calc(100%-1.5rem)]"
       >
         <div class="px-3 py-1.5 sm:py-2 border-b border-white/10">
           <div class="text-white font-black text-xs tracking-wide">GPU work per second</div>
@@ -857,15 +857,15 @@ function onContextMenu(event: MouseEvent) {
         </div>
         <div class="px-3 py-2 border-t border-white/10 text-[10px] text-zinc-300 leading-relaxed">
           Running face recognition on every frame would take roughly
-          <span class="text-[#c49a3c] font-bold">500 GPUs</span>. Tiered, it takes
-          <span class="text-[#3d8b5e] font-bold">24</span>.
+          <span class="text-[#F5F7FF] font-bold">500 GPUs</span>. Tiered, it takes
+          <span class="text-[#F5F7FF] font-bold">24</span>.
         </div>
       </div>
 
       <!-- Inspector -->
       <div
         v-if="selected"
-        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#0a0a0e]/95 backdrop-blur-sm border-2 font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2"
+        class="absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom))] right-3 left-3 sm:left-auto p-3 bg-[#0A0A0C]/95 backdrop-blur-sm border-2 font-mono text-xs text-white shadow-2xl z-30 max-w-sm sm:w-full space-y-2"
         :style="{ borderColor: selected.color }"
       >
         <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-1.5">

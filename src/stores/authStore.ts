@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { trackEvent } from '../utils/analytics'
-import { auth, db } from '../firebase'
-import { onAuthStateChanged, signOut, type User } from 'firebase/auth'
+import { auth, db, googleProvider } from '../firebase'
+import { onAuthStateChanged, signOut, signInWithPopup, GoogleAuthProvider, type User } from 'firebase/auth'
 import {
   collection,
   addDoc,
@@ -54,6 +54,7 @@ export interface UnauthorizedLoginAttempt {
 
 const SESSION_STORAGE_KEY = 'shadowverse_operator_session'
 const LOCAL_STORAGE_SESSION_KEY = 'shadowverse_operator_session_persistent'
+const GOOGLE_ACCESS_TOKEN_KEY = 'shadowverse_google_access_token'
 const USER_PROFILES_KEY = 'shadowverse_known_users'
 const UNAUTHORIZED_LOGS_KEY = 'shadowverse_unauthorized_login_attempts'
 const AUTHORIZED_DOMAIN = '@shadowverse.in'
@@ -100,6 +101,26 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const userProfile = ref<UserProfile | null>(null)
+  const googleAccessToken = ref<string>(
+    typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(GOOGLE_ACCESS_TOKEN_KEY) || '' : ''
+  )
+
+  function setGoogleAccessToken(token: string) {
+    googleAccessToken.value = token
+    if (typeof sessionStorage !== 'undefined') {
+      if (token) sessionStorage.setItem(GOOGLE_ACCESS_TOKEN_KEY, token)
+      else sessionStorage.removeItem(GOOGLE_ACCESS_TOKEN_KEY)
+    }
+  }
+
+  async function ensureGoogleCalendarToken(): Promise<string> {
+    if (googleAccessToken.value) return googleAccessToken.value
+    const result = await signInWithPopup(auth, googleProvider)
+    const cred = GoogleAuthProvider.credentialFromResult(result)
+    const token = cred?.accessToken || ''
+    if (token) setGoogleAccessToken(token)
+    return token
+  }
 
   // Firebase Auth is the only trusted identity. Local session data drives UI state
   // (timers, profile display) but cannot grant access on its own.
@@ -123,6 +144,7 @@ export const useAuthStore = defineStore('auth', () => {
   })
 
   const userType = computed<UserType>(() => userProfile.value?.userType || 'CUSTOMER')
+  const isFounder = computed(() => userType.value === 'FOUNDER')
   const isFounderOrCoFounder = computed(() => userType.value === 'FOUNDER' || userType.value === 'CO_FOUNDER')
 
   const needsOnboarding = computed(() => userProfile.value !== null && userProfile.value.isFirstTime)
@@ -488,6 +510,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   function logout() {
     clearStorageSession()
+    setGoogleAccessToken('')
     if (auth.currentUser) signOut(auth).catch(() => {})
     userProfile.value = null
     sessionToken.value = generateRandomToken()
@@ -563,7 +586,11 @@ export const useAuthStore = defineStore('auth', () => {
     bNumberInRound,
     selectCell,
     userProfile,
+    googleAccessToken,
+    setGoogleAccessToken,
+    ensureGoogleCalendarToken,
     userType,
+    isFounder,
     isFounderOrCoFounder,
     firebaseUser,
     authReady,

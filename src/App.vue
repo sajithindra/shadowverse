@@ -3,8 +3,9 @@ import { ref } from 'vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 import ThreeParticleBackground from './components/ThreeParticleBackground.vue'
 import ErrorBoundary from './components/ErrorBoundary.vue'
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
 
+const route = useRoute()
 const loaded = ref(false)
 </script>
 
@@ -12,7 +13,7 @@ const loaded = ref(false)
   <ErrorBoundary>
     <LoadingScreen v-if="!loaded" @loaded="loaded = true" />
     <template v-else>
-      <ThreeParticleBackground />
+      <ThreeParticleBackground v-if="route.name === 'landing'" />
       <RouterView v-slot="{ Component }">
         <Transition name="fade" mode="out-in">
           <component :is="Component" />

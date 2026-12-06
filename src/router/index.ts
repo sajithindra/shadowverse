@@ -45,6 +45,14 @@ const router = createRouter({
       },
     },
     {
+      path: '/pricing',
+      name: 'pricing',
+      component: () => import('../views/PricingView.vue'),
+      meta: {
+        title: 'Shadowverse — On-Premise Pricing & Packages',
+      },
+    },
+    {
       path: '/scalability/:slide?',
       name: 'scalability',
       component: () => import('../views/LandingView.vue'),
@@ -77,12 +85,17 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
-  if (to.meta.requiresAuth) await authStore.authReady
+  await authStore.authReady
   const authed = authStore.isAuthenticated
 
-  // Only protect dashboard route requiring auth
+  // Protect dashboard route requiring auth
   if (to.meta.requiresAuth && !authed) {
     return { name: 'landing' }
+  }
+
+  // When logged in, user only sees the dashboard
+  if (authed && to.name !== 'dashboard') {
+    return { name: 'dashboard' }
   }
 })
 
