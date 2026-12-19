@@ -254,14 +254,14 @@ function copyDpoEmail() {
     aria-modal="true"
     aria-labelledby="dpdp-modal-title"
   >
-    <div class="industrial-card max-w-4xl w-full border-[#F5F7FF]/60 space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col p-3.5 sm:p-6 overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012]">
+    <div class="industrial-card sv-modal max-w-4xl w-full space-y-4 my-auto max-h-[92vh] sm:max-h-[88vh] p-3.5 sm:p-6">
       <!-- 2px Brand Top Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
+      <div class="sv-modal-accent"></div>
 
       <!-- Top Header & Title -->
       <div class="flex items-center justify-between pb-3 border-b border-[#26262C] shrink-0 pt-1">
         <div>
-          <span class="font-mono text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// STATUTORY DATA PRINCIPAL RIGHTS PORTAL</span>
+          <span class="font-mono text-[10px] sm:text-xs text-[#A5B4FC] font-bold tracking-widest uppercase">// STATUTORY DATA PRINCIPAL RIGHTS PORTAL</span>
           <h3 id="dpdp-modal-title" class="text-base sm:text-xl md:text-2xl font-black uppercase text-white">DPDP ACT 2023 DATA RIGHTS PORTAL</h3>
         </div>
         <button @click="emit('close')" class="industrial-btn industrial-btn-outline text-[10px] sm:text-xs py-1.5 px-3 shrink-0">
@@ -270,69 +270,69 @@ function copyDpoEmail() {
       </div>
 
       <!-- Legal Context Banner -->
-      <div class="p-3 bg-[#F5F7FF]/10 border border-[#F5F7FF]/40 font-mono text-[10px] sm:text-xs text-[#F5F7FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0">
+      <div class="p-3 bg-[#A5B4FC]/10 border border-[#A5B4FC]/40 font-mono text-[10px] sm:text-xs text-[#B8C0D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shrink-0">
         <div>
-          <span class="text-[#F5F7FF] font-bold uppercase">// DATA PROTECTION OFFICER (DPO):</span>
+          <span class="text-[#A5B4FC] font-bold uppercase">// DATA PROTECTION OFFICER (DPO):</span>
           <span class="text-white font-bold"> ARUN KUMAR PILLAI </span>
-          <button @click="copyDpoEmail" class="text-[#F5F7FF] font-bold underline ml-1 cursor-pointer">
+          <button @click="copyDpoEmail" class="text-[#38BDF8] font-bold underline ml-1 cursor-pointer">
             (coo@shadowverse.in)
           </button>
         </div>
-        <span class="text-[#F5F7FF]">ACT 22 OF 2023 COMPLIANT</span>
+        <span class="text-[#2DD4BF] font-bold">ACT 22 OF 2023 COMPLIANT</span>
       </div>
 
       <!-- Session History Counter if tickets exist -->
-      <div v-if="dpdpStore.tickets.length > 0" class="p-2.5 bg-[#0A0A0C] border border-[#26262C] font-mono text-[10px] sm:text-xs text-[#F5F7FF] flex items-center justify-between shrink-0">
+      <div v-if="dpdpStore.tickets.length > 0" class="p-2.5 bg-[#0A0A0C] border border-[#26262C] font-mono text-[10px] sm:text-xs text-[#B8C0D9] flex items-center justify-between shrink-0">
         <span>ACTIVE SESSION TICKETS: <strong class="text-white">{{ dpdpStore.tickets.length }} FILED</strong></span>
-        <span class="text-[#F5F7FF]">LATEST: {{ dpdpStore.tickets[0]?.refNo }} ({{ dpdpStore.tickets[0]?.type }})</span>
+        <span class="text-[#38BDF8]">LATEST: {{ dpdpStore.tickets[0]?.refNo }} ({{ dpdpStore.tickets[0]?.type }})</span>
       </div>
 
       <!-- Horizontal Scrollable Rights Tabs -->
-      <div class="flex overflow-x-auto gap-2 font-mono text-[10px] sm:text-xs border-b border-[#26262C] pb-3 shrink-0 scrollbar-none whitespace-nowrap">
+      <div class="flex overflow-x-auto gap-2 border-b border-border-subtle pb-3 shrink-0 scrollbar-none whitespace-nowrap">
         <button
           @click="activeTab = 'POLICIES'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'POLICIES' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'POLICIES'"
         >
           POLICIES
         </button>
 
         <button
           @click="activeTab = 'REPORT'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'REPORT' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-white' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'REPORT'"
         >
           DATA REPORT (S.11)
         </button>
 
         <button
           @click="activeTab = 'ERASURE'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'ERASURE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-white' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'ERASURE'"
         >
           DATA DELETION (SEC 12)
         </button>
 
         <button
           @click="activeTab = 'CORRECTION'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'CORRECTION' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'CORRECTION'"
         >
           CORRECTION (SEC 12)
         </button>
 
         <button
           @click="activeTab = 'NOMINATION'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'NOMINATION' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'NOMINATION'"
         >
           NOMINATE (SEC 14)
         </button>
 
         <button
           @click="activeTab = 'GRIEVANCE'; requestStatus = null; formErrors = {}"
-          class="px-3 py-2 border transition-all uppercase font-bold shrink-0 cursor-pointer"
-          :class="activeTab === 'GRIEVANCE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+          class="sv-tab shrink-0"
+          :data-active="activeTab === 'GRIEVANCE'"
         >
           GRIEVANCE (SEC 13)
         </button>

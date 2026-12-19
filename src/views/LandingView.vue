@@ -74,30 +74,32 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans antialiased selection:bg-[#F5F7FF] selection:text-[#101012] overflow-x-hidden">
+  <div class="sv-page">
     <!-- Top Header App Bar -->
     <HeaderNav
       @openDpdpPortal="showDpdpPortalModal = true"
       @openSignIn="handleOpenSiteSignIn"
     />
 
-    <!-- Hero Section -->
-    <HeroSection />
+    <main id="main-content">
+      <!-- Hero Section -->
+      <HeroSection />
 
-    <!-- Surveillance Video Feeds -->
-    <HeroVideosSection />
+      <!-- Surveillance Video Feeds -->
+      <HeroVideosSection />
 
-    <!-- Resident 24-Agent Collective, Compliance Scope & Hardware Interop -->
-    <AgentCollectiveSection />
+      <!-- Resident 24-Agent Collective, Compliance Scope & Hardware Interop -->
+      <AgentCollectiveSection />
 
-    <!-- Industry Use Cases: Enterprise Compliance & Hospital Accreditation -->
-    <UseCasesSection />
+      <!-- Industry Use Cases: Enterprise Compliance & Hospital Accreditation -->
+      <UseCasesSection />
 
-    <!-- Two Flagship Products: ShadowWatch & ShadowHOps + ShadowVision AI -->
-    <CoreSummarySection />
+      <!-- Two Flagship Products: ShadowWatch & ShadowHOps + ShadowVision AI -->
+      <CoreSummarySection />
 
-    <!-- Enterprise Deployment Call to Action -->
-    <ContactCtaSection />
+      <!-- Enterprise Deployment Call to Action -->
+      <ContactCtaSection />
+    </main>
 
     <!-- Footer with Credits & Legal Links -->
     <FooterSection

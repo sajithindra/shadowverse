@@ -5,6 +5,7 @@ import HeaderNav from '../components/HeaderNav.vue'
 import FooterSection from '../components/FooterSection.vue'
 import IndustrialToast from '../components/IndustrialToast.vue'
 import ContactBar from '../components/ContactBar.vue'
+import ShadowWatch3DModel from '../components/ShadowWatch3DModel.vue'
 import { useToast } from '../composables/useToast'
 import { isValidEmail, isValidPhone, isValidName } from '../utils/validators'
 
@@ -137,7 +138,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     title: 'NABH 5th Edition Hospital Standards (Quality Council of India)',
     authority: 'National Accreditation Board for Hospitals & Healthcare Providers',
     statutoryRef: 'Chapters: PS (Patient Safety), HIC (Infection Control), FMS (Facility Safety)',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'health_and_safety',
     summary:
       'Transforms intermittent manual NABH accreditation checks into continuous 24/7 vision telemetry. Eliminates pre-assessment panic, automates objective evidence gathering, and continuously verifies hospital infection control protocols.',
@@ -155,7 +156,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     authority: 'Joint Commission Resources · International Patient Safety Goals (IPSG)',
     statutoryRef:
       'IPSG 1 (Patient Identification/Wander), IPSG 5 (HAI Reduction), IPSG 6 (Fall Reduction)',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'verified',
     summary:
       'Enforces rigorous International Patient Safety Goals across intensive care, step-down wards, and surgical suites. Validates clinical workflow adherence in real time without burdening nursing personnel with administrative logging.',
@@ -173,7 +174,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     authority: 'Ministry of Environment, Forest and Climate Change (MoEFCC) & CPCB',
     statutoryRef:
       'Bio-Medical Waste Management Rules 2016, Schedules I & II (Segregation Mandates)',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'delete_forever',
     summary:
       'Computer vision audits 4-color waste segregation (Yellow, Red, White, Blue) at nursing stations, surgical prep rooms, and central waste holding bays. Prevents dangerous mixing of infectious anatomical waste with recyclables.',
@@ -190,7 +191,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     title: 'AERB Radiation Safety Code for Medical Diagnostic X-Ray & Cath Labs',
     authority: 'Atomic Energy Regulatory Board (AERB), Government of India',
     statutoryRef: 'AERB/RF-MED/SC-3 Safety Code for Diagnostic X-ray Installations',
-    accent: '#F5F7FF',
+    accent: '#E5B869',
     icon: 'warning',
     summary:
       'Guarantees radiation safety compliance inside fluoroscopy suites, cardiac catheterization labs, and CT scan rooms. Verifies that medical and technician staff wear protective lead aprons and thyroid collars before radiation exposure.',
@@ -207,7 +208,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     title: 'DPDP Act 2023 Sovereign Healthcare Data & Patient Privacy Shield',
     authority: 'Data Protection Board of India · National Medical Commission (NMC)',
     statutoryRef: 'DPDP Act 2023 Sec 8(5), Sec 9 & NMC Code of Medical Ethics Regulations',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'privacy_tip',
     summary:
       'Preserves patient privacy while maintaining operational intelligence. Runs 100% on-premise inside the hospital intranet, automatically redacting patient faces, bedside physiological vitals monitors, and medical records from video feeds.',
@@ -225,7 +226,7 @@ const healthcareAccreditations: HealthcareAccreditationItem[] = [
     authority: 'State Medicare Service Persons Protection Acts & Supreme Court Directives',
     statutoryRef:
       'State Protection of Medicare Persons Acts & National Emergency Hospital Security SOP',
-    accent: '#F5F7FF',
+    accent: '#FB7185',
     icon: 'shield_with_heart',
     summary:
       'Protects doctors, nursing officers, and healthcare workers against physical aggression and mob violence. Real-time vision AI detects aggressive posture, rapid gathering, and physical assaults at Emergency triage and casualty desks.',
@@ -275,7 +276,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// PATIENT SAFETY & ICU',
     title: 'Sub-Second Pose-Estimation Patient Fall & Bed Egress Detection',
     subtitle: 'Real-time alert when high-fall-risk patients attempt unassisted rising or slip',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'accessible',
     badge: 'NABH PS 4 · JCI IPSG 6',
     latency: '< 0.8 SECONDS',
@@ -299,7 +300,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// HOSPITAL INFECTION CONTROL',
     title: 'WHO 5-Moments Hand Sanitization & Hygiene Compliance Engine',
     subtitle: 'Automated shift-wise compliance monitoring at ICU airlocks and ward portals',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'clean_hands',
     badge: 'NABH HIC 2 · WHO GUIDELINES',
     latency: '< 1.2 SECONDS',
@@ -326,7 +327,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// SURGICAL SUITE COMPLIANCE',
     title: 'Operation Theatre (OT) Sterile Corridor & PPE Barrier Verification',
     subtitle: 'Automated verification of scrubs, masks, hair caps, and shoe covers before entry',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'masks',
     badge: 'NABH HIC 4 · SURGICAL SAFETY',
     latency: '< 0.5 SECONDS',
@@ -356,7 +357,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// PEDIATRIC & MATERNITY SAFETY',
     title: 'NICU Infant Security & Pediatric Anti-Abduction Perimeter Shield',
     subtitle: 'Intelligent boundary tracking preventing unauthorized removal of newborns',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'baby_changing_station',
     badge: 'JCI IPSG 1 · SENTINEL PREVENTION',
     latency: '< 0.4 SECONDS',
@@ -383,7 +384,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// BIO-MEDICAL WASTE RULES',
     title: '4-Color Bio-Medical Waste Bag Segregation & Spill Detection',
     subtitle: 'Automated inspection of Yellow, Red, White, and Blue container compliance',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'recycling',
     badge: 'CPCB BMW RULES 2016',
     latency: '< 1.5 SECONDS',
@@ -416,7 +417,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// RADIATION SAFETY & AERB',
     title: 'Cath Lab & Fluoroscopy Lead Apron PPE & Radiation Area Interlock',
     subtitle: 'Ensures clinical team wears 0.5mm Pb equivalent shields before beam activation',
-    accent: '#F5F7FF',
+    accent: '#E5B869',
     icon: 'personal_injury',
     badge: 'AERB/RF-MED/SC-3 SAFETY CODE',
     latency: '< 0.6 SECONDS',
@@ -443,7 +444,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// HEALTHCARE WORKER SAFETY',
     title: 'Emergency & Triage Code Violet Staff Assault & Violence Alert',
     subtitle: 'Computer vision pose & crowd surge analysis flagging physical aggression instantly',
-    accent: '#F5F7FF',
+    accent: '#FB7185',
     icon: 'local_hospital',
     badge: 'MEDICARE PROTECTION ACT',
     latency: '< 0.5 SECONDS',
@@ -479,7 +480,7 @@ const clinicalOpsList: ClinicalOpsCard[] = [
     categoryLabel: '// CRITICAL CARE PASSAGE',
     title: 'Code Blue & Ambulance Bay Unobstructed Passage Clearance',
     subtitle: 'Real-time obstacle detection keeping casualty ramps and transfer corridors clear',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'emergency',
     badge: 'NABH FMS 4 · CRITICAL CARE',
     latency: '< 2.0 SECONDS',
@@ -534,7 +535,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'UNASSISTED_BED_EGRESS',
     title: 'High-Fall-Risk Patient Bed Rail Breach & Unassisted Egress',
     severity: 'CRITICAL',
-    severityColor: '#F5F7FF',
+    severityColor: '#FB7185',
     timestamp: '20:14:02 IST',
     locus: 'Ward 4B — Geriatric Step-down Bed #412',
     camera: 'CAM-H-18 [ICU Low-Light Sensor]',
@@ -548,7 +549,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'HYGIENE_MISSED_AIRLOCK',
     title: 'Staff Entry to Medical ICU Airlock Without Sanitizer Rub',
     severity: 'MAJOR',
-    severityColor: '#F5F7FF',
+    severityColor: '#38BDF8',
     timestamp: '20:09:44 IST',
     locus: 'Medical ICU Ante-Room Entry — Dispenser Bay A',
     camera: 'CAM-H-07 [Axis 4K Ante-Room Dome]',
@@ -561,7 +562,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'BMW_MISSEGREGATION',
     title: 'Plastic Infusion Set Deposited in Yellow Anatomical Liner',
     severity: 'MAJOR',
-    severityColor: '#F5F7FF',
+    severityColor: '#E5B869',
     timestamp: '20:01:18 IST',
     locus: 'Surgical ICU Dirty Utility Room #02',
     camera: 'CAM-H-23 [Wide-Angle Utility Sensor]',
@@ -574,7 +575,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'CODE_VIOLET_SURGE',
     title: 'Hostile Stance & Rapid Crowd Surge at Casualty Triage Desk',
     severity: 'CRITICAL',
-    severityColor: '#F5F7FF',
+    severityColor: '#FB7185',
     timestamp: '19:48:30 IST',
     locus: 'Emergency Department — Consultation Bay #01',
     camera: 'CAM-H-02 [Hikvision 4K Triage Fixed]',
@@ -587,7 +588,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'OT_STERILE_PPE_BREACH',
     title: 'Personnel Entering OT Clean Corridor Without Hair Mask Cover',
     severity: 'MAJOR',
-    severityColor: '#F5F7FF',
+    severityColor: '#38BDF8',
     timestamp: '19:35:12 IST',
     locus: 'Main Operation Theatre Suite — Corridor Red Line',
     camera: 'CAM-H-11 [Surgical Suite Air-Curtain Sensor]',
@@ -600,7 +601,7 @@ const realtimeClinicalIncidents: ClinicalIncident[] = [
     code: 'AMBULANCE_BAY_CLEAR',
     title: 'Continuous Unobstructed Egress Verified at Emergency Dock',
     severity: 'COMPLIANT',
-    severityColor: '#F5F7FF',
+    severityColor: '#2DD4BF',
     timestamp: '19:20:00 IST',
     locus: 'Trauma Center — Ambulance Ingress Bay 1 & 2',
     camera: 'CAM-H-01 [Exterior 4K Weatherproof Dome]',
@@ -659,7 +660,7 @@ function handleOpenSiteSignIn() {
     <HeaderNav @openDpdpPortal="showDpdpPortalModal = true" @openSignIn="handleOpenSiteSignIn" />
 
     <!-- Main Content Area -->
-    <main class="flex-1 pt-18 md:pt-24 pb-28 xl:pb-16">
+    <main id="main-content" class="flex-1 pt-18 md:pt-24 pb-28 xl:pb-16">
       <!-- HERO & CLINICAL ACCREDITATION EXECUTIVE HEADER -->
       <section
         class="py-8 sm:py-12 md:py-16 px-3 sm:px-6 md:px-12 lg:px-20 border-b border-[#26262C] bg-gradient-to-b from-[#101012] via-[#0A0A0C] to-[#0A0A0C] relative"
@@ -701,7 +702,7 @@ function handleOpenSiteSignIn() {
           <!-- Title & Executive Mission -->
           <div class="space-y-4 max-w-5xl">
             <div
-              class="inline-flex items-center gap-2 px-3 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-xs font-mono text-[#F5F7FF] font-bold uppercase tracking-wider"
+              class="inline-flex items-center gap-2 px-3 py-1 bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 text-xs font-mono text-[#2DD4BF] font-bold uppercase tracking-wider"
             >
               <span class="material-symbols-outlined text-sm">local_hospital</span>
               <span>SHADOWHOPS // SOVEREIGN HEALTHCARE INTELLIGENCE</span>
@@ -712,20 +713,20 @@ function handleOpenSiteSignIn() {
             >
               AUTONOMOUS HEALTHCARE OPS, <br class="hidden sm:inline" />
               <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-[#F5F7FF] via-[#F5F7FF] to-white"
+                class="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] via-[#38BDF8] to-[#A5B4FC]"
               >
                 ACCREDITATION & CLINICAL SAFETY
               </span>
             </h1>
 
             <p
-              class="text-sm sm:text-base md:text-lg text-[#F5F7FF] font-sans leading-relaxed max-w-4xl"
+              class="text-sm sm:text-base md:text-lg text-[#B8C0D9] font-sans leading-relaxed max-w-4xl"
             >
               Turn existing hospital cameras into a continuous, 24/7 autonomous clinical compliance
               grid. ShadowHOps enforces
               <strong class="text-white font-semibold">NABH 5th Edition</strong> and
               <strong class="text-white font-semibold">JCI standards</strong>, delivers
-              <strong class="text-[#F5F7FF] font-semibold">sub-second ICU fall detection</strong>,
+              <strong class="text-[#2DD4BF] font-semibold">sub-second ICU fall detection</strong>,
               tracks hand hygiene infection control, protects healthcare staff under
               <strong class="text-white font-semibold">Code Violet</strong>, and shields patient
               privacy under the <strong class="text-white font-semibold">DPDP Act 2023</strong>—100%
@@ -735,56 +736,56 @@ function handleOpenSiteSignIn() {
 
           <!-- High-Impact Clinical Telemetry KPIs -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">
-            <div class="industrial-card p-4 sm:p-5">
-              <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+            <div class="industrial-card p-4 sm:p-5 border-l-4 border-l-[#A5B4FC]">
+              <div class="text-[10px] font-mono text-[#A5B4FC] uppercase tracking-wider">
                 // DATA SOVEREIGNTY
               </div>
               <div class="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1">100%</div>
-              <div class="text-xs text-[#F5F7FF] font-mono font-bold mt-0.5">
+              <div class="text-xs text-[#A5B4FC] font-mono font-bold mt-0.5">
                 LOCAL ON-PREMISE PHI
               </div>
-              <div class="text-[11px] text-[#F5F7FF] mt-1 font-sans">
+              <div class="text-[11px] text-[#B8C0D9] mt-1 font-sans">
                 Zero outbound video cloud egress; full DPDP Sec 9 & HIPAA compliance.
               </div>
             </div>
 
-            <div class="industrial-card p-4 sm:p-5">
-              <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+            <div class="industrial-card p-4 sm:p-5 border-l-4 border-l-[#2DD4BF]">
+              <div class="text-[10px] font-mono text-[#2DD4BF] uppercase tracking-wider">
                 // PATIENT SAFETY SLA
               </div>
               <div class="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1">
                 &lt; 0.8s
               </div>
-              <div class="text-xs text-[#F5F7FF] font-mono font-bold mt-0.5">
+              <div class="text-xs text-[#2DD4BF] font-mono font-bold mt-0.5">
                 ICU FALL POSE ALERT
               </div>
-              <div class="text-[11px] text-[#F5F7FF] mt-1 font-sans">
+              <div class="text-[11px] text-[#B8C0D9] mt-1 font-sans">
                 Real-time skeleton keypoints detect bed egress before floor impact.
               </div>
             </div>
 
-            <div class="industrial-card p-4 sm:p-5">
-              <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+            <div class="industrial-card p-4 sm:p-5 border-l-4 border-l-[#38BDF8]">
+              <div class="text-[10px] font-mono text-[#38BDF8] uppercase tracking-wider">
                 // INFECTION CONTROL
               </div>
               <div class="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1">24×7</div>
-              <div class="text-xs text-[#F5F7FF] font-mono font-bold mt-0.5">
+              <div class="text-xs text-[#38BDF8] font-mono font-bold mt-0.5">
                 WHO 5-MOMENTS AUDIT
               </div>
-              <div class="text-[11px] text-[#F5F7FF] mt-1 font-sans">
+              <div class="text-[11px] text-[#B8C0D9] mt-1 font-sans">
                 Objective dispenser compliance tracking across nursing shifts.
               </div>
             </div>
 
-            <div class="industrial-card p-4 sm:p-5">
-              <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+            <div class="industrial-card p-4 sm:p-5 border-l-4 border-l-[#60A5FA]">
+              <div class="text-[10px] font-mono text-[#60A5FA] uppercase tracking-wider">
                 // STATUTORY AUDIT PROOF
               </div>
               <div class="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1">SHA-256</div>
-              <div class="text-xs text-[#F5F7FF] font-mono font-bold mt-0.5">
+              <div class="text-xs text-[#60A5FA] font-mono font-bold mt-0.5">
                 BSA SEC 63 EVIDENCE
               </div>
-              <div class="text-[11px] text-[#F5F7FF] mt-1 font-sans">
+              <div class="text-[11px] text-[#B8C0D9] mt-1 font-sans">
                 Cryptographically sealed audit packages ready for accreditation inspectors.
               </div>
             </div>
@@ -808,6 +809,9 @@ function handleOpenSiteSignIn() {
         </div>
       </section>
 
+      <!-- LIVE 3D SYSTEM ARCHITECTURE MODEL -->
+      <ShadowWatch3DModel productName="SHADOWHOPS" />
+
       <!-- SECTION 1: ACCREDITATION & STATUTORY COMPLIANCE FRAMEWORKS -->
       <section
         id="accreditations"
@@ -816,7 +820,7 @@ function handleOpenSiteSignIn() {
         <div class="w-full space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-2 max-w-3xl">
-              <div class="text-xs font-mono text-[#F5F7FF] font-bold uppercase tracking-widest">
+              <div class="text-xs font-mono text-[#2DD4BF] font-bold uppercase tracking-widest">
                 // STATUTORY & CLINICAL QUALITY GOVERNANCE
               </div>
               <h2
@@ -824,13 +828,13 @@ function handleOpenSiteSignIn() {
               >
                 HOSPITAL ACCREDITATIONS & REGULATORY MANDATES
               </h2>
-              <p class="text-sm text-[#F5F7FF] font-sans">
+              <p class="text-sm text-[#B8C0D9] font-sans">
                 ShadowHOps continuously matches camera telemetry against specific clauses from the
                 National Accreditation Board for Hospitals, Joint Commission International, Ministry
                 of Environment, AERB, and Data Protection Board of India.
               </p>
             </div>
-            <div class="text-xs font-mono text-[#F5F7FF] shrink-0">
+            <div class="text-xs font-mono text-[#8992AA] shrink-0">
               6 CORE REGULATORY ANCHORS ACTIVE
             </div>
           </div>
@@ -865,27 +869,28 @@ function handleOpenSiteSignIn() {
                   <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
                     {{ item.title }}
                   </h3>
-                  <div class="text-xs text-[#F5F7FF] font-mono mt-1">
+                  <div class="text-xs text-[#8992AA] font-mono mt-1">
                     {{ item.authority }}
                   </div>
                   <div
-                    class="text-[11px] font-mono font-semibold text-[#F5F7FF] mt-1 pb-2 border-b border-[#26262C]"
+                    class="text-[11px] font-mono font-semibold mt-1 pb-2 border-b border-[#26262C]"
+                    :style="{ color: item.accent }"
                   >
                     {{ item.statutoryRef }}
                   </div>
                 </div>
 
                 <!-- Summary Description -->
-                <p class="text-xs sm:text-sm text-[#F5F7FF] font-sans leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#B8C0D9] font-sans leading-relaxed">
                   {{ item.summary }}
                 </p>
 
                 <!-- Key Provisions Checklist -->
                 <div class="space-y-2 pt-2">
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+                  <div class="text-[10px] font-mono text-[#8992AA] uppercase tracking-wider">
                     // MANDATED SURVEILLANCE DELIVERABLES:
                   </div>
-                  <ul class="space-y-1.5 text-xs text-[#F5F7FF]">
+                  <ul class="space-y-1.5 text-xs text-[#B8C0D9]">
                     <li
                       v-for="(prov, pIdx) in item.provisions"
                       :key="pIdx"
@@ -905,10 +910,10 @@ function handleOpenSiteSignIn() {
 
               <!-- Bottom Status Pill -->
               <div
-                class="pt-5 mt-5 border-t border-[#26262C] flex items-center justify-between text-[10px] font-mono text-[#F5F7FF]"
+                class="pt-5 mt-5 border-t border-[#26262C] flex items-center justify-between text-[10px] font-mono text-[#8992AA]"
               >
                 <span>OBJECTIVE EVIDENCE: VERIFIED</span>
-                <span class="text-white font-bold">100% AUDIT READY</span>
+                <span class="text-[#2DD4BF] font-bold">100% AUDIT READY</span>
               </div>
             </div>
           </div>
@@ -944,73 +949,49 @@ function handleOpenSiteSignIn() {
 
           <!-- Mobile Friendly Horizontal Scrollable Tab Bar -->
           <div
-            class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#26262C]"
+            class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-border-subtle"
           >
             <button
               @click="activeClinicalTab = 'ALL'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'ALL'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'ALL'"
             >
               ALL DOMAINS ({{ clinicalOpsList.length }})
             </button>
             <button
               @click="activeClinicalTab = 'PATIENT_SAFETY'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'PATIENT_SAFETY'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'PATIENT_SAFETY'"
             >
-              PATIENT SAFETY & FALLS
+              PATIENT SAFETY &amp; FALLS
             </button>
             <button
               @click="activeClinicalTab = 'INFECTION_CONTROL'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'INFECTION_CONTROL'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'INFECTION_CONTROL'"
             >
-              INFECTION CONTROL & OT
+              INFECTION CONTROL &amp; OT
             </button>
             <button
               @click="activeClinicalTab = 'RESTRICTED_ZONES'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'RESTRICTED_ZONES'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'RESTRICTED_ZONES'"
             >
-              NICU & MATERNITY WANDER
+              NICU &amp; MATERNITY WANDER
             </button>
             <button
               @click="activeClinicalTab = 'WASTE_RADIATION'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'WASTE_RADIATION'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'WASTE_RADIATION'"
             >
-              BIO-WASTE & RADIATION
+              BIO-WASTE &amp; RADIATION
             </button>
             <button
               @click="activeClinicalTab = 'STAFF_PROTECTION'"
-              class="px-3.5 py-2 min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors cursor-pointer border"
-              :class="
-                activeClinicalTab === 'STAFF_PROTECTION'
-                  ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF]'
-                  : 'bg-[#17171B] text-[#F5F7FF] border-[#34343C] hover:text-white'
-              "
+              class="sv-tab shrink-0"
+              :data-active="activeClinicalTab === 'STAFF_PROTECTION'"
             >
-              STAFF SAFETY & CODE VIOLET
+              STAFF SAFETY &amp; CODE VIOLET
             </button>
           </div>
 
@@ -1028,13 +1009,13 @@ function handleOpenSiteSignIn() {
                     <span class="material-symbols-outlined text-lg" :style="{ color: card.accent }">
                       {{ card.icon }}
                     </span>
-                    <span class="font-mono text-[11px] font-bold text-[#F5F7FF]">
+                    <span class="font-mono text-[11px] font-bold" :style="{ color: card.accent }">
                       {{ card.categoryLabel }}
                     </span>
                   </div>
                   <div class="flex items-center gap-2">
                     <span
-                      class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] font-mono text-[10px] text-white font-bold"
+                      class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] font-mono text-[10px] text-[#38BDF8] font-bold"
                     >
                       LATENCY: {{ card.latency }}
                     </span>
@@ -1056,13 +1037,13 @@ function handleOpenSiteSignIn() {
                   <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">
                     {{ card.title }}
                   </h3>
-                  <p class="text-xs text-[#F5F7FF] font-mono mt-1">
+                  <p class="text-xs text-[#8992AA] font-mono mt-1">
                     {{ card.subtitle }}
                   </p>
                 </div>
 
                 <!-- Description -->
-                <p class="text-xs sm:text-sm text-[#F5F7FF] font-sans leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#B8C0D9] font-sans leading-relaxed">
                   {{ card.description }}
                 </p>
 
@@ -1073,7 +1054,7 @@ function handleOpenSiteSignIn() {
                     :key="sIdx"
                     class="p-2.5 bg-[#17171B] border border-[#34343C]"
                   >
-                    <div class="text-[9px] font-mono text-[#F5F7FF] uppercase">
+                    <div class="text-[9px] font-mono text-[#8992AA] uppercase">
                       {{ spec.label }}
                     </div>
                     <div class="text-xs font-mono font-semibold text-white mt-0.5">
@@ -1084,16 +1065,16 @@ function handleOpenSiteSignIn() {
 
                 <!-- Operational Action Workflow -->
                 <div class="space-y-1.5 pt-2">
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider">
+                  <div class="text-[10px] font-mono text-[#8992AA] uppercase tracking-wider">
                     // CLINICAL RESPONSE WORKFLOW:
                   </div>
-                  <div class="space-y-1 text-xs text-[#F5F7FF]">
+                  <div class="space-y-1 text-xs text-[#B8C0D9]">
                     <div
                       v-for="(step, stIdx) in card.workflow"
                       :key="stIdx"
                       class="flex items-start gap-2"
                     >
-                      <span class="font-mono text-[10px] font-bold text-[#F5F7FF]"
+                      <span class="font-mono text-[10px] font-bold" :style="{ color: card.accent }"
                         >0{{ stIdx + 1 }}.</span
                       >
                       <span class="leading-normal">{{ step }}</span>
@@ -1106,9 +1087,9 @@ function handleOpenSiteSignIn() {
               <div
                 class="pt-5 mt-5 border-t border-[#26262C] flex items-center justify-between text-xs font-mono"
               >
-                <span class="text-[#F5F7FF]">ACTIVE SENSOR INTERLOCK</span>
-                <span class="text-[#F5F7FF] font-bold flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-ping"></span>
+                <span class="text-[#8992AA]">ACTIVE SENSOR INTERLOCK</span>
+                <span class="text-[#2DD4BF] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#2DD4BF] animate-ping"></span>
                   OPERATIONAL
                 </span>
               </div>
@@ -1125,7 +1106,7 @@ function handleOpenSiteSignIn() {
         <div class="w-full space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-2 max-w-3xl">
-              <div class="text-xs font-mono text-[#F5F7FF] font-bold uppercase tracking-widest">
+              <div class="text-xs font-mono text-[#38BDF8] font-bold uppercase tracking-widest">
                 // ACTIVE HOSPITAL TELEMETRY STREAM
               </div>
               <h2
@@ -1133,7 +1114,7 @@ function handleOpenSiteSignIn() {
               >
                 LIVE CLINICAL INCIDENT & EVIDENCE AUDIT FEED
               </h2>
-              <p class="text-sm text-[#F5F7FF] font-sans">
+              <p class="text-sm text-[#B8C0D9] font-sans">
                 Real-time simulated telemetry showing how ShadowHOps captures clinical occurrences,
                 links them to statutory clauses, dispatches immediate local alerts, and seals video
                 containers with cryptographic SHA-256 evidence hashes.
@@ -1141,9 +1122,9 @@ function handleOpenSiteSignIn() {
             </div>
 
             <div
-              class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#101012] border border-[#26262C] font-mono text-xs text-[#F5F7FF]"
+              class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#101012] border border-[#2DD4BF]/40 font-mono text-xs text-[#2DD4BF]"
             >
-              <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse"></span>
               <span>LIVE WARD TELEMETRY: ACTIVE</span>
             </div>
           </div>
@@ -1170,16 +1151,16 @@ function handleOpenSiteSignIn() {
                   >
                     {{ inc.severity }}
                   </span>
-                  <span class="font-mono text-xs text-[#F5F7FF]">{{ inc.code }}</span>
+                  <span class="font-mono text-xs text-[#8992AA]">{{ inc.code }}</span>
                 </div>
 
-                <div class="flex items-center gap-3 text-xs font-mono text-[#F5F7FF]">
+                <div class="flex items-center gap-3 text-xs font-mono text-[#8992AA]">
                   <span class="flex items-center gap-1">
-                    <span class="material-symbols-outlined text-sm">videocam</span>
+                    <span class="material-symbols-outlined text-sm text-[#38BDF8]">videocam</span>
                     <span>{{ inc.camera }}</span>
                   </span>
                   <span>·</span>
-                  <span class="text-white">{{ inc.timestamp }}</span>
+                  <span class="text-[#38BDF8]">{{ inc.timestamp }}</span>
                 </div>
               </div>
 
@@ -1188,27 +1169,27 @@ function handleOpenSiteSignIn() {
                   <div class="text-sm font-bold text-white leading-snug">
                     {{ inc.title }}
                   </div>
-                  <div class="text-xs text-[#F5F7FF] font-mono flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-sm text-[#F5F7FF]">pin_drop</span>
+                  <div class="text-xs text-[#B8C0D9] font-mono flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm text-[#38BDF8]">pin_drop</span>
                     <span>{{ inc.locus }}</span>
                   </div>
-                  <div class="text-xs text-[#F5F7FF] font-mono pt-1">
+                  <div class="text-xs text-[#A5B4FC] font-mono pt-1">
                     STANDARD: {{ inc.clinicalRule }}
                   </div>
                 </div>
 
                 <div class="md:col-span-6 space-y-2">
                   <div class="p-2.5 bg-[#17171B] border border-[#34343C] text-xs font-mono">
-                    <div class="text-[9px] text-[#F5F7FF] uppercase">
+                    <div class="text-[9px] text-[#8992AA] uppercase">
                       // AUTOMATED ACTION DISPATCHED:
                     </div>
                     <div class="text-white mt-0.5">{{ inc.automatedAction }}</div>
                   </div>
                   <div
-                    class="flex items-center justify-between text-[10px] font-mono text-[#F5F7FF]"
+                    class="flex items-center justify-between text-[10px] font-mono"
                   >
-                    <span class="text-[#F5F7FF]">BSA SEC 63 EVIDENCE SEAL</span>
-                    <span class="text-[#F5F7FF]">{{ inc.statutoryStatus }}</span>
+                    <span class="text-[#8992AA]">BSA SEC 63 EVIDENCE SEAL</span>
+                    <span class="text-[#2DD4BF]">{{ inc.statutoryStatus }}</span>
                   </div>
                 </div>
               </div>
@@ -1243,10 +1224,10 @@ function handleOpenSiteSignIn() {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="industrial-card p-5 sm:p-6 space-y-3">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">lan</span>
+                <span class="material-symbols-outlined text-2xl text-[#38BDF8]">lan</span>
                 <span class="font-mono text-sm font-bold text-white">ISOLATED CCTV VLAN</span>
               </div>
-              <p class="text-xs text-[#F5F7FF] leading-relaxed">
+              <p class="text-xs text-[#B8C0D9] leading-relaxed">
                 Hospital cameras remain air-gapped on a dedicated surveillance VLAN with zero direct
                 internet access, eliminating IoT firmware backdoors and external intrusion risks.
               </p>
@@ -1254,10 +1235,10 @@ function handleOpenSiteSignIn() {
 
             <div class="industrial-card p-5 sm:p-6 space-y-3">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">dns</span>
+                <span class="material-symbols-outlined text-2xl text-[#2DD4BF]">dns</span>
                 <span class="font-mono text-sm font-bold text-white">ON-PREMISE EDGE SERVERS</span>
               </div>
-              <p class="text-xs text-[#F5F7FF] leading-relaxed">
+              <p class="text-xs text-[#B8C0D9] leading-relaxed">
                 All computer vision tensor inferences (YOLOv8 pose estimation, classification, and
                 event detection) run directly on local GPU VRAM inside the hospital data center.
               </p>
@@ -1265,12 +1246,12 @@ function handleOpenSiteSignIn() {
 
             <div class="industrial-card p-5 sm:p-6 space-y-3">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">privacy_tip</span>
+                <span class="material-symbols-outlined text-2xl text-[#A5B4FC]">privacy_tip</span>
                 <span class="font-mono text-sm font-bold text-white"
                   >AUTOMATED PRIVACY REDACTION</span
                 >
               </div>
-              <p class="text-xs text-[#F5F7FF] leading-relaxed">
+              <p class="text-xs text-[#B8C0D9] leading-relaxed">
                 Patients and medical charts are protected in real time. Dynamic privacy masking
                 blurs patient faces and bedside vitals monitors before footage is ever displayed on
                 screens.
@@ -1280,13 +1261,13 @@ function handleOpenSiteSignIn() {
 
           <!-- Sizing Guide Table -->
           <div class="space-y-3 pt-4">
-            <div class="text-xs font-mono text-[#F5F7FF] uppercase tracking-wider">
+            <div class="text-xs font-mono text-[#8992AA] uppercase tracking-wider">
               // HOSPITAL CAPACITY & DEPLOYMENT SIZING TIERS:
             </div>
             <div class="overflow-x-auto border border-[#26262C]">
               <table class="w-full text-left font-mono text-xs border-collapse">
                 <thead>
-                  <tr class="bg-[#17171B] border-b border-[#26262C] text-[#F5F7FF]">
+                  <tr class="bg-[#17171B] border-b border-[#26262C] text-[#8992AA]">
                     <th class="p-3">HOSPITAL TIER</th>
                     <th class="p-3">BED STRENGTH</th>
                     <th class="p-3">CAMERA STREAMS</th>
@@ -1301,10 +1282,10 @@ function handleOpenSiteSignIn() {
                     class="hover:bg-[#17171B] transition-colors"
                   >
                     <td class="p-3 font-bold text-white">{{ row.tier }}</td>
-                    <td class="p-3 text-[#F5F7FF] font-semibold">{{ row.beds }}</td>
-                    <td class="p-3 text-[#F5F7FF]">{{ row.cams }}</td>
-                    <td class="p-3 text-[#F5F7FF]">{{ row.gpuNode }}</td>
-                    <td class="p-3 text-[#F5F7FF] font-sans text-xs">{{ row.domains }}</td>
+                    <td class="p-3 text-[#2DD4BF] font-semibold">{{ row.beds }}</td>
+                    <td class="p-3 text-[#38BDF8]">{{ row.cams }}</td>
+                    <td class="p-3 text-[#A5B4FC]">{{ row.gpuNode }}</td>
+                    <td class="p-3 text-[#B8C0D9] font-sans text-xs">{{ row.domains }}</td>
                   </tr>
                 </tbody>
               </table>

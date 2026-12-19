@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { THEME } from '../utils/theme'
 
 /**
  * Share of incidents still being caught as a shift wears on.
@@ -14,8 +15,8 @@ const HOURS = [0, 1, 2, 4, 6, 8]
 const guard = [100, 85, 55, 30, 18, 12]
 const system = [98, 98, 98, 98, 98, 98]
 
-const GUARD = '#F5F7FF'
-const SYSTEM = '#F5F7FF'
+const GUARD = THEME.rose
+const SYSTEM = THEME.teal
 
 // Plot geometry
 const W = 640
@@ -52,18 +53,18 @@ const active = computed(() => (hover.value === null ? null : {
       <h3 class="text-white font-black text-base sm:text-lg tracking-tight">
         What still gets noticed, hour by hour
       </h3>
-      <p class="text-[#F5F7FF] text-xs mt-1">
+      <p class="text-[#B8C0D9] text-xs mt-1">
         Share of incidents caught across one eight-hour shift.
       </p>
     </figcaption>
 
     <!-- Legend: always present for two series, and both are directly labelled -->
     <div class="flex flex-wrap items-center gap-4 mb-2 font-mono text-[11px]">
-      <span class="flex items-center gap-1.5 text-[#F5F7FF]">
+      <span class="flex items-center gap-1.5 text-[#2DD4BF]">
         <span class="w-3 h-0.5 inline-block" :style="{ background: SYSTEM }"></span>
         Shadowverse
       </span>
-      <span class="flex items-center gap-1.5 text-[#F5F7FF]">
+      <span class="flex items-center gap-1.5 text-[#FB7185]">
         <span class="w-3 h-0.5 inline-block" :style="{ background: GUARD }"></span>
         Person watching screens
       </span>
@@ -114,18 +115,18 @@ const active = computed(() => (hover.value === null ? null : {
       At {{ active.hour }}h — Shadowverse <strong :style="{ color: SYSTEM }">{{ active.system }}%</strong>,
       person watching <strong :style="{ color: GUARD }">{{ active.guard }}%</strong>
     </p>
-    <p v-else class="font-mono text-[11px] text-[#F5F7FF] mt-1">
+    <p v-else class="font-mono text-[11px] text-[#B8C0D9] mt-1">
       By hour six, roughly four in five incidents are going unnoticed.
     </p>
 
     <!-- Table view, so the figures are available without reading the chart -->
     <details class="mt-3">
-      <summary class="font-mono text-[11px] text-[#F5F7FF] cursor-pointer hover:text-white">
+      <summary class="font-mono text-[11px] text-[#38BDF8] cursor-pointer hover:text-white">
         See the numbers
       </summary>
-      <table class="w-full mt-2 font-mono text-[11px] text-[#F5F7FF]">
+      <table class="w-full mt-2 font-mono text-[11px] text-[#B8C0D9]">
         <thead>
-          <tr class="text-[#F5F7FF] text-left">
+          <tr class="text-[#8992AA] text-left">
             <th class="font-normal py-1">Hour</th>
             <th class="font-normal py-1">Person watching</th>
             <th class="font-normal py-1">Shadowverse</th>

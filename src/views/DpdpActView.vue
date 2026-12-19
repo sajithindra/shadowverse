@@ -338,18 +338,31 @@ const templateCategoryTabs: { id: string; label: string; count: number }[] = [
 function getCategoryColor(cat: TemplateCategory) {
   switch (cat) {
     case 'POLICIES':
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-cyan', border: 'border-accent', text: 'text-accent' }
     case 'AGREEMENTS':
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-teal', border: 'border-accent-teal', text: 'text-accent-teal' }
     case 'FORMS':
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-blue', border: 'border-accent-blue', text: 'text-accent-blue' }
     case 'ASSESSMENTS':
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-indigo', border: 'border-accent-indigo', text: 'text-accent-indigo' }
     case 'NOTICES':
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-amber', border: 'border-accent-amber', text: 'text-accent-amber' }
     default:
-      return { badge: 'bg-[#F5F7FF]/15 border-[#F5F7FF] text-[#F5F7FF]', border: 'border-[#F5F7FF]', text: 'text-[#F5F7FF]' }
+      return { badge: 'sv-badge sv-badge-cyan', border: 'border-accent', text: 'text-accent' }
   }
+}
+
+function getScopeColor(category: string) {
+  if (category === 'COVERED') return { badge: 'sv-badge sv-badge-cyan', dot: 'bg-accent' }
+  if (category === 'EXEMPTED') return { badge: 'sv-badge sv-badge-teal', dot: 'bg-accent-teal' }
+  return { badge: 'sv-badge sv-badge-neutral', dot: 'bg-ink-dim' }
+}
+
+function getPenaltyColor(level: string) {
+  if (level === 'CRITICAL') return 'sv-badge sv-badge-rose'
+  if (level === 'HIGH') return 'sv-badge sv-badge-amber'
+  if (level === 'MODERATE') return 'sv-badge sv-badge-cyan'
+  return 'sv-badge sv-badge-teal'
 }
 
 const filteredTemplates = computed<DpdpTemplateItem[]>(() => {
@@ -489,8 +502,21 @@ function clearPersonalDataFilters() {
   selectedPersonalDataStatus.value = 'ALL'
 }
 
+const openMasterclassSteps = ref<Record<string, boolean>>({
+  roles: true,
+  scope: false,
+  examples: false,
+  lifecycle: false,
+  roadmap: false,
+})
+
+function toggleMasterclassStep(step: string) {
+  openMasterclassSteps.value[step] = !openMasterclassSteps.value[step]
+}
+
 function scrollToPersonalDataDirectory() {
   activeTab.value = 'MASTERCLASS'
+  openMasterclassSteps.value.examples = true
   setTimeout(() => {
     const el = document.getElementById('personal-data-directory')
     if (el) {
@@ -503,6 +529,13 @@ function scrollToTab() {
   const navEl = document.querySelector('nav[aria-label="DPDPA Hub Modes"]')
   if (navEl) {
     navEl.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 }
 
@@ -525,129 +558,105 @@ onBeforeUnmount(() => {
     />
 
     <!-- Main Container with Header Offset -->
-    <main class="flex-1 w-full w-full px-3.5 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-28 pb-16 space-y-6 sm:space-y-8 md:space-y-10">
+    <main id="main-content" class="flex-1 w-full w-full px-3.5 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-28 pb-16 space-y-6 sm:space-y-8 md:space-y-10">
       
       <!-- HERO HEADER: THE DPDPA 2023 SOVEREIGN HUB -->
-      <section class="industrial-card p-4.5 sm:p-6 md:p-10 border-[#F5F7FF] bg-gradient-to-b from-[#17171B] to-[#0A0A0C] relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-80 h-80 bg-[#F5F7FF]/10 blur-[100px] pointer-events-none -z-0"></div>
-        <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-[#F5F7FF]/10 blur-[90px] pointer-events-none -z-0"></div>
+      <section class="industrial-card p-4.5 sm:p-6 md:p-10 border-[#38BDF8]/40 bg-gradient-to-b from-[#17171B] to-[#0A0A0C] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-[#38BDF8]/10 blur-[100px] pointer-events-none -z-0"></div>
+        <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-[#A5B4FC]/10 blur-[90px] pointer-events-none -z-0"></div>
 
         <div class="relative z-10 space-y-5">
           <!-- Sovereign Badge Line -->
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#A5B4FC]/15 border border-[#A5B4FC]/50 text-[#A5B4FC] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               GAZETTE OF INDIA · NO. 25
             </span>
-            <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#38BDF8]/15 border border-[#38BDF8]/50 text-[#38BDF8] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               ACT NO. 22 OF 2023 · ASSENT 11 AUG 2023
             </span>
-            <span class="px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
+            <span class="px-2.5 py-1 bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 text-[#2DD4BF] font-mono text-[10px] md:text-xs font-bold tracking-widest uppercase">
               4 SECTORS · 9 CHAPTERS · 44 SECTIONS · 1 SCHEDULE
             </span>
           </div>
 
           <!-- Main Title -->
-          <div class="space-y-2">
-            <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight break-words">
+          <div class="space-y-3">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight break-words">
               DIGITAL PERSONAL DATA PROTECTION ACT, 2023
             </h1>
-            <p class="text-xs sm:text-sm md:text-base text-[#F5F7FF] max-w-4xl leading-relaxed">
-              India’s comprehensive legal charter for digital privacy and processing governance. Explore how the Act works in practice across 
-              <span class="text-white font-bold">Hospitals</span>, 
-              <span class="text-white font-bold">Hotels</span>, 
-              <span class="text-white font-bold">Enterprises</span>, and 
-              <span class="text-white font-bold">E-Commerce Websites</span> — from customer consent and biometric CCTV security to mandatory data breach reporting, DPB digital inquiries, and statutory penalties.
+            <p class="text-sm sm:text-base md:text-lg text-[#D1D7E8] max-w-3xl leading-relaxed">
+              India’s privacy law made simple. Learn what rules apply to
+              <span class="text-[#2DD4BF] font-semibold">Hospitals</span>,
+              <span class="text-[#38BDF8] font-semibold">Hotels</span>,
+              <span class="text-[#60A5FA] font-semibold">Enterprises</span>, and
+              <span class="text-[#A5B4FC] font-semibold">Websites</span> — in plain English, with step-by-step guides and ready-to-use templates.
             </p>
           </div>
 
-          <!-- Fast-Track Visual Launchpad Portals -->
-          <div class="pt-2 space-y-2">
-            <div class="font-mono text-[11px] text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">explore</span>
-              <span>// WHAT DO YOU NEED TO DO? CHOOSE YOUR PATH:</span>
+          <!-- In Simple Terms: 4 Core Rules -->
+          <div class="pt-2 space-y-2.5">
+            <div class="font-mono text-xs text-[#8992AA] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm text-[#38BDF8]">lightbulb</span>
+              <span>// THE LAW IN 30 SECONDS: 4 SIMPLE RULES</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <!-- Portal 1: Industry Playbooks -->
-              <button
-                @click="activeTab = 'MASTERCLASS'; scrollToTab()"
-                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
-              >
+              <div class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] space-y-1.5 rounded-xs">
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">domain</span>
-                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-[9px] font-bold uppercase">4 SECTORS</span>
+                  <span class="font-mono text-xs font-bold text-[#2DD4BF] uppercase">1. Ask First</span>
+                  <span class="material-symbols-outlined text-lg text-[#2DD4BF]">how_to_reg</span>
                 </div>
-                <div>
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">STEP-BY-STEP GUIDES</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">1. INDUSTRY PLAYBOOKS</div>
-                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Hospital, Hotel, Enterprise & Website roadmaps.</div>
-                </div>
-              </button>
+                <p class="text-sm text-[#D1D7E8] leading-relaxed">
+                  Get clear, plain-language permission before collecting anyone’s personal data.
+                </p>
+              </div>
 
-              <!-- Portal 2: 17 Compliance Templates -->
-              <button
-                @click="activeTab = 'TEMPLATES'; scrollToTab()"
-                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
-              >
+              <div class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] space-y-1.5 rounded-xs">
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">description</span>
-                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">17 DOCUMENTS</span>
+                  <span class="font-mono text-xs font-bold text-[#38BDF8] uppercase">2. Keep It Safe</span>
+                  <span class="material-symbols-outlined text-lg text-[#38BDF8]">shield_lock</span>
                 </div>
-                <div>
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">READY TO COPY & FILL</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">2. COMPLIANCE TEMPLATES</div>
-                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Policies, DPA contracts, rights forms & notices.</div>
-                </div>
-              </button>
+                <p class="text-sm text-[#D1D7E8] leading-relaxed">
+                  Protect records, limit staff access, and delete data once the job is done.
+                </p>
+              </div>
 
-              <!-- Portal 3: 72H Breach Protocol -->
-              <button
-                @click="activeTab = 'INCIDENTS'; scrollToTab()"
-                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
-              >
+              <div class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] space-y-1.5 rounded-xs">
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">timer</span>
-                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">72H SCENARIO</span>
+                  <span class="font-mono text-xs font-bold text-[#E5B869] uppercase">3. Report Breaches</span>
+                  <span class="material-symbols-outlined text-lg text-[#E5B869]">timer</span>
                 </div>
-                <div>
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">EMERGENCY PROTOCOL</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">3. 72H BREACH ACTION</div>
-                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Dual breach notice timeline & containment steps.</div>
-                </div>
-              </button>
+                <p class="text-sm text-[#D1D7E8] leading-relaxed">
+                  If data leaks, notify the Data Protection Board and affected people fast.
+                </p>
+              </div>
 
-              <!-- Portal 4: Penalties & Statute -->
-              <button
-                @click="activeTab = 'PENALTIES'; scrollToTab()"
-                class="industrial-card p-4 bg-[#101012] border-[#F5F7FF] hover:bg-[#17171B] transition-all text-left flex flex-col justify-between group cursor-pointer space-y-2 rounded-xs"
-              >
+              <div class="industrial-card p-4 sm:p-5 bg-[#101012] border-[#26262C] space-y-1.5 rounded-xs">
                 <div class="flex items-center justify-between">
-                  <span class="material-symbols-outlined text-2xl text-[#F5F7FF]">gavel</span>
-                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[9px] font-bold uppercase">MAX ₹250 CR</span>
+                  <span class="font-mono text-xs font-bold text-[#FB7185] uppercase">4. Heavy Fines</span>
+                  <span class="material-symbols-outlined text-lg text-[#FB7185]">gavel</span>
                 </div>
-                <div>
-                  <div class="text-[10px] font-mono text-[#F5F7FF] uppercase font-bold">LEGAL SCHEDULE</div>
-                  <div class="text-sm font-bold text-white group-hover:text-[#F5F7FF] transition-colors">4. PENALTIES & THE LAW</div>
-                  <div class="text-[11px] text-[#F5F7FF] mt-0.5">Statutory penalties, 44 sections & 23 rules.</div>
-                </div>
-              </button>
+                <p class="text-sm text-[#D1D7E8] leading-relaxed">
+                  Neglecting security safeguards can trigger penalties up to <strong class="text-white">₹250 Crore</strong>.
+                </p>
+              </div>
             </div>
 
             <!-- Grievance Portal Link & Personal Data Directory Launcher -->
-            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm font-mono">
               <button
                 @click="router.push('/dpdp-portal')"
-                class="text-[#F5F7FF] hover:text-[#F5F7FF] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
+                class="text-[#2DD4BF] hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors text-left"
               >
-                <span class="material-symbols-outlined text-sm shrink-0">support_agent</span>
+                <span class="material-symbols-outlined text-base shrink-0">support_agent</span>
                 <span class="leading-relaxed">LOOKING TO EXERCISE RIGHTS? OPEN DATA PRINCIPAL GRIEVANCE PORTAL →</span>
               </button>
 
               <button
                 @click="scrollToPersonalDataDirectory()"
-                class="text-[#F5F7FF] hover:text-[#F5F7FF] flex items-center gap-1.5 cursor-pointer transition-colors text-left"
+                class="text-[#38BDF8] hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors text-left"
               >
-                <span class="material-symbols-outlined text-sm shrink-0">manage_search</span>
+                <span class="material-symbols-outlined text-base shrink-0">manage_search</span>
                 <span class="leading-relaxed">CHECK WHAT DATA QUALIFIES: 50+ REAL EXAMPLES DIRECTORY →</span>
               </button>
             </div>
@@ -661,236 +670,237 @@ onBeforeUnmount(() => {
           <button
             @click="activeTab = 'MASTERCLASS'"
             class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'MASTERCLASS' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
+            :class="activeTab === 'MASTERCLASS' ? 'bg-[#38BDF8]/15 text-white border-[#38BDF8] shadow-sm font-bold' : 'bg-[#101012] text-[#B8C0D9] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'MASTERCLASS' ? 'text-white' : 'text-[#F5F7FF]'">domain</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'MASTERCLASS' ? 'text-[#38BDF8]' : 'text-[#8992AA]'">domain</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">1. INTERACTIVE MASTERCLASS</span>
           </button>
 
           <button
             @click="activeTab = 'INCIDENTS'"
             class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'INCIDENTS' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
+            :class="activeTab === 'INCIDENTS' ? 'bg-[#E5B869]/15 text-white border-[#E5B869] shadow-sm font-bold' : 'bg-[#101012] text-[#B8C0D9] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'INCIDENTS' ? 'text-white' : 'text-[#F5F7FF]'">notification_important</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'INCIDENTS' ? 'text-[#E5B869]' : 'text-[#8992AA]'">notification_important</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">2. INCIDENT & ENFORCEMENT</span>
           </button>
 
           <button
             @click="activeTab = 'PENALTIES'"
             class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'PENALTIES' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
+            :class="activeTab === 'PENALTIES' ? 'bg-[#FB7185]/15 text-white border-[#FB7185] shadow-sm font-bold' : 'bg-[#101012] text-[#B8C0D9] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'PENALTIES' ? 'text-white' : 'text-[#F5F7FF]'">gavel</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'PENALTIES' ? 'text-[#FB7185]' : 'text-[#8992AA]'">gavel</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">3. PENALTIES & THE SCHEDULE</span>
           </button>
 
           <button
             @click="activeTab = 'STATUTE'"
             class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'STATUTE' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
+            :class="activeTab === 'STATUTE' ? 'bg-[#A5B4FC]/15 text-white border-[#A5B4FC] shadow-sm font-bold' : 'bg-[#101012] text-[#B8C0D9] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'STATUTE' ? 'text-white' : 'text-[#F5F7FF]'">library_books</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'STATUTE' ? 'text-[#A5B4FC]' : 'text-[#8992AA]'">library_books</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">4. ALL 44 SECTIONS (STATUTE)</span>
           </button>
 
           <button
             @click="activeTab = 'TEMPLATES'"
             class="group shrink-0 min-w-[170px] sm:min-w-0 flex-1 flex items-center justify-center gap-2 px-3 py-2.5 font-sans text-xs transition-all duration-150 cursor-pointer border text-left"
-            :class="activeTab === 'TEMPLATES' ? 'bg-[#F5F7FF] text-[#101012] border-[#F5F7FF] shadow-sm font-bold' : 'bg-[#101012] text-[#F5F7FF] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
+            :class="activeTab === 'TEMPLATES' ? 'bg-[#2DD4BF]/15 text-white border-[#2DD4BF] shadow-sm font-bold' : 'bg-[#101012] text-[#B8C0D9] hover:text-white hover:bg-[#17171B] border-[#26262C] font-medium'"
           >
-            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'TEMPLATES' ? 'text-white' : 'text-[#F5F7FF]'">description</span>
+            <span class="material-symbols-outlined text-base shrink-0 transition-transform group-hover:scale-105" :class="activeTab === 'TEMPLATES' ? 'text-[#2DD4BF]' : 'text-[#8992AA]'">description</span>
             <span class="truncate font-mono text-[11px] font-bold tracking-tight">5. COMPLIANCE TEMPLATES (17)</span>
           </button>
         </div>
       </nav>
 
       <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!-- GLOBAL SECTOR SWITCHER (SHOWN ON MASTERCLASS & INCIDENTS)      -->
+      <!-- COMPACT SECTOR SWITCHER (SHOWN ON MASTERCLASS & INCIDENTS)     -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
-      <section v-if="activeTab === 'MASTERCLASS' || activeTab === 'INCIDENTS'" class="industrial-card p-3.5 sm:p-5 md:p-6 bg-[#101012] border-[#F5F7FF] space-y-3.5 sm:space-y-4">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-2 border-b border-[#26262C]">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[#F5F7FF]">domain</span>
-            <span class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider">// SELECT REAL-WORLD SECTOR LENS:</span>
-          </div>
-          <span class="font-mono text-[10px] text-[#F5F7FF] uppercase">
-            CLICK TO SWITCH ENTITIES, WORKFLOWS & INCIDENT SCENARIOS
-          </span>
-        </div>
-
-        <!-- 4 Sector Buttons -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 font-mono text-xs">
+      <section v-if="activeTab === 'MASTERCLASS' || activeTab === 'INCIDENTS'" class="p-3 sm:p-4 bg-[#101012] border border-[#26262C] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-xs text-[#8992AA] uppercase font-bold mr-1">Example Industry:</span>
           <button
             v-for="sec in SECTORS"
             :key="sec.id"
             @click="selectedSector = sec.id"
-            class="p-2.5 sm:p-3.5 border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 hover:translate-y-[-1px] rounded-xs"
-            :class="selectedSector === sec.id ? 'bg-[#F5F7FF] text-[#101012] font-bold shadow-xl border-l-4' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
-            :style="selectedSector === sec.id ? { borderColor: sec.accentColor } : {}"
+            class="px-3 py-1.5 border text-xs font-mono font-bold uppercase cursor-pointer transition-all flex items-center gap-1.5 rounded-xs"
+            :class="selectedSector === sec.id ? 'bg-[#17171B] text-white border-[#38BDF8]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
           >
-            <div class="flex items-center justify-between">
-              <span class="material-symbols-outlined text-lg sm:text-xl">{{ sec.icon }}</span>
-              <span v-if="selectedSector === sec.id" class="material-symbols-outlined text-xs">check_circle</span>
-            </div>
-            <div>
-              <p class="font-bold text-xs uppercase leading-tight text-white">{{ sec.label }}</p>
-              <p class="text-[9px] sm:text-[10px] opacity-80 mt-1 leading-snug line-clamp-2">{{ sec.subLabel }}</p>
-            </div>
+            <span class="material-symbols-outlined text-sm" :style="{ color: sec.accentColor }">{{ sec.icon }}</span>
+            <span>{{ sec.label }}</span>
           </button>
         </div>
 
-        <!-- Sector Active Banner -->
-        <div class="p-3 bg-[#0A0A0C] border border-[#34343C] flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="w-2.5 h-2.5 rounded-full animate-pulse shrink-0" :style="{ backgroundColor: currentSectorMeta.accentColor }"></span>
-            <span class="font-bold text-white uppercase">{{ currentSectorMeta.fiduciaryName }} (Data Fiduciary)</span>
-            <span class="text-[#F5F7FF]">· Principal: <strong class="text-[#F5F7FF]">{{ currentSectorMeta.principalName }}</strong></span>
-          </div>
-          <p class="text-[11px] text-[#F5F7FF] italic md:text-right">{{ currentSectorMeta.tagline }}</p>
+        <div class="text-xs text-[#D1D7E8] flex items-center gap-2 flex-wrap">
+          <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: currentSectorMeta.accentColor }"></span>
+          <span class="font-semibold text-white">{{ currentSectorMeta.fiduciaryName }}</span>
+          <span class="text-[#8992AA]">· Protected Person: <strong :style="{ color: currentSectorMeta.accentColor }">{{ currentSectorMeta.principalName }}</strong></span>
         </div>
       </section>
 
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <!-- TAB 1: INTERACTIVE SECTOR MASTERCLASS                          -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
-      <div v-if="activeTab === 'MASTERCLASS'" class="space-y-6 sm:space-y-8 md:space-y-10">
+      <div v-if="activeTab === 'MASTERCLASS'" class="space-y-4 sm:space-y-5">
         
         <!-- SECTION 1A: THE SECTOR ECOSYSTEM & ROLE ARCHITECTURE -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
+        <div id="step-roles" class="industrial-card bg-[#101012] border-[#26262C]">
+          <button
+            type="button"
+            @click="toggleMasterclassStep('roles')"
+            class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#17171B]/60 transition-colors"
+          >
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">hub</span>
-                <span>// STEP 01: STATUTORY ROLES & ACTORS IN {{ currentSectorMeta.id }}</span>
+                <span>Step 1 · Key Roles in {{ currentSectorMeta.id }}</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
+              <h2 class="text-lg sm:text-xl font-black uppercase text-white mt-1">
                 WHO IS WHO IN {{ currentSectorMeta.fiduciaryName.toUpperCase() }}?
               </h2>
+              <p class="text-sm text-[#B8C0D9] mt-0.5 max-w-2xl">
+                Select any person or team to see their legal role, rights, and responsibilities in plain English.
+              </p>
             </div>
-            <span class="text-[10px] font-mono px-2 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase">
-              INTERACTIVE ROLE MATRIX
+            <span class="material-symbols-outlined text-2xl text-[#38BDF8] shrink-0">
+              {{ openMasterclassSteps.roles ? 'expand_less' : 'expand_more' }}
             </span>
-          </div>
+          </button>
+
+          <div v-show="openMasterclassSteps.roles" class="px-5 pb-6 sm:px-6 sm:pb-7 pt-4 border-t border-[#26262C] space-y-6">
 
           <!-- Entity Grid Buttons -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 font-mono text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
             <button
               v-for="entity in currentEntities"
               :key="entity.id"
               @click="selectedEntityId = entity.id"
-              class="p-2.5 sm:p-3 border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[78px] sm:min-h-[82px] hover:border-[#F5F7FF] rounded-xs"
-              :class="selectedEntityId === entity.id ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              class="p-3 border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[88px] hover:border-[#38BDF8]/60 rounded-xs"
+              :class="selectedEntityId === entity.id ? 'bg-[#17171B] text-white shadow-lg border-l-4' : 'bg-[#0A0A0C] border-[#26262C] text-[#D1D7E8] hover:text-white'"
+              :style="selectedEntityId === entity.id ? { borderColor: entity.color } : {}"
             >
               <div class="flex items-center justify-between">
-                <span class="material-symbols-outlined text-base sm:text-lg">{{ entity.icon }}</span>
-                <span v-if="selectedEntityId === entity.id" class="material-symbols-outlined text-xs">check_circle</span>
+                <span class="material-symbols-outlined text-lg" :style="{ color: entity.color }">{{ entity.icon }}</span>
+                <span v-if="selectedEntityId === entity.id" class="material-symbols-outlined text-sm" :style="{ color: entity.color }">check_circle</span>
               </div>
               <div>
-                <p class="font-bold text-[10px] sm:text-[11px] leading-snug text-white line-clamp-2">{{ entity.sectorPersona }}</p>
-                <p class="text-[9px] opacity-80 mt-0.5 truncate">{{ entity.statutoryRole.split('(')[0] }}</p>
+                <p class="font-bold text-xs leading-snug text-white line-clamp-2">{{ entity.sectorPersona }}</p>
+                <p class="text-[11px] font-mono text-[#8992AA] mt-0.5 truncate">{{ entity.statutoryRole.split('(')[0] }}</p>
               </div>
             </button>
           </div>
 
           <!-- Entity Detailed Card -->
-          <div class="industrial-card p-4 sm:p-5 md:p-6 bg-[#0A0A0C] border-[#34343C] space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#26262C]">
+          <div class="industrial-card p-5 sm:p-6 bg-[#0A0A0C] border-[#34343C] space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-white shrink-0">
-                  <span class="material-symbols-outlined text-xl">{{ currentEntity.icon }}</span>
+                <div class="w-11 h-11 rounded border flex items-center justify-center shrink-0" :style="{ backgroundColor: `${currentEntity.color}18`, borderColor: `${currentEntity.color}60`, color: currentEntity.color }">
+                  <span class="material-symbols-outlined text-2xl">{{ currentEntity.icon }}</span>
                 </div>
                 <div>
-                  <h3 class="text-base md:text-lg font-black text-white uppercase">{{ currentEntity.sectorPersona }}</h3>
-                  <p class="text-xs font-mono text-[#F5F7FF] font-bold">{{ currentEntity.statutoryRole }}</p>
+                  <h3 class="text-lg sm:text-xl font-black text-white uppercase">{{ currentEntity.sectorPersona }}</h3>
+                  <p class="text-xs sm:text-sm font-mono font-bold" :style="{ color: currentEntity.color }">{{ currentEntity.statutoryRole }}</p>
                 </div>
               </div>
-              <span class="text-xs font-mono text-[#F5F7FF] bg-[#17171B] px-3 py-1 border border-[#34343C] self-start md:self-auto">
-                LEGAL STATUS: RECOGNIZED UNDER ACT NO. 22 OF 2023
+              <span class="text-xs font-mono text-[#B8C0D9] bg-[#17171B] px-3 py-1 border border-[#34343C] self-start md:self-auto">
+                ACT NO. 22 OF 2023
               </span>
             </div>
 
             <!-- Statutory Definition -->
-            <div class="p-3 bg-[#17171B] border-l-4 border-[#F5F7FF] text-xs text-[#F5F7FF] leading-relaxed">
-              <strong class="text-white font-mono uppercase tracking-wider block text-[10px] mb-1">Statutory Definition:</strong>
+            <div class="p-4 bg-[#17171B] border-l-4 text-sm sm:text-base text-[#D1D7E8] leading-relaxed max-w-4xl" :style="{ borderLeftColor: currentEntity.color }">
+              <strong class="text-white font-mono uppercase tracking-wider block text-xs mb-1">What this role means:</strong>
               {{ currentEntity.statutoryDefinition }}
             </div>
 
             <!-- Rights & Duties Split with Distinct Card Badges -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 pt-2">
-              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">verified</span>
-                  <span>ENFORCEABLE LEGAL RIGHTS</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#2DD4BF]/35 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs sm:text-sm text-[#2DD4BF] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">verified</span>
+                  <span>Your Rights (What You Can Demand)</span>
                 </h4>
-                <ul class="space-y-2 text-xs text-[#F5F7FF]">
-                  <li v-for="(right, idx) in currentEntity.sectorRights" :key="idx" class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">✓</span>
+                <ul class="space-y-2.5 text-sm text-[#D1D7E8]">
+                  <li v-for="(right, idx) in currentEntity.sectorRights" :key="idx" class="flex items-start gap-2.5">
+                    <span class="text-[#2DD4BF] font-bold shrink-0 mt-0.5">✓</span>
                     <span class="leading-relaxed">{{ right }}</span>
                   </li>
                 </ul>
               </div>
 
-              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">assignment_late</span>
-                  <span>MANDATORY STATUTORY DUTIES</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#E5B869]/35 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs sm:text-sm text-[#E5B869] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">assignment_late</span>
+                  <span>Your Duties (What Must Be Done)</span>
                 </h4>
-                <ul class="space-y-2 text-xs text-[#F5F7FF]">
-                  <li v-for="(duty, idx) in currentEntity.sectorDuties" :key="idx" class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">!</span>
+                <ul class="space-y-2.5 text-sm text-[#D1D7E8]">
+                  <li v-for="(duty, idx) in currentEntity.sectorDuties" :key="idx" class="flex items-start gap-2.5">
+                    <span class="text-[#E5B869] font-bold shrink-0 mt-0.5">!</span>
                     <span class="leading-relaxed">{{ duty }}</span>
                   </li>
                 </ul>
               </div>
             </div>
           </div>
+          </div>
         </div>
 
         <!-- SECTION 1B: DATA SCOPE SANDBOX (WHAT IS COVERED VS EXCLUDED) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
+        <div id="step-scope" class="industrial-card bg-[#101012] border-[#26262C]">
+          <button
+            type="button"
+            @click="toggleMasterclassStep('scope')"
+            class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#17171B]/60 transition-colors"
+          >
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">filter_alt</span>
-                <span>// STEP 02: WHAT DATA COMES UNDER DPDPA IN {{ currentSectorMeta.id }}?</span>
+                <span>Step 2 · What Data Is Covered in {{ currentSectorMeta.id }}?</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
-                {{ currentSectorMeta.id }} DATA SCOPE & EXEMPTIONS SANDBOX
+              <h2 class="text-lg sm:text-xl font-black uppercase text-white mt-1">
+                {{ currentSectorMeta.id }} DATA SCOPE & EXEMPTIONS
               </h2>
+              <p class="text-sm text-[#B8C0D9] mt-0.5 max-w-2xl">
+                See which records need consent, which are allowed in emergencies, and what is excluded.
+              </p>
             </div>
+            <span class="material-symbols-outlined text-2xl text-[#38BDF8] shrink-0">
+              {{ openMasterclassSteps.scope ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
 
+          <div v-show="openMasterclassSteps.scope" class="px-5 pb-6 sm:px-6 sm:pb-7 pt-4 border-t border-[#26262C] space-y-6">
             <!-- Filter Buttons -->
-            <div class="flex flex-wrap items-center gap-1 bg-[#0A0A0C] p-1 border border-[#26262C] font-mono text-[10px] no-scrollbar">
+            <div class="flex flex-wrap items-center gap-1 bg-canvas p-1 border border-border-subtle w-fit">
               <button
                 v-for="flt in (['ALL', 'COVERED', 'EXEMPTED', 'EXCLUDED'] as const)"
                 :key="flt"
                 @click="selectedScopeFilter = flt"
-                class="px-2.5 py-1 uppercase font-bold cursor-pointer transition-colors whitespace-nowrap"
-                :class="selectedScopeFilter === flt ? 'bg-[#F5F7FF] text-[#101012]' : 'text-[#F5F7FF] hover:text-white'"
+                class="sv-tab min-h-0 py-1.5 px-3 text-xs"
+                :data-active="selectedScopeFilter === flt"
               >
                 {{ flt }}
               </button>
             </div>
-          </div>
 
           <!-- Visual Traffic Light Legend -->
-          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 p-3 bg-[#0A0A0C] border border-[#26262C] text-[10px] sm:text-[11px] font-mono rounded-xs">
-            <span class="text-[#F5F7FF] uppercase font-bold flex items-center gap-1">
-              <span class="material-symbols-outlined text-xs">traffic</span>
-              <span>VISUAL GUIDE:</span>
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 p-3.5 bg-[#0A0A0C] border border-[#26262C] text-xs rounded-xs">
+            <span class="text-[#8992AA] font-mono uppercase font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm text-[#38BDF8]">traffic</span>
+              <span>Quick Key:</span>
             </span>
-            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
-              <strong>COVERED:</strong> Personal data requiring notice & consent (§6)
+            <span class="flex items-center gap-1.5 text-[#D1D7E8]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] inline-block shrink-0"></span>
+              <strong class="text-[#38BDF8]">COVERED:</strong> Needs notice &amp; consent (§6)
             </span>
-            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
-              <strong>EXEMPTED:</strong> Legitimate use (emergency trauma / payroll §7)
+            <span class="flex items-center gap-1.5 text-[#D1D7E8]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#2DD4BF] inline-block shrink-0"></span>
+              <strong class="text-[#2DD4BF]">EXEMPTED:</strong> Allowed without consent (emergency / payroll §7)
             </span>
-            <span class="flex items-center gap-1.5 text-[#F5F7FF]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] inline-block shrink-0"></span>
-              <strong>EXCLUDED:</strong> Outside DPDP Act (offline non-digitized §3)
+            <span class="flex items-center gap-1.5 text-[#D1D7E8]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#8992AA] inline-block shrink-0"></span>
+              <strong class="text-[#8992AA]">EXCLUDED:</strong> Not covered (offline paper records §3)
             </span>
           </div>
 
@@ -900,74 +910,78 @@ onBeforeUnmount(() => {
               v-for="item in filteredScopeItems"
               :key="item.id"
               @click="selectedScopeItem = item"
-              class="industrial-card p-4 border transition-all cursor-pointer flex flex-col justify-between gap-3 hover:translate-y-[-2px] hover:border-[#F5F7FF]"
-              :class="selectedScopeItem.id === item.id ? 'border-[#F5F7FF] bg-[#17171B] shadow-md ring-1 ring-[#F5F7FF]' : 'border-[#26262C] bg-[#0A0A0C]'"
+              class="industrial-card p-4 border transition-all cursor-pointer flex flex-col justify-between gap-3 hover:translate-y-[-2px] hover:border-[#38BDF8]/60"
+              :class="selectedScopeItem.id === item.id ? 'border-[#38BDF8] bg-[#17171B] shadow-md ring-1 ring-[#38BDF8]/50' : 'border-[#26262C] bg-[#0A0A0C]'"
             >
               <div class="space-y-2">
-                <div class="flex items-center justify-between font-mono text-[10px]">
-                  <span class="px-2 py-0.5 font-bold uppercase bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF]/40">
+                <div class="flex items-center justify-between font-mono text-[11px]">
+                  <span class="px-2 py-0.5 font-bold uppercase border" :class="getScopeColor(item.category).badge">
                     {{ item.category }}
                   </span>
-                  <span class="text-[#F5F7FF]">{{ item.sectionRef }}</span>
+                  <span class="text-[#8992AA]">{{ item.sectionRef }}</span>
                 </div>
-                <h4 class="font-bold text-white text-sm leading-snug">{{ item.name }}</h4>
-                <p class="text-xs text-[#F5F7FF] leading-relaxed line-clamp-3">{{ item.scenario }}</p>
+                <h4 class="font-bold text-white text-sm sm:text-base leading-snug">{{ item.name }}</h4>
+                <p class="text-xs sm:text-sm text-[#B8C0D9] leading-relaxed line-clamp-3">{{ item.scenario }}</p>
               </div>
 
-              <div class="pt-2 border-t border-[#26262C] flex items-center justify-between text-[11px] font-mono text-[#F5F7FF]">
-                <span>VIEW REASONING</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
+              <div class="pt-2 border-t border-[#26262C] flex items-center justify-between text-xs font-mono text-[#38BDF8]">
+                <span>Read why</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
               </div>
             </div>
           </div>
 
           <!-- Selected Scope Item Explanation Box -->
-          <div class="industrial-card p-4 sm:p-5 bg-[#0A0A0C] border-[#F5F7FF] space-y-3">
+          <div class="industrial-card p-5 bg-[#0A0A0C] border-[#38BDF8]/40 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#F5F7FF]">rule</span>
-                <span class="font-bold text-white uppercase text-sm md:text-base">{{ selectedScopeItem.name }}</span>
+                <span class="material-symbols-outlined text-[#38BDF8]">rule</span>
+                <span class="font-bold text-white uppercase text-base sm:text-lg">{{ selectedScopeItem.name }}</span>
               </div>
-              <span class="font-mono text-xs px-2 py-0.5 bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF] font-bold">
-                STATUTE CITATION: {{ selectedScopeItem.sectionRef }}
+              <span class="font-mono text-xs px-2.5 py-1 bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40 font-bold">
+                {{ selectedScopeItem.sectionRef }}
               </span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-4 text-xs pt-1">
-              <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
-                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider block">{{ currentSectorMeta.label }} Context:</span>
-                <p class="text-[#F5F7FF] leading-relaxed">{{ selectedScopeItem.scenario }}</p>
+            <div class="grid md:grid-cols-2 gap-4 text-sm pt-1">
+              <div class="p-4 bg-[#101012] border border-[#26262C] space-y-1.5">
+                <span class="text-xs font-mono text-[#8992AA] uppercase tracking-wider block">{{ currentSectorMeta.label }} Example:</span>
+                <p class="text-[#D1D7E8] leading-relaxed">{{ selectedScopeItem.scenario }}</p>
               </div>
-              <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
-                <span class="text-[10px] font-mono text-[#F5F7FF] uppercase tracking-wider block">Legal Analysis & Rule:</span>
+              <div class="p-4 bg-[#101012] border border-[#26262C] space-y-1.5">
+                <span class="text-xs font-mono text-[#38BDF8] uppercase tracking-wider block">Plain-English Rule:</span>
                 <p class="text-[#F5F7FF] leading-relaxed">{{ selectedScopeItem.explanation }}</p>
               </div>
             </div>
           </div>
+          </div>
         </div>
 
         <!-- SECTION 1B-2: EXHAUSTIVE PERSONAL DATA DIRECTORY & STATUTORY CHECKER (50+ EXAMPLES) -->
-        <div id="personal-data-directory" class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#F5F7FF] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
+        <div id="personal-data-directory" class="industrial-card bg-[#101012] border-[#26262C]">
+          <button
+            type="button"
+            @click="toggleMasterclassStep('examples')"
+            class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#17171B]/60 transition-colors"
+          >
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#A5B4FC] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">manage_search</span>
-                <span>// ALL-INDIA STATUTORY DIRECTORY · SECTION 2(t) & SECTION 3</span>
+                <span>Step 3 · 50+ Examples Catalog</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
+              <h2 class="text-lg sm:text-xl font-black uppercase text-white mt-1">
                 WHAT QUALIFIES AS PERSONAL DATA UNDER THE DPDP ACT?
               </h2>
-              <p class="text-xs text-[#F5F7FF] mt-1 max-w-3xl leading-relaxed">
-                Exhaustive real-world dictionary of 50+ digital data points across 10 statutory categories with direct legal citations, identifiability criteria, and mandatory fiduciary compliance rules.
+              <p class="text-sm text-[#B8C0D9] mt-0.5 max-w-2xl">
+                Search 50+ real-world examples (Aadhaar, CCTV, IP addresses, school records) to check if the law applies.
               </p>
             </div>
+            <span class="material-symbols-outlined text-2xl text-[#A5B4FC] shrink-0">
+              {{ openMasterclassSteps.examples ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
 
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] font-mono px-2 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold uppercase whitespace-nowrap">
-                50+ EXAMPLES CATALOG
-              </span>
-            </div>
-          </div>
+          <div v-show="openMasterclassSteps.examples" class="px-5 pb-6 sm:px-6 sm:pb-7 pt-4 border-t border-[#26262C] space-y-6">
 
           <!-- Statutory Three-Tier Traffic Light Legend -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 p-3 sm:p-3.5 bg-[#0A0A0C] border border-[#26262C] text-xs font-mono rounded-xs">
@@ -1150,233 +1164,258 @@ onBeforeUnmount(() => {
               CLEAR SEARCH FILTERS
             </button>
           </div>
+          </div>
         </div>
 
         <!-- SECTION 1C: USER JOURNEY (STEPPER) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
+        <div id="step-lifecycle" class="industrial-card bg-[#101012] border-[#26262C]">
+          <button
+            type="button"
+            @click="toggleMasterclassStep('lifecycle')"
+            class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#17171B]/60 transition-colors"
+          >
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">timeline</span>
-                <span>// STEP 03: THE COMPLETE {{ currentSectorMeta.id }} DATA LIFECYCLE</span>
+                <span>Step 4 · {{ currentSectorMeta.id }} Data Lifecycle</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
+              <h2 class="text-lg sm:text-xl font-black uppercase text-white mt-1">
                 FIVE-STAGE DATA LIFECYCLE FOR {{ currentSectorMeta.principalName.toUpperCase() }}
               </h2>
+              <p class="text-sm text-[#B8C0D9] mt-0.5 max-w-2xl">
+                Follow how personal data moves from collection to deletion — and what each side must do at every step.
+              </p>
             </div>
-            
+            <span class="material-symbols-outlined text-2xl text-[#38BDF8] shrink-0">
+              {{ openMasterclassSteps.lifecycle ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
+
+          <div v-show="openMasterclassSteps.lifecycle" class="px-5 pb-6 sm:px-6 sm:pb-7 pt-4 border-t border-[#26262C] space-y-6">
             <!-- Step Navigation Controls -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center justify-end gap-2">
               <button
                 @click="prevJourneyStep"
-                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#38BDF8] cursor-pointer"
                 aria-label="Previous Journey Step"
               >
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
               </button>
-              <span class="font-mono text-xs text-[#F5F7FF]">
+              <span class="font-mono text-xs text-[#D1D7E8] px-1">
                 STEP {{ currentJourneyStep.step }} OF {{ currentJourneySteps.length }}
               </span>
               <button
                 @click="nextJourneyStep"
-                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#38BDF8] cursor-pointer"
                 aria-label="Next Journey Step"
               >
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
               </button>
             </div>
-          </div>
 
           <!-- Step Progress Tabs -->
-          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 font-mono text-xs pb-1 sm:pb-0">
+          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-1 sm:pb-0">
             <button
               v-for="(step, idx) in currentJourneySteps"
               :key="step.step"
               @click="activeJourneyIndex = idx"
-              class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[66px] rounded-xs shrink-0 min-w-[140px] sm:min-w-0 sm:shrink"
-              :class="activeJourneyIndex === idx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              class="sv-tab flex-col items-stretch justify-between gap-1.5 min-h-[70px] rounded-xs shrink-0 min-w-[140px] sm:min-w-0 sm:shrink text-left normal-case tracking-normal"
+              :data-active="activeJourneyIndex === idx"
             >
-              <div class="flex items-center justify-between">
-                <span class="w-5 h-5 rounded-xs flex items-center justify-center text-[10px] font-bold shrink-0" :class="activeJourneyIndex === idx ? 'bg-white text-black' : 'bg-[#26262C] text-white border border-[#34343C]'">
+              <div class="flex items-center justify-between gap-1.5 w-full font-mono">
+                <span class="w-5 h-5 rounded-xs flex items-center justify-center text-[10px] font-bold shrink-0" :class="activeJourneyIndex === idx ? 'bg-accent text-surface' : 'bg-border-subtle text-ink border border-border-strong'">
                   0{{ step.step }}
                 </span>
-                <span class="text-[9px] opacity-75 uppercase truncate">{{ step.phaseName }}</span>
+                <span class="text-[10px] uppercase truncate" :class="activeJourneyIndex === idx ? 'text-accent' : 'text-ink-dim'">{{ step.phaseName }}</span>
               </div>
-              <span class="truncate font-bold text-xs text-white">{{ step.title }}</span>
+              <span class="truncate font-bold text-xs w-full" :class="activeJourneyIndex === idx ? 'text-ink' : 'text-ink-muted'">{{ step.title }}</span>
             </button>
           </div>
 
           <!-- Active Journey Step Display -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4 sm:space-y-5">
+          <div class="industrial-card p-5 sm:p-6 bg-[#0A0A0C] border-[#38BDF8]/40 space-y-5">
             <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-[#26262C]">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xs bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-white shrink-0">
-                  <span class="material-symbols-outlined text-xl">{{ currentJourneyStep.icon }}</span>
+                <div class="w-11 h-11 rounded-xs bg-[#38BDF8]/15 border border-[#38BDF8]/50 flex items-center justify-center text-[#38BDF8] shrink-0">
+                  <span class="material-symbols-outlined text-2xl">{{ currentJourneyStep.icon }}</span>
                 </div>
                 <div>
-                  <h3 class="text-base sm:text-lg font-black text-white uppercase">{{ currentJourneyStep.title }}</h3>
-                  <p class="text-xs font-mono text-[#F5F7FF]">Touchpoint: {{ currentJourneyStep.phaseName }} · Statutory Basis: {{ currentJourneyStep.sectionRef }}</p>
+                  <h3 class="text-lg sm:text-xl font-black text-white uppercase">{{ currentJourneyStep.title }}</h3>
+                  <p class="text-xs sm:text-sm font-mono text-[#8992AA]">Stage: <span class="text-[#38BDF8]">{{ currentJourneyStep.phaseName }}</span> · Law Ref: <span class="text-[#A5B4FC]">{{ currentJourneyStep.sectionRef }}</span></p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-mono text-xs font-bold uppercase">
-                ACTIVE PHASE: 0{{ currentJourneyStep.step }} / 05
+              <span class="px-2.5 py-1 bg-[#38BDF8]/15 border border-[#38BDF8]/50 text-[#38BDF8] font-mono text-xs font-bold uppercase">
+                PHASE 0{{ currentJourneyStep.step }} / 05
               </span>
             </div>
 
             <!-- 3-Way Comparative Box -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-sm">
               <!-- Principal Action -->
-              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
-                  <span class="material-symbols-outlined text-sm">person</span>
-                  <span>{{ currentSectorMeta.principalName }} (Principal)</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#38BDF8]/35 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#38BDF8] font-mono font-bold uppercase tracking-wider text-xs">
+                  <span class="material-symbols-outlined text-base">person</span>
+                  <span>{{ currentSectorMeta.principalName }}</span>
                 </div>
-                <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.principalAction }}</p>
+                <p class="text-[#D1D7E8] leading-relaxed">{{ currentJourneyStep.principalAction }}</p>
               </div>
 
               <!-- Fiduciary Obligation -->
-              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
-                  <span class="material-symbols-outlined text-sm">domain</span>
-                  <span>{{ currentSectorMeta.fiduciaryName }} (Fiduciary)</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#2DD4BF]/35 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#2DD4BF] font-mono font-bold uppercase tracking-wider text-xs">
+                  <span class="material-symbols-outlined text-base">domain</span>
+                  <span>{{ currentSectorMeta.fiduciaryName }}</span>
                 </div>
-                <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.fiduciaryObligation }}</p>
+                <p class="text-[#D1D7E8] leading-relaxed">{{ currentJourneyStep.fiduciaryObligation }}</p>
               </div>
 
               <!-- Legal Statutory Takeaway -->
-              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/50 rounded-xs space-y-2">
-                <div class="flex items-center gap-1.5 text-[#F5F7FF] font-mono font-bold uppercase tracking-wider text-[11px]">
-                  <span class="material-symbols-outlined text-sm">gavel</span>
-                  <span>Legal Statutory Takeaway</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#A5B4FC]/40 rounded-xs space-y-2">
+                <div class="flex items-center gap-1.5 text-[#A5B4FC] font-mono font-bold uppercase tracking-wider text-xs">
+                  <span class="material-symbols-outlined text-base">gavel</span>
+                  <span>Key Rule to Remember</span>
                 </div>
                 <p class="text-[#F5F7FF] leading-relaxed">{{ currentJourneyStep.legalTakeaway }}</p>
               </div>
             </div>
           </div>
+          </div>
         </div>
 
         <!-- SECTION 1D: DPDP COMPLIANCE IMPLEMENTATION ROADMAP (6-STAGE ACTION PLAN) -->
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
+        <div id="step-roadmap" class="industrial-card bg-[#101012] border-[#26262C]">
+          <button
+            type="button"
+            @click="toggleMasterclassStep('roadmap')"
+            class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#17171B]/60 transition-colors"
+          >
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#2DD4BF] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">rocket_launch</span>
-                <span>// STEP 04: {{ currentSectorMeta.id }} DPDP COMPLIANCE IMPLEMENTATION ROADMAP</span>
+                <span>Step 5 · {{ currentSectorMeta.id }} Action Plan</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
+              <h2 class="text-lg sm:text-xl font-black uppercase text-white mt-1">
                 6-STAGE IMPLEMENTATION & AUDIT ACTION PLAN
               </h2>
+              <p class="text-sm text-[#B8C0D9] mt-0.5 max-w-2xl">
+                A practical 6-stage checklist to get your organization compliant from Day 1.
+              </p>
             </div>
+            <span class="material-symbols-outlined text-2xl text-[#2DD4BF] shrink-0">
+              {{ openMasterclassSteps.roadmap ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
 
+          <div v-show="openMasterclassSteps.roadmap" class="px-5 pb-6 sm:px-6 sm:pb-7 pt-4 border-t border-[#26262C] space-y-6">
             <!-- Stage Navigation Controls -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center justify-end gap-2">
               <button
                 @click="prevComplianceStage"
-                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#2DD4BF] cursor-pointer"
                 aria-label="Previous Compliance Stage"
               >
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
               </button>
-              <span class="font-mono text-xs text-[#F5F7FF]">
+              <span class="font-mono text-xs text-[#D1D7E8] px-1">
                 STAGE {{ currentComplianceStage.stageNumber }} OF 6
               </span>
               <button
                 @click="nextComplianceStage"
-                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#F5F7FF] cursor-pointer"
+                class="p-2 border border-[#26262C] bg-[#0A0A0C] text-white hover:border-[#2DD4BF] cursor-pointer"
                 aria-label="Next Compliance Stage"
               >
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
               </button>
             </div>
-          </div>
 
           <!-- Stage Progress Tabs -->
-          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono text-xs pb-1 sm:pb-0">
+          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2 pb-1 sm:pb-0">
             <button
               v-for="(stg, idx) in currentComplianceStages"
               :key="stg.stageNumber"
               @click="activeComplianceStageIndex = idx"
-              class="p-2 sm:p-2.5 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[74px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink"
-              :class="activeComplianceStageIndex === idx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              class="sv-tab flex-col items-stretch justify-between gap-1.5 min-h-[76px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink text-left normal-case tracking-normal"
+              :data-active="activeComplianceStageIndex === idx"
             >
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold">STAGE 0{{ stg.stageNumber }}</span>
-                <span class="text-[9px] opacity-75 font-mono">{{ stg.timeframe }}</span>
+              <div class="flex items-center justify-between gap-1 w-full font-mono">
+                <span class="text-[11px] font-bold" :class="activeComplianceStageIndex === idx ? 'text-accent' : 'text-ink-dim'">STAGE 0{{ stg.stageNumber }}</span>
+                <span class="text-[10px] text-ink-dim font-mono">{{ stg.timeframe }}</span>
               </div>
-              <span class="truncate text-[11px] font-bold text-white">{{ stg.stageTitle }}</span>
+              <span class="truncate text-xs font-bold w-full" :class="activeComplianceStageIndex === idx ? 'text-ink' : 'text-ink-muted'">{{ stg.stageTitle }}</span>
             </button>
           </div>
 
           <!-- Active Stage Card -->
-          <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border-[#F5F7FF] space-y-4 sm:space-y-5">
-            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#26262C]">
+          <div class="industrial-card p-5 sm:p-6 bg-[#0A0A0C] border-[#2DD4BF]/40 space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-[#26262C]">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] font-mono text-[10px] font-bold uppercase">
-                    TIMEFRAME: {{ currentComplianceStage.timeframe }}
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 bg-[#2DD4BF]/15 border border-[#2DD4BF]/40 text-[#2DD4BF] font-mono text-xs font-bold uppercase">
+                    {{ currentComplianceStage.timeframe }}
                   </span>
-                  <span class="px-2 py-0.5 bg-[#17171B] border border-[#34343C] text-[#F5F7FF] font-mono text-[10px]">
-                    STATUTORY BASIS: {{ currentComplianceStage.statutoryRef }}
+                  <span class="px-2.5 py-0.5 bg-[#17171B] border border-[#34343C] text-[#A5B4FC] font-mono text-xs">
+                    {{ currentComplianceStage.statutoryRef }}
                   </span>
                 </div>
-                <h3 class="text-base sm:text-lg font-black text-white uppercase mt-1.5">
+                <h3 class="text-lg sm:text-xl font-black text-white uppercase mt-2">
                   {{ currentComplianceStage.stageNumber }}. {{ currentComplianceStage.stageTitle }}
                 </h3>
               </div>
-              <div class="p-2.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-right max-w-sm">
-                <span class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase block">PENAL RISK MITIGATED:</span>
-                <span class="text-xs text-[#F5F7FF] leading-tight block">{{ currentComplianceStage.riskAvoided }}</span>
+              <div class="p-3 bg-[#2DD4BF]/10 border border-[#2DD4BF]/40 text-left sm:text-right max-w-sm">
+                <span class="text-[11px] font-mono text-[#2DD4BF] font-bold uppercase block">Penalty Risk Avoided:</span>
+                <span class="text-xs sm:text-sm text-[#D1D7E8] leading-snug block">{{ currentComplianceStage.riskAvoided }}</span>
               </div>
             </div>
 
-            <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed bg-[#101012] p-3 border-l-2 border-[#F5F7FF]">
+            <p class="text-sm sm:text-base text-[#D1D7E8] leading-relaxed bg-[#101012] p-4 border-l-4 border-[#2DD4BF] max-w-4xl">
               {{ currentComplianceStage.summary }}
             </p>
 
             <!-- 3-Column Plan Breakdown -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-sm">
               <!-- Key Actions -->
-              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">task_alt</span>
-                  <span>MANDATORY KEY ACTIONS</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#38BDF8]/35 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#38BDF8] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">task_alt</span>
+                  <span>What To Do</span>
                 </h4>
-                <ul class="space-y-2 text-[#F5F7FF]">
+                <ul class="space-y-2.5 text-[#D1D7E8]">
                   <li v-for="(act, aIdx) in currentComplianceStage.keyActions" :key="aIdx" class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
+                    <span class="text-[#38BDF8] font-bold shrink-0">▸</span>
                     <span class="leading-relaxed">{{ act }}</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Deliverables -->
-              <div class="p-3.5 sm:p-4 bg-[#0A0A0C] border border-[#F5F7FF]/40 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">folder_special</span>
-                  <span>COMPLIANCE DELIVERABLES</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#2DD4BF]/35 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#2DD4BF] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">folder_special</span>
+                  <span>Documents Ready</span>
                 </h4>
-                <ul class="space-y-2 text-[#F5F7FF]">
+                <ul class="space-y-2.5 text-[#D1D7E8]">
                   <li v-for="(del, dIdx) in currentComplianceStage.deliverables" :key="dIdx" class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">■</span>
+                    <span class="text-[#2DD4BF] font-bold shrink-0">■</span>
                     <span class="text-white font-medium leading-relaxed">{{ del }}</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Audit Checklist -->
-              <div class="p-4 bg-[#0A0A0C] border border-[#F5F7FF]/50 rounded-xs space-y-3">
-                <h4 class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">fact_check</span>
-                  <span>STATUTORY AUDIT VERIFICATION</span>
+              <div class="p-4 sm:p-5 bg-[#0A0A0C] border border-[#A5B4FC]/40 rounded-xs space-y-3">
+                <h4 class="font-mono text-xs text-[#A5B4FC] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">fact_check</span>
+                  <span>Audit Check</span>
                 </h4>
-                <ul class="space-y-2 text-[#F5F7FF]">
+                <ul class="space-y-2.5 text-[#D1D7E8]">
                   <li v-for="(chk, cIdx) in currentComplianceStage.auditChecklist" :key="cIdx" class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-mono font-bold shrink-0 text-xs mt-0.5">[?]</span>
-                    <span class="text-[#F5F7FF] leading-relaxed font-sans font-medium">{{ chk }}</span>
+                    <span class="text-[#A5B4FC] font-mono font-bold shrink-0 text-xs mt-0.5">[✓]</span>
+                    <span class="leading-relaxed font-sans">{{ chk }}</span>
                   </li>
                 </ul>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -1428,7 +1467,7 @@ onBeforeUnmount(() => {
               v-model="searchTemplateQuery"
               type="text"
               placeholder="Search templates by title, section (e.g. §8, §9, §11, §16), sector, or clause..."
-              class="w-full pl-9 pr-10 py-2 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
+              class="industrial-input !pl-9 !pr-10 !py-2 placeholder:text-[#8992AA]"
             />
             <button
               v-if="searchTemplateQuery"
@@ -1602,49 +1641,49 @@ onBeforeUnmount(() => {
             <button
               @click="activeBreachType = 'CONFIDENTIALITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'CONFIDENTIALITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              :class="activeBreachType === 'CONFIDENTIALITY' ? 'bg-[#17171B] border-[#FB7185] border-l-4 text-[#F5F7FF] shadow-lg' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white hover:border-[#FB7185]/50'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>1. Confidentiality Leak</span>
-                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">lock_open_right</span>
+                <span class="material-symbols-outlined text-sm text-[#FB7185]">lock_open_right</span>
               </div>
-              <div class="text-[9px] opacity-80 mt-1">Unauthorized Exposure</div>
+              <div class="text-[9px] text-[#8992AA] mt-1">Unauthorized Exposure</div>
             </button>
 
             <button
               @click="activeBreachType = 'INTEGRITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'INTEGRITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              :class="activeBreachType === 'INTEGRITY' ? 'bg-[#17171B] border-[#E5B869] border-l-4 text-[#F5F7FF] shadow-lg' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white hover:border-[#E5B869]/50'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>2. Integrity Tampering</span>
-                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">edit_off</span>
+                <span class="material-symbols-outlined text-sm text-[#E5B869]">edit_off</span>
               </div>
-              <div class="text-[9px] opacity-80 mt-1">Falsified Data</div>
+              <div class="text-[9px] text-[#8992AA] mt-1">Falsified Data</div>
             </button>
 
             <button
               @click="activeBreachType = 'AVAILABILITY'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'AVAILABILITY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              :class="activeBreachType === 'AVAILABILITY' ? 'bg-[#17171B] border-[#38BDF8] border-l-4 text-[#F5F7FF] shadow-lg' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white hover:border-[#38BDF8]/50'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>3. Availability Lock</span>
-                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">phonelink_erase</span>
+                <span class="material-symbols-outlined text-sm text-[#38BDF8]">phonelink_erase</span>
               </div>
-              <div class="text-[9px] opacity-80 mt-1">Ransomware Lockout</div>
+              <div class="text-[9px] text-[#8992AA] mt-1">Ransomware Lockout</div>
             </button>
 
             <button
               @click="activeBreachType = 'VIDEO'"
               class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all min-h-[64px] rounded-xs flex flex-col justify-between"
-              :class="activeBreachType === 'VIDEO' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              :class="activeBreachType === 'VIDEO' ? 'bg-[#17171B] border-[#A5B4FC] border-l-4 text-[#F5F7FF] shadow-lg' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white hover:border-[#A5B4FC]/50'"
             >
               <div class="font-bold uppercase text-[11px] flex items-center justify-between">
                 <span>4. Video / Tracking Leak</span>
-                <span class="material-symbols-outlined text-sm text-[#F5F7FF]">videocam_off</span>
+                <span class="material-symbols-outlined text-sm text-[#A5B4FC]">videocam_off</span>
               </div>
-              <div class="text-[9px] opacity-80 mt-1">Surveillance Exfiltration</div>
+              <div class="text-[9px] text-[#8992AA] mt-1">Surveillance Exfiltration</div>
             </button>
           </div>
 
@@ -1771,40 +1810,40 @@ onBeforeUnmount(() => {
 
           <!-- Visual Timeline Progress Bar -->
           <div class="p-3 bg-[#0A0A0C] border border-[#26262C] rounded-xs">
-            <div class="flex items-center justify-between font-mono text-[10px] text-[#F5F7FF] mb-2 px-1">
-              <span class="text-[#F5F7FF] font-bold">T+00h: DISCOVERY</span>
+            <div class="flex items-center justify-between font-mono text-[10px] text-[#8992AA] mb-2 px-1">
+              <span class="text-[#FB7185] font-bold">T+00h: DISCOVERY</span>
               <span>T+06h: CONTAIN</span>
-              <span class="text-[#F5F7FF] font-bold">T+24h: DUAL NOTICE</span>
+              <span class="text-[#E5B869] font-bold">T+24h: DUAL NOTICE</span>
               <span>T+48h: ADVISORY</span>
-              <span class="text-[#F5F7FF] font-bold">T+72h+: DOSSIER</span>
+              <span class="text-[#2DD4BF] font-bold">T+72h+: DOSSIER</span>
             </div>
             <div class="relative w-full h-2 bg-[#17171B] rounded-full overflow-hidden">
               <div
-                class="absolute left-0 top-0 h-full bg-gradient-to-r from-[#F5F7FF] via-[#F5F7FF] to-[#F5F7FF] transition-all duration-300 rounded-full"
+                class="absolute left-0 top-0 h-full bg-gradient-to-r from-[#FB7185] via-[#38BDF8] to-[#2DD4BF] transition-all duration-300 rounded-full"
                 :style="{ width: `${((activeBreachWindowIndex + 1) / currentBreachPlan.length) * 100}%` }"
               ></div>
             </div>
           </div>
 
           <!-- Timeline Scrubber Bar -->
-          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-2 font-mono text-xs pb-1 sm:pb-0">
+          <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-2 pb-1 sm:pb-0">
             <button
               v-for="(phase, pIdx) in currentBreachPlan"
               :key="phase.phaseId"
               @click="activeBreachWindowIndex = pIdx"
-              class="p-2.5 sm:p-3 border text-left cursor-pointer transition-all flex flex-col justify-between gap-1.5 min-h-[76px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink"
-              :class="activeBreachWindowIndex === pIdx ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] font-bold shadow-lg ring-1 ring-white/20' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF]'"
+              class="sv-tab flex-col items-stretch justify-between gap-1.5 min-h-[76px] rounded-xs shrink-0 min-w-[130px] sm:min-w-0 sm:shrink text-left normal-case tracking-normal"
+              :data-active="activeBreachWindowIndex === pIdx"
             >
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold">{{ phase.timeRange.split(' ')[0] }}</span>
+              <div class="flex items-center justify-between w-full font-mono">
+                <span class="text-[11px] font-bold" :class="activeBreachWindowIndex === pIdx ? 'text-accent' : 'text-ink'">{{ phase.timeRange.split(' ')[0] }}</span>
                 <span
-                  class="text-[8px] px-1.5 py-0.5 rounded font-mono font-bold"
-                  :class="phase.priorityLevel === 'IMMEDIATE' ? 'bg-[#F5F7FF] text-[#101012]' : phase.priorityLevel === 'CRITICAL' ? 'bg-[#F5F7FF]/80 text-white' : phase.priorityLevel === 'MANDATORY' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#F5F7FF] text-[#101012]'"
+                  class="sv-badge text-[8px] px-1.5 py-0.5"
+                  :class="phase.priorityLevel === 'IMMEDIATE' ? 'sv-badge-rose' : phase.priorityLevel === 'CRITICAL' ? 'sv-badge-amber' : phase.priorityLevel === 'MANDATORY' ? 'sv-badge-cyan' : 'sv-badge-teal'"
                 >
                   {{ phase.priorityLevel }}
                 </span>
               </div>
-              <span class="truncate text-[10px] font-bold text-white">{{ phase.phaseTitle }}</span>
+              <span class="truncate text-[10px] font-bold w-full" :class="activeBreachWindowIndex === pIdx ? 'text-ink' : 'text-ink-muted'">{{ phase.phaseTitle }}</span>
             </button>
           </div>
 
@@ -1949,75 +1988,75 @@ onBeforeUnmount(() => {
       <!-- TAB 3: PENALTIES & THE SCHEDULE                                -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <div v-if="activeTab === 'PENALTIES'" class="space-y-6 sm:space-y-8">
-        <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border-[#26262C] space-y-5 sm:space-y-6">
+        <div class="industrial-card p-5 sm:p-7 md:p-8 bg-[#101012] border-[#26262C] space-y-6">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#26262C]">
             <div>
-              <div class="font-mono text-xs text-[#F5F7FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <div class="font-mono text-xs text-[#FB7185] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">monetization_on</span>
-                <span>// THE SCHEDULE [SECTION 33(1)] · {{ currentSectorMeta.id }} PERSPECTIVE</span>
+                <span>The Schedule [Section 33(1)] · {{ currentSectorMeta.id }}</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-black uppercase text-white mt-1">
+              <h2 class="text-xl sm:text-2xl font-black uppercase text-white mt-1">
                 STATUTORY PENALTIES & FINANCIAL REPERCUSSIONS
               </h2>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-white font-bold uppercase">
+            <span class="text-xs font-mono px-3 py-1 bg-[#FB7185]/15 border border-[#FB7185]/50 text-[#FB7185] font-bold uppercase shrink-0">
               MAX: ₹250 CRORE PER BREACH
             </span>
           </div>
 
-          <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed">
-            All monetary penalties are determined based on the nature, gravity, duration, repetitive character, and mitigation efforts taken by the entity (§33(2)). All realised sums are credited directly to the <span class="text-white font-bold">Consolidated Fund of India (§34)</span>.
+          <p class="text-sm sm:text-base text-[#D1D7E8] leading-relaxed max-w-3xl">
+            Fines depend on how serious the breach is, how long it lasted, and whether it happened repeatedly (§33(2)). All penalties go to the <span class="text-white font-semibold">Consolidated Fund of India (§34)</span>.
           </p>
 
           <!-- Penalties Table Cards with Current Sector Scenario -->
-          <div class="space-y-3 sm:space-y-4">
+          <div class="space-y-4">
             <div
               v-for="penalty in DPDPA_PENALTIES"
               :key="penalty.slNo"
-              class="industrial-card p-3.5 sm:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#F5F7FF] transition-all space-y-3"
+              class="industrial-card p-4 sm:p-5 bg-[#0A0A0C] border-[#26262C] hover:border-[#FB7185]/50 transition-all space-y-3"
             >
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#26262C]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#26262C]">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-xs text-[#F5F7FF] font-bold">ITEM #0{{ penalty.slNo }}</span>
-                  <span class="text-xs font-mono text-[#F5F7FF]">· {{ penalty.sectionRef }}</span>
+                  <span class="font-mono text-xs text-[#FB7185] font-bold">ITEM #0{{ penalty.slNo }}</span>
+                  <span class="text-xs font-mono text-[#8992AA]">· {{ penalty.sectionRef }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-[#F5F7FF]/20 text-[#F5F7FF] border border-[#F5F7FF]">
+                  <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase border" :class="getPenaltyColor(penalty.severityLevel)">
                     {{ penalty.severityLevel }}
                   </span>
-                  <span class="font-mono text-sm md:text-base font-black text-[#F5F7FF] bg-[#0A0A0C] px-3.5 py-1 border border-[#F5F7FF]/60 rounded-xs shadow-sm">
+                  <span class="font-mono text-sm sm:text-base font-black text-[#FB7185] bg-[#0A0A0C] px-3.5 py-1 border border-[#FB7185]/40 rounded-xs shadow-sm">
                     {{ penalty.maxPenalty }}
                   </span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div class="space-y-1">
-                  <span class="font-mono text-[10px] text-[#F5F7FF] uppercase tracking-wider block">Statutory Violation Description:</span>
+                  <span class="font-mono text-xs text-[#8992AA] uppercase tracking-wider block">What Triggers This Fine:</span>
                   <p class="text-white font-medium leading-relaxed">{{ penalty.breachDescription }}</p>
                 </div>
-                <div class="p-3 bg-[#101012] border border-[#26262C] space-y-1">
-                  <span class="font-mono text-[10px] text-[#F5F7FF] uppercase tracking-wider block">{{ currentSectorMeta.label }} Real-World Scenario:</span>
-                  <p class="text-[#F5F7FF] leading-relaxed">{{ penalty.sectorScenarios[selectedSector] }}</p>
+                <div class="p-3.5 bg-[#101012] border border-[#26262C] space-y-1">
+                  <span class="font-mono text-xs uppercase tracking-wider block" :style="{ color: currentSectorMeta.accentColor }">{{ currentSectorMeta.label }} Example:</span>
+                  <p class="text-[#D1D7E8] leading-relaxed">{{ penalty.sectorScenarios[selectedSector] }}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- The Nuclear Repercussion: Section 37 Blocking Order -->
-          <div class="industrial-card p-4.5 sm:p-6 bg-gradient-to-r from-[#17171B] via-[#0A0A0C] to-[#0A0A0C] border-2 border-[#F5F7FF] relative overflow-hidden space-y-3 shadow-xl rounded-xs">
-            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#F5F7FF]/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="industrial-card p-5 sm:p-6 bg-gradient-to-r from-[#17171B] via-[#0A0A0C] to-[#0A0A0C] border-2 border-[#FB7185]/60 relative overflow-hidden space-y-3 shadow-xl rounded-xs">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#FB7185]/10 rounded-full blur-2xl pointer-events-none"></div>
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-2.5 text-white">
-                <span class="material-symbols-outlined text-2xl text-[#F5F7FF] animate-pulse">block</span>
-                <h3 class="text-base md:text-lg font-black uppercase tracking-tight">THE NUCLEAR REPERCUSSION: SECTION 37 PLATFORM BLOCKING</h3>
+                <span class="material-symbols-outlined text-2xl text-[#FB7185] animate-pulse">block</span>
+                <h3 class="text-base sm:text-lg font-black uppercase tracking-tight">REPEAT OFFENDERS: SECTION 37 WEBSITE/APP BLOCKING</h3>
               </div>
-              <span class="px-2.5 py-1 bg-[#F5F7FF] text-[#101012] font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs">
-                FULL DIGITAL BLACKOUT REMEDY
+              <span class="px-2.5 py-1 bg-[#FB7185]/20 border border-[#FB7185]/50 text-[#FB7185] font-mono text-xs font-bold uppercase tracking-wider rounded-xs">
+                PUBLIC ACCESS BLOCK
               </span>
             </div>
-            <p class="text-xs md:text-sm text-[#F5F7FF] leading-relaxed">
-              If an entity incurs monetary penalties under the Act in <span class="text-white font-bold bg-[#F5F7FF]/30 px-1.5 py-0.5 border border-[#F5F7FF]/40">two or more instances</span> and continues habitual non-compliance, the Central Government—upon reference from the Board—can order telecom and internet intermediaries to <span class="text-white font-bold underline decoration-[#F5F7FF] decoration-2">block public access</span> to the entity’s website, digital portal, or mobile app across India.
+            <p class="text-sm sm:text-base text-[#D1D7E8] leading-relaxed max-w-4xl">
+              If an organization is fined <span class="text-white font-bold">two or more times</span> and keeps breaking the law, the Central Government can order internet providers to <span class="text-white font-bold underline decoration-[#FB7185] decoration-2">block public access</span> to its website, portal, or mobile app across India.
             </p>
           </div>
         </div>
@@ -2080,7 +2119,7 @@ onBeforeUnmount(() => {
                   v-model="searchQuery"
                   type="text"
                   placeholder="Search by section number, keyword (e.g. consent, children, CCTV, penalty, hotel, employment)..."
-                  class="w-full pl-9 pr-20 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
+                  class="industrial-input !pl-9 !pr-20 !py-2.5 placeholder:text-[#8992AA]"
                 />
                 <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                   <button
@@ -2284,7 +2323,7 @@ onBeforeUnmount(() => {
                   v-model="searchRuleQuery"
                   type="text"
                   placeholder="Search across 23 DPDP Rules 2025 (e.g. notice, consent manager, security, breach, children, audit, digital office)..."
-                  class="w-full pl-9 pr-12 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
+                  class="industrial-input !pl-9 !pr-12 !py-2.5 placeholder:text-[#8992AA]"
                 />
                 <button
                   v-if="searchRuleQuery"
@@ -2390,7 +2429,7 @@ onBeforeUnmount(() => {
                   v-model="searchFaqQuery"
                   type="text"
                   placeholder="Search across 36 authoritative legal and compliance FAQs (e.g. consent, breach, penalty, child, DPO, auditor)..."
-                  class="w-full pl-9 pr-12 py-2.5 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
+                  class="industrial-input !pl-9 !pr-12 !py-2.5 placeholder:text-[#8992AA]"
                 />
                 <button
                   v-if="searchFaqQuery"
@@ -2529,7 +2568,7 @@ onBeforeUnmount(() => {
                 v-model="searchTemplateQuery"
                 type="text"
                 placeholder="Search templates by title, section (e.g. §8, §9, §11, §16), sector, or clause..."
-                class="w-full pl-9 pr-10 py-2 bg-[#0A0A0C] border border-[#34343C] text-white text-xs font-mono placeholder:text-[#F5F7FF] focus:outline-none focus:border-[#F5F7FF] rounded-xs"
+                class="industrial-input !pl-9 !pr-10 !py-2 placeholder:text-[#8992AA]"
               />
               <button
                 v-if="searchTemplateQuery"

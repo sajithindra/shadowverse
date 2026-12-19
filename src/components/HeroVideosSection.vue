@@ -6,7 +6,7 @@ const heroVideos = [
 </script>
 
 <template>
-  <section id="live-feeds" class="py-12 md:py-16 px-4 sm:px-6 lg:px-10 border-b border-[#26262C] bg-[#0A0A0C] relative">
+  <section id="live-feeds" class="py-12 md:py-16 px-4 sm:px-6 lg:px-10 border-b border-border-subtle bg-canvas relative">
     <div class="w-full">
       <div class="industrial-card p-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -18,7 +18,7 @@ const heroVideos = [
             loop
             muted
             playsinline
-            class="w-full aspect-video object-cover bg-[#0A0A0C] border border-[#26262C] block"
+            class="w-full aspect-video object-cover bg-canvas border border-border-subtle block"
           />
         </div>
       </div>

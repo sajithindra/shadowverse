@@ -1,5 +1,5 @@
 /**
- * Shared status badge style generator for lead statuses and security audits.
+ * Shared status badge style generator inheriting central .sv-badge classes.
  */
 
 export interface StatusStyle {
@@ -14,51 +14,51 @@ export function getLeadStatusStyle(status: string): StatusStyle {
     case 'QUALIFIED':
       return {
         label: 'QUALIFIED',
-        bgClass: 'bg-[#F5F7FF]/20',
-        textClass: 'text-[#F5F7FF]',
-        borderClass: 'border-[#F5F7FF]/40',
+        bgClass: 'sv-badge sv-badge-blue',
+        textClass: '',
+        borderClass: '',
       }
     case 'PROPOSAL_SENT':
       return {
         label: 'PROPOSAL SENT',
-        bgClass: 'bg-[#F5F7FF]/20',
-        textClass: 'text-[#F5F7FF]',
-        borderClass: 'border-[#F5F7FF]/40',
+        bgClass: 'sv-badge sv-badge-indigo',
+        textClass: '',
+        borderClass: '',
       }
     case 'DEPLOYED':
       return {
         label: 'DEPLOYED',
-        bgClass: 'bg-[#F5F7FF]/30',
-        textClass: 'text-white',
-        borderClass: 'border-[#F5F7FF]',
+        bgClass: 'sv-badge sv-badge-teal',
+        textClass: '',
+        borderClass: '',
       }
     case 'NEW':
       return {
         label: 'NEW INQUIRY',
-        bgClass: 'bg-[#26262C]',
-        textClass: 'text-[#D4D4DC]',
-        borderClass: 'border-[#A1A1AA]/40',
+        bgClass: 'sv-badge sv-badge-cyan',
+        textClass: '',
+        borderClass: '',
       }
     case 'CONTACTED':
       return {
         label: 'CONTACTED',
-        bgClass: 'bg-amber-500/20',
-        textClass: 'text-amber-400',
-        borderClass: 'border-amber-500/40',
+        bgClass: 'sv-badge sv-badge-amber',
+        textClass: '',
+        borderClass: '',
       }
     case 'REJECTED':
       return {
         label: 'REJECTED',
-        bgClass: 'bg-[#F5F7FF]/20',
-        textClass: 'text-[#F5F7FF]',
-        borderClass: 'border-[#F5F7FF]/40',
+        bgClass: 'sv-badge sv-badge-rose',
+        textClass: '',
+        borderClass: '',
       }
     default:
       return {
         label: status,
-        bgClass: 'bg-[#26262C]',
-        textClass: 'text-[#D4D4DC]',
-        borderClass: 'border-[#26262C]',
+        bgClass: 'sv-badge sv-badge-neutral',
+        textClass: '',
+        borderClass: '',
       }
   }
 }

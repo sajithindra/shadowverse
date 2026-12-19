@@ -1,147 +1,150 @@
 <script setup lang="ts">
-interface ProductPrice {
-  name: string
-  oneTime: string
-  recurring: string
-  details: string
+import { SHADOWWATCH_PRICING_ROWS } from '../data/shadowwatchPricing'
+
+const pricingComparisonRows = SHADOWWATCH_PRICING_ROWS
+
+function cellTone(val: string, isRecommendedCol = false) {
+  if (val.startsWith('✓') || val === 'FREE LIFETIME') {
+    return isRecommendedCol ? 'text-accent-teal font-bold' : 'text-accent-teal'
+  }
+  if (val.startsWith('✗')) return 'text-ink-muted'
+  if (val.startsWith('Excluded') || val.startsWith('Separate Product')) return 'text-ink-muted italic'
+  if (val === 'ShadowWatch Only') return 'text-accent font-bold'
+  if (val === 'ShadowVerse + ShadowWatch') return isRecommendedCol ? 'text-accent-teal font-bold' : 'text-accent-teal font-bold'
+  return isRecommendedCol ? 'text-ink font-bold' : 'text-ink'
 }
 
-const individualProducts: ProductPrice[] = [
-  {
-    name: 'ShadowWatch Essential',
-    oneTime: '₹1,00,000',
-    recurring: '₹0 / yr',
-    details: 'Includes ShadowVerse setup, unlimited camera integration per server, and free remote management.',
-  },
-  {
-    name: 'ShadowWatch Sovereign Compliance',
-    oneTime: '₹5,00,000',
-    recurring: '₹0 / yr',
-    details: 'Includes ShadowVerse setup, Face Login, Logic Lock, audit trails & unlimited cameras per server.',
-  },
-  {
-    name: 'ShadowWatch Connected Access',
-    oneTime: '₹10,00,000',
-    recurring: '₹0* / yr',
-    details: 'Includes ShadowVerse setup + Biometrics, Door Locks & 1 Edge Server (*₹4L/srv if managed).',
-  },
-  {
-    name: 'ShadowWatch Full Facility BMS',
-    oneTime: '₹15,00,000',
-    recurring: '₹0* / yr',
-    details: 'Includes ShadowVerse setup + unlimited servers, PowerFence, Fire Alarms & BMS.',
-  },
-  {
-    name: 'ShadowVerse (On-Premise Infrastructure)',
-    oneTime: 'Included with ShadowWatch',
-    recurring: '₹4,00,000 / srv / yr (managed)',
-    details: 'Unlimited camera integration per server, free remote management, ₹7,000 per on-premise visit.',
-  },
+const baselineIncludes = [
+  'ShadowWatch is a 100% one-time perpetual fee — no renewals, no AMC, and no further software payments',
+  'Plan 1 (₹1,00,000) includes ShadowWatch Only; Plans 2, 3, and 4 include ShadowVerse + ShadowWatch',
+  'ShadowVision AI is a separate product priced at ₹4,00,000 per server',
+  'Unlimited cameras per server — zero per-camera connection tax',
+  '₹0 remote management, health monitoring & software updates for life',
+  '₹7,000 flat service charge only when an optional in-person engineering visit is requested',
 ]
 </script>
 
 <template>
-  <section id="pricing" class="py-16 md:py-24 px-4 sm:px-6 lg:px-10 border-b border-[#26262C] bg-[#101012] relative">
-    <div class="w-full space-y-12">
-
-      <!-- Section Header -->
-      <div class="max-w-4xl space-y-2.5">
-        <div class="section-tag">TRANSPARENT ON-PREMISE PRICING · FREE REMOTE SERVICE · ₹7,000 / ON-PREM VISIT</div>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-[#F5F7FF] leading-[1.1]">
-          FREE REMOTE SERVICE · ₹7,000 PER ON-PREMISE VISIT
+  <section id="pricing" class="sv-section-alt">
+    <div class="w-full space-y-10">
+      <!-- Header: Stated Once -->
+      <div class="max-w-3xl space-y-2.5">
+        <div class="section-tag">ON-PREMISE PRICING</div>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-ink leading-[1.1]">
+          OWN YOUR SOFTWARE. ZERO CLOUD TAX.
         </h2>
-        <p class="text-sm sm:text-base text-[#F5F7FF] leading-relaxed">
-          Own your on-premise software outright with predictable annual infrastructure &amp; AI options — saving 95%+ over public cloud AI streaming. Remote service is free; on-premise visits are ₹7,000 per visit.
+        <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+          Predictable one-time licensing deployed on your own hardware — saving 95%+ over public cloud video AI.
         </p>
       </div>
 
-      <!-- Included Benefits Strip -->
-      <div class="fluid-grid-sm font-mono">
-        <div class="industrial-card p-4 bg-[#0A0A0C] space-y-1">
-          <div class="flex items-center gap-2 text-xs font-black uppercase text-[#F5F7FF]">
-            <span class="material-symbols-outlined text-base">videocam</span>
-            <span>UNLIMITED CAMERAS / SERVER</span>
-          </div>
-          <p class="text-xs font-sans text-[#F5F7FF]">Connect unlimited cameras per server with zero per-camera connection tax.</p>
-        </div>
-
-        <div class="industrial-card p-4 bg-[#0A0A0C] space-y-1">
-          <div class="flex items-center gap-2 text-xs font-black uppercase text-[#F5F7FF]">
-            <span class="material-symbols-outlined text-base">cloud_done</span>
-            <span>FREE REMOTE MANAGEMENT</span>
-          </div>
-          <p class="text-xs font-sans text-[#F5F7FF]">Remote monitoring, updates &amp; health checks are included at ₹0.</p>
-        </div>
-
-        <div class="industrial-card p-4 bg-[#0A0A0C] space-y-1">
-          <div class="flex items-center gap-2 text-xs font-black uppercase text-[#F5F7FF]">
-            <span class="material-symbols-outlined text-base">engineering</span>
-            <span>₹7,000 / ON-PREM VISIT</span>
-          </div>
-          <p class="text-xs font-sans text-[#F5F7FF]">Pay only when an on-site engineering visit is requested.</p>
-        </div>
-
-        <div class="industrial-card p-4 bg-[#0A0A0C] space-y-1">
-          <div class="flex items-center gap-2 text-xs font-black uppercase text-[#F5F7FF]">
-            <span class="material-symbols-outlined text-base">dns</span>
-            <span>SHADOWVERSE SETUP INCLUDED</span>
-          </div>
-          <p class="text-xs font-sans text-[#F5F7FF]">ShadowWatch pricing covers your on-premise ShadowVerse installation.</p>
-        </div>
-      </div>
-
-      <!-- 2.1 Individual Product Prices -->
-      <div class="space-y-4">
-        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#F5F7FF] flex items-center gap-2">
+      <!-- ShadowWatch Four-Tier Plan Comparison Matrix -->
+      <div class="space-y-3">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2">
           <span class="material-symbols-outlined text-base">receipt_long</span>
-          <span>INDIVIDUAL PRODUCT PRICES</span>
+          <span>SHADOWWATCH FOUR-TIER PLAN COMPARISON MATRIX</span>
         </div>
 
-        <div class="industrial-card bg-[#0A0A0C] p-0">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse font-mono text-xs min-w-[680px]">
+        <div class="industrial-card p-0">
+          <div class="sv-table-wrap border-0">
+            <table class="sv-table min-w-[780px]">
               <thead>
-                <tr class="bg-[#101012] border-b border-[#26262C] text-[#F5F7FF] font-bold uppercase tracking-wider">
-                  <th class="p-4">PRODUCT</th>
-                  <th class="p-4">ONE-TIME FEE</th>
-                  <th class="p-4">ANNUAL / MONTHLY FEE</th>
-                  <th class="p-4">WHAT YOU GET</th>
+                <tr class="align-top">
+                  <th class="w-[26%]">PLATFORM CAPABILITY / FEATURE</th>
+                  <th class="text-center">
+                    <div>PLAN 1 · ESSENTIAL</div>
+                    <div class="text-[10px] text-ink-muted mt-0.5">SHADOWWATCH ONLY</div>
+                    <div class="text-accent font-black mt-0.5">(₹1,00,000)</div>
+                  </th>
+                  <th class="text-center bg-accent-teal/10 border-x border-accent-teal/30">
+                    <div class="text-accent-teal">PLAN 2 ★ RECOMMENDED</div>
+                    <div class="mt-0.5">SOVEREIGN COMPLIANCE</div>
+                    <div class="text-[10px] text-accent-teal mt-0.5">SHADOWVERSE + SHADOWWATCH</div>
+                    <div class="text-accent-teal font-black mt-0.5">(₹5,00,000)</div>
+                  </th>
+                  <th class="text-center">
+                    <div>PLAN 3 · CONNECTED ACCESS</div>
+                    <div class="text-[10px] text-accent-teal mt-0.5">SHADOWVERSE + SHADOWWATCH</div>
+                    <div class="text-accent font-black mt-0.5">(₹10,00,000)</div>
+                  </th>
+                  <th class="text-center">
+                    <div>PLAN 4 · FULL FACILITY BMS</div>
+                    <div class="text-[10px] text-accent-teal mt-0.5">SHADOWVERSE + SHADOWWATCH</div>
+                    <div class="text-accent font-black mt-0.5">(₹15,00,000)</div>
+                  </th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#26262C]">
+              <tbody>
                 <tr
-                  v-for="item in individualProducts"
-                  :key="item.name"
-                  class="hover:bg-[#17171B] transition-colors"
+                  v-for="row in pricingComparisonRows"
+                  :key="row.feature"
+                  :class="row.highlightRow ? 'bg-accent/5' : ''"
                 >
-                  <td class="p-4 font-bold text-[#F5F7FF]">{{ item.name }}</td>
-                  <td class="p-4 font-black text-[#F5F7FF] whitespace-nowrap">{{ item.oneTime }}</td>
-                  <td class="p-4 font-bold text-[#F5F7FF] whitespace-nowrap">{{ item.recurring }}</td>
-                  <td class="p-4 font-sans text-xs sm:text-sm text-[#F5F7FF]">{{ item.details }}</td>
+                  <td class="align-top">
+                    <div class="font-bold text-ink">{{ row.feature }}</div>
+                    <div v-if="row.sublabel" class="font-sans text-xs text-ink-muted mt-0.5">
+                      {{ row.sublabel }}
+                    </div>
+                  </td>
+                  <td class="text-center align-middle" :class="cellTone(row.plan1)">
+                    {{ row.plan1 }}
+                  </td>
+                  <td
+                    class="text-center align-middle bg-accent-teal/5 border-x border-accent-teal/20"
+                    :class="cellTone(row.plan2, true)"
+                  >
+                    {{ row.plan2 }}
+                  </td>
+                  <td class="text-center align-middle" :class="cellTone(row.plan3)">
+                    {{ row.plan3 }}
+                  </td>
+                  <td class="text-center align-middle" :class="cellTone(row.plan4)">
+                    {{ row.plan4 }}
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+
+        <p class="text-xs text-ink-muted font-sans">
+          * ShadowWatch is a 100% one-time perpetual software fee in INR (excl. 18% GST) — no further software payments required. Hardware is client-owned.
+        </p>
       </div>
 
-      <!-- 5-Year Client Cost Comparison -->
-      <div class="industrial-card bg-[#0A0A0C] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#F5F7FF] flex items-center gap-2">
-            <span class="material-symbols-outlined text-base">savings</span>
-            <span>5-YEAR COST FOR 200 CAMERAS</span>
+      <!-- Consolidated Support Terms + 5-Year TCO (No Duplication) -->
+      <div class="fluid-grid items-stretch">
+        <div class="industrial-card bg-canvas p-5 sm:p-6 space-y-3">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2">
+            <span class="material-symbols-outlined text-base">verified</span>
+            <span>INCLUDED BASELINE &amp; SUPPORT TERMS</span>
           </div>
-          <p class="text-xs sm:text-sm text-[#F5F7FF] leading-relaxed">
-            Public Cloud AI (AWS/GCP streaming + storage + fiber) costs <strong>₹47.91 Crore</strong> over 5 years and risks ₹250 Cr DPDP fines. Shadowverse (including client-owned servers) costs just <strong>₹1.58–₹2.14 Crore</strong>.
-          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-ink-muted font-sans">
+            <li v-for="point in baselineIncludes" :key="point" class="flex items-start gap-2">
+              <span class="text-accent-teal font-mono font-bold shrink-0">✓</span>
+              <span>{{ point }}</span>
+            </li>
+          </ul>
         </div>
-        <div class="shrink-0 font-mono text-left md:text-right border-t md:border-t-0 md:border-l border-[#26262C] pt-3 md:pt-0 md:pl-6">
-          <div class="text-lg sm:text-2xl font-black text-[#F5F7FF]">SAVE ₹45.8–₹46.3 CR</div>
-          <div class="text-xs font-bold text-[#F5F7FF] uppercase">95%+ LOWER 5-YEAR TCO</div>
+
+        <div class="industrial-card bg-canvas p-5 sm:p-6 border-l-4 border-l-accent-teal flex flex-col justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-accent-teal flex items-center gap-2">
+              <span class="material-symbols-outlined text-base">savings</span>
+              <span>5-YEAR TCO FOR 200 CAMERAS</span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Public Cloud AI (AWS/GCP streaming, storage &amp; fiber) costs
+              <strong class="text-accent-rose">₹47.91 Crore</strong> over 5 years. Shadowverse on client-owned servers costs
+              <strong class="text-accent-teal">₹1.58–₹2.14 Crore</strong>.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border-subtle flex items-baseline justify-between font-mono">
+            <span class="text-lg sm:text-xl font-black text-accent-teal">SAVE ₹45.8–₹46.3 CR</span>
+            <span class="sv-badge sv-badge-teal">95%+ LOWER TCO</span>
+          </div>
         </div>
       </div>
-
     </div>
   </section>
 </template>

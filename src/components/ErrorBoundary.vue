@@ -22,18 +22,18 @@ function retry() {
 </script>
 
 <template>
-  <div v-if="hasError" class="p-6 my-6 bg-[#0A0A0C] border-2 border-[#F5F7FF] industrial-card space-y-4 max-w-2xl mx-auto font-mono">
-    <div class="flex items-center gap-2 pb-3 border-b border-[#F5F7FF]">
-      <span class="w-3 h-3 rounded-full bg-[#F5F7FF] animate-ping"></span>
-      <span class="text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">// SYSTEM EXCEPTION CAUGHT</span>
+  <div v-if="hasError" class="p-6 my-6 bg-canvas border-2 border-accent-rose industrial-card space-y-4 max-w-2xl mx-auto font-mono">
+    <div class="flex items-center gap-2 pb-3 border-b border-accent-rose/40">
+      <span class="w-3 h-3 rounded-full bg-accent-rose animate-ping"></span>
+      <span class="text-xs text-accent-rose font-bold tracking-widest uppercase">// SYSTEM EXCEPTION CAUGHT</span>
     </div>
 
     <div class="space-y-2">
       <h3 class="text-base font-black text-white uppercase">RECOVERABLE APPLICATION ERROR</h3>
-      <p class="text-xs text-[#F5F7FF] leading-relaxed">
+      <p class="text-xs text-ink-muted leading-relaxed">
         {{ errorMessage || 'A runtime component rendering error occurred.' }}
       </p>
-      <div class="p-2.5 bg-[#101012] border border-[#26262C] text-[10px] text-[#F5F7FF]">
+      <div class="sv-subcard text-[10px] text-ink-dim">
         CONTEXT: {{ errorDetails }}
       </div>
     </div>

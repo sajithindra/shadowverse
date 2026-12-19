@@ -57,6 +57,7 @@ describe('authStore customer & org user types', () => {
     expect(store.isAuthenticated).toBe(true)
     expect(store.userType).toBe('CUSTOMER')
     expect(store.isFounderOrCoFounder).toBe(false)
+    expect(store.userProfile?.phone).toBe('+91 9876543210')
   })
 
   it('restores a CUSTOMER session from storage regardless of email domain', async () => {
@@ -129,5 +130,38 @@ describe('authStore customer & org user types', () => {
     expect(store.isAuthenticated).toBe(true)
     expect(store.userType).toBe('FOUNDER')
     expect(store.isFounderOrCoFounder).toBe(true)
+  })
+
+  it('recognizes FOUNDERS_OFFICE role with canManageLeads but not isFounderOrCoFounder', async () => {
+    localStorage.setItem(
+      'shadowverse_known_users',
+      JSON.stringify({
+        'uid-fo': {
+          uid: 'uid-fo',
+          email: 'marketing@shadowverse.in',
+          fullName: 'Founders Office',
+          phone: '+91 90000 00002',
+          userType: 'FOUNDERS_OFFICE',
+          isFirstTime: false,
+          authProvider: 'google.com',
+        },
+      })
+    )
+
+    const store = useAuthStore()
+    store.firebaseUser = { email: 'marketing@shadowverse.in', uid: 'uid-fo' } as any
+
+    await store.setGoogleUser({
+      uid: 'uid-fo',
+      email: 'marketing@shadowverse.in',
+      displayName: 'Founders Office',
+    })
+
+    expect(store.isAuthenticated).toBe(true)
+    expect(store.userType).toBe('FOUNDERS_OFFICE')
+    expect(store.isFoundersOffice).toBe(true)
+    expect(store.canManageLeads).toBe(true)
+    expect(store.isFounderOrCoFounder).toBe(false)
+    expect(store.isFounder).toBe(false)
   })
 })

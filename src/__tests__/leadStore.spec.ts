@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { mount, flushPromises } from '@vue/test-utils'
 import { useLeadStore, areProductsCompatible, getMissingProductDependencies } from '../stores/leadStore'
-import { normalizePhone } from '../utils/validators'
+import { normalizePhone, formatPhone } from '../utils/validators'
 import { buildGoogleMapsUrl } from '../utils/googleCalendar'
 import LeadModal from '../components/LeadModal.vue'
 
@@ -72,7 +72,7 @@ describe('leadStore & LeadModal', () => {
     expect(store.leads.length).toBe(1)
     expect(store.leads[0]?.company).toBe('Acme Security Pvt Ltd')
     expect(store.leads[0]?.name).toBe('Ravi Kumar')
-    expect(store.leads[0]?.phone).toBe('+91 98765 43210')
+    expect(store.leads[0]?.phone).toBe('+91 9876543210')
     expect(store.leads[0]?.email).toBe('')
     expect(store.leads[0]?.status).toBe('NEW')
 
@@ -129,10 +129,16 @@ describe('leadStore & LeadModal', () => {
     expect(getMissingProductDependencies(['ShadowWatch', 'ShadowHOps'])).toHaveLength(2)
   })
 
-  it('normalizes phone numbers consistently for customer work matching', () => {
+  it('normalizes and formats phone numbers consistently', () => {
     expect(normalizePhone('+91 98765 43210')).toBe('9876543210')
     expect(normalizePhone('98765-43210')).toBe('9876543210')
     expect(normalizePhone('9876543210')).toBe('9876543210')
+
+    expect(formatPhone('8714397204')).toBe('+91 8714397204')
+    expect(formatPhone('+91 8160261865')).toBe('+91 8160261865')
+    expect(formatPhone('+91 98765 43210')).toBe('+91 9876543210')
+    expect(formatPhone('09876543210')).toBe('+91 9876543210')
+    expect(formatPhone('+1 415 555 2671')).toBe('+14155552671')
   })
 
   it('records audit trail entries for CREATED, MODIFIED, and DELETED with actor and timestamp', async () => {
@@ -292,5 +298,66 @@ describe('leadStore & LeadModal', () => {
 
     expect(store.allUsers[0]?.userType).toBe('CO_FOUNDER')
     expect(store.auditLogs[0]?.details).toContain('CUSTOMER → CO_FOUNDER')
+  })
+
+  it('allows Founder to assign FOUNDERS_OFFICE userType and records an audit log', async () => {
+    const store = useLeadStore()
+    store.allUsers.push({
+      uid: 'u-2',
+      email: 'growth@shadowverse.in',
+      fullName: 'Growth Lead',
+      phone: '+91 90000 33333',
+      userType: 'CUSTOMER',
+    })
+
+    await store.updateUserType('u-2', 'FOUNDERS_OFFICE', {
+      email: 'sajith@shadowverse.in',
+      name: 'Sajithindra',
+      role: 'FOUNDER',
+    })
+
+    expect(store.allUsers[0]?.userType).toBe('FOUNDERS_OFFICE')
+    expect(store.auditLogs[0]?.details).toContain('CUSTOMER → FOUNDERS_OFFICE')
+  })
+
+  it('shows per-lead history inside LeadModal without an audit section', async () => {
+    const store = useLeadStore()
+    await store.addLead({
+      company: 'Alpha Corp',
+      name: 'Paul Rich',
+      phone: '8714397204',
+      email: 'paul@shadowverse.in',
+      domain: 'Security',
+      source: 'Console',
+      budget: '',
+      status: 'NEW',
+      intentScore: 80,
+      notes: '',
+      assignedAgent: 'Founder',
+    })
+    await store.addLead({
+      company: 'Beta Corp',
+      name: 'Chakola David',
+      phone: '+91 8160261865',
+      email: 'david@shadowverse.in',
+      domain: 'Security',
+      source: 'Console',
+      budget: '',
+      status: 'NEW',
+      intentScore: 80,
+      notes: '',
+      assignedAgent: 'Founder',
+    })
+
+    const paulLead = store.leads.find((l) => l.name === 'Paul Rich')!
+    const wrapper = mount(LeadModal, { props: { lead: paulLead } })
+    const historyBtn = wrapper.findAll('button').find((b) => b.text().includes('3. HISTORY'))
+    expect(historyBtn).toBeTruthy()
+    await historyBtn!.trigger('click')
+
+    expect(wrapper.text()).toContain('Alpha Corp')
+    expect(wrapper.text()).not.toContain('Beta Corp')
+    expect(wrapper.text().toUpperCase()).not.toContain('AUDIT TRAIL')
+    wrapper.unmount()
   })
 })

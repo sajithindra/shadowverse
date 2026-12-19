@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { THEME } from '../utils/theme'
+
 const useCases = [
   {
     code: 'USE CASE // 01',
     icon: 'security',
+    accent: THEME.cyan,
     title: 'ENTERPRISE COMPLIANCE',
     badge: 'DPDP · ISO 27001 · SOC 2',
     summary:
@@ -19,6 +22,7 @@ const useCases = [
   {
     code: 'USE CASE // 02',
     icon: 'local_hospital',
+    accent: THEME.teal,
     title: 'HOSPITAL ACCREDITATION',
     badge: 'NABH · JCI · NABL · PCB',
     summary:
@@ -36,15 +40,15 @@ const useCases = [
 </script>
 
 <template>
-  <section id="use-cases" class="py-16 md:py-24 px-4 sm:px-6 lg:px-10 border-b border-[#26262C] bg-[#101012] relative">
+  <section id="use-cases" class="sv-section-alt">
     <div class="w-full space-y-10 md:space-y-12">
       <!-- Section Header -->
       <div class="max-w-3xl space-y-2.5">
         <div class="section-tag">USE CASES</div>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-[#F5F7FF] leading-[1.1]">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-ink leading-[1.1]">
           COMPLIANCE &amp; ACCREDITATION ON AUTOPILOT
         </h2>
-        <p class="text-sm sm:text-base text-[#F5F7FF] leading-relaxed">
+        <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
           Two core ways organizations deploy Shadowverse — automating statutory compliance for enterprises and continuous accreditation readiness for hospitals.
         </p>
       </div>
@@ -54,40 +58,40 @@ const useCases = [
         <div
           v-for="uc in useCases"
           :key="uc.code"
-          class="industrial-card bg-[#0A0A0C] p-6 sm:p-8 flex flex-col justify-between space-y-6"
+          class="industrial-card bg-canvas p-6 sm:p-8 flex flex-col justify-between space-y-6"
         >
           <div class="space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#26262C]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border-subtle">
               <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 bg-[#101012] border border-[#F5F7FF]/40 flex items-center justify-center">
-                  <span class="material-symbols-outlined text-lg text-[#F5F7FF]">{{ uc.icon }}</span>
+                <span class="w-9 h-9 bg-surface border flex items-center justify-center" :style="{ borderColor: `${uc.accent}55` }">
+                  <span class="material-symbols-outlined text-lg" :style="{ color: uc.accent }">{{ uc.icon }}</span>
                 </span>
-                <span class="font-mono text-xs font-bold text-[#F5F7FF] tracking-wider">{{ uc.code }}</span>
+                <span class="font-mono text-xs font-bold tracking-wider" :style="{ color: uc.accent }">{{ uc.code }}</span>
               </div>
-              <span class="font-mono text-xs px-2.5 py-1 bg-[#101012] border border-[#26262C] text-[#F5F7FF] font-bold">
+              <span class="sv-badge text-xs">
                 {{ uc.badge }}
               </span>
             </div>
 
             <div class="space-y-2">
-              <h3 class="text-xl sm:text-2xl font-black uppercase text-[#F5F7FF] tracking-tight">
+              <h3 class="text-xl sm:text-2xl font-black uppercase text-ink tracking-tight">
                 {{ uc.title }}
               </h3>
-              <p class="text-sm sm:text-base text-[#F5F7FF] leading-relaxed">
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {{ uc.summary }}
               </p>
             </div>
 
-            <div class="divide-y divide-[#26262C] border-t border-b border-[#26262C]">
+            <div class="divide-y divide-border-subtle border-t border-b border-border-subtle">
               <div
                 v-for="pt in uc.points"
                 :key="pt.label"
                 class="py-3.5 flex items-start gap-3"
               >
-                <span class="material-symbols-outlined text-lg text-[#F5F7FF] shrink-0 mt-0.5">{{ pt.icon }}</span>
+                <span class="material-symbols-outlined text-lg shrink-0 mt-0.5" :style="{ color: uc.accent }">{{ pt.icon }}</span>
                 <div>
-                  <strong class="block text-sm font-bold text-[#F5F7FF]">{{ pt.label }}</strong>
-                  <span class="text-xs text-[#F5F7FF] leading-relaxed">{{ pt.detail }}</span>
+                  <strong class="block text-sm font-bold text-ink">{{ pt.label }}</strong>
+                  <span class="text-xs text-ink-muted leading-relaxed">{{ pt.detail }}</span>
                 </div>
               </div>
             </div>

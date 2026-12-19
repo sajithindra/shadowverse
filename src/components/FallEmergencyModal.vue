@@ -37,12 +37,18 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 select-none animate-fade-in">
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 select-none animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="fall-emergency-title"
+    @click.self="emit('close')"
+  >
     <div class="industrial-card max-w-xl w-full p-4 md:p-8 border-[#F5F7FF] space-y-4 md:space-y-6">
       <div class="flex items-center justify-between pb-3 border-b border-[#F5F7FF]">
         <div>
           <span class="font-mono text-[10px] md:text-xs text-[#F5F7FF] font-bold tracking-widest">// EMERGENCY AI SIMULATION</span>
-          <h3 class="text-base md:text-2xl font-black uppercase text-white">ELDER FALL EMERGENCY DETECTED</h3>
+          <h3 id="fall-emergency-title" class="text-base md:text-2xl font-black uppercase text-white">ELDER FALL EMERGENCY DETECTED</h3>
         </div>
         <button @click="emit('close')" class="industrial-btn industrial-btn-outline text-[10px] md:text-xs">
           CLOSE [ESC]

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import * as THREE from 'three'
+import { THEME } from '../utils/theme'
 
 const containerRef = ref<HTMLDivElement | null>(null)
 
@@ -63,9 +64,10 @@ onMounted(() => {
   particlePositions = new Float32Array(PARTICLE_COUNT * 3)
   const particleColors = new Float32Array(PARTICLE_COUNT * 3)
 
-  const crimson = new THREE.Color('#F5F7FF')
-  const emerald = new THREE.Color('#F5F7FF')
-  const blue = new THREE.Color('#F5F7FF')
+  const spaceWhite = new THREE.Color(THEME.ink)
+  const coolTeal = new THREE.Color(THEME.teal)
+  const iceCyan = new THREE.Color(THEME.cyan)
+  const indigoMist = new THREE.Color(THEME.indigo)
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const x = (Math.random() - 0.5) * 800
@@ -82,11 +84,12 @@ onMounted(() => {
       z: (Math.random() - 0.5) * 0.4,
     })
 
-    // Assign Brand Palette Colors
+    // Cool Minimal Brand Palette Colors
     const randColor = Math.random()
-    let chosenColor = crimson
-    if (randColor > 0.85) chosenColor = emerald
-    else if (randColor > 0.70) chosenColor = blue
+    let chosenColor = spaceWhite
+    if (randColor > 0.84) chosenColor = coolTeal
+    else if (randColor > 0.58) chosenColor = iceCyan
+    else if (randColor > 0.42) chosenColor = indigoMist
 
     particleColors[i * 3] = chosenColor.r
     particleColors[i * 3 + 1] = chosenColor.g
@@ -215,10 +218,10 @@ onMounted(() => {
           linePositions[vertexIdx++] = p2y
           linePositions[vertexIdx++] = p2z
 
-          // Color fade based on distance (pure Space White)
-          const r = 0.96 * alpha
-          const g = 0.97 * alpha
-          const b = 1.0 * alpha
+          // Cool Indigo-Cyan distance fade
+          const r = 0.45 * alpha
+          const g = 0.72 * alpha
+          const b = 0.98 * alpha
 
           lineColors[colorIdx++] = r
           lineColors[colorIdx++] = g

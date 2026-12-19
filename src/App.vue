@@ -13,6 +13,7 @@ const loaded = ref(false)
   <ErrorBoundary>
     <LoadingScreen v-if="!loaded" @loaded="loaded = true" />
     <template v-else>
+      <a href="#main-content" class="sv-skip-link">SKIP TO MAIN CONTENT</a>
       <ThreeParticleBackground v-if="route.name === 'landing'" />
       <RouterView v-slot="{ Component }">
         <Transition name="fade" mode="out-in">

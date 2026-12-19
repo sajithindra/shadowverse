@@ -18,7 +18,7 @@ import {
 } from 'firebase/firestore'
 import { db } from '../firebase'
 import { trackConversion } from '../utils/analytics'
-import { normalizePhone } from '../utils/validators'
+import { normalizePhone, formatPhone } from '../utils/validators'
 import type { CalendarAttendeeStatus } from '../utils/googleCalendar'
 
 export type LeadStatus = 'NEW' | 'QUALIFIED' | 'CONTACTED' | 'PROPOSAL_SENT' | 'DEPLOYED' | 'REJECTED'
@@ -84,8 +84,10 @@ export interface OrgUserRecord {
   email: string
   fullName: string
   phone: string
+  phoneNormalized?: string
+  customerId?: string
   companyName?: string
-  userType: 'FOUNDER' | 'CO_FOUNDER' | 'CUSTOMER'
+  userType: 'FOUNDER' | 'CO_FOUNDER' | 'FOUNDERS_OFFICE' | 'CUSTOMER'
 }
 
 export interface LeadAuditActor {
@@ -195,18 +197,29 @@ export const useLeadStore = defineStore('lead', () => {
     return `₹${total.toLocaleString('en-IN')}`
   })
 
-  function subscribeToLeads() {
+  function subscribeToLeads(scopedToEmail?: string) {
+    const scopeEmail = scopedToEmail?.trim() || ''
     if (!unsubscribeLeads) {
       isLoading.value = true
       try {
-        const q = query(collection(db, 'leads'), orderBy('createdAt', 'desc'), limit(100))
+        const q = scopeEmail
+          ? query(collection(db, 'leads'), where('createdBy', '==', scopeEmail), limit(100))
+          : query(collection(db, 'leads'), orderBy('createdAt', 'desc'), limit(100))
         unsubscribeLeads = onSnapshot(
           q,
           (snapshot) => {
-            leads.value = snapshot.docs.map((d) => ({
-              ...(d.data() as Omit<Lead, 'id'>),
-              id: d.id,
-            }))
+            const list = snapshot.docs.map((d) => {
+              const data = d.data() as Omit<Lead, 'id'>
+              return {
+                ...data,
+                id: d.id,
+                phone: formatPhone(String(data.phone || '')),
+              }
+            })
+            if (scopeEmail) {
+              list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+            }
+            leads.value = list
             isLoading.value = false
           },
           (err) => {
@@ -222,18 +235,24 @@ export const useLeadStore = defineStore('lead', () => {
 
     if (!unsubscribeAuditLogs) {
       try {
-        const auditQ = query(
-          collection(db, 'lead_audit_logs'),
-          orderBy('timestamp', 'desc'),
-          limit(100)
-        )
+        const auditQ = scopeEmail
+          ? query(collection(db, 'lead_audit_logs'), where('actorEmail', '==', scopeEmail), limit(100))
+          : query(
+              collection(db, 'lead_audit_logs'),
+              orderBy('timestamp', 'desc'),
+              limit(100)
+            )
         unsubscribeAuditLogs = onSnapshot(
           auditQ,
           (snapshot) => {
-            auditLogs.value = snapshot.docs.map((d) => ({
+            const list = snapshot.docs.map((d) => ({
               ...(d.data() as Omit<LeadAuditLog, 'id'>),
               id: d.id,
             }))
+            if (scopeEmail) {
+              list.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''))
+            }
+            auditLogs.value = list
           },
           (err) => {
             console.warn('Firestore lead audit subscription warning:', err)
@@ -246,18 +265,28 @@ export const useLeadStore = defineStore('lead', () => {
 
     if (!unsubscribeCustomers) {
       try {
-        const custQ = query(
-          collection(db, 'customers'),
-          orderBy('createdAt', 'desc'),
-          limit(100)
-        )
+        const custQ = scopeEmail
+          ? query(collection(db, 'customers'), where('createdBy', '==', scopeEmail), limit(100))
+          : query(
+              collection(db, 'customers'),
+              orderBy('createdAt', 'desc'),
+              limit(100)
+            )
         unsubscribeCustomers = onSnapshot(
           custQ,
           (snapshot) => {
-            customers.value = snapshot.docs.map((d) => ({
-              ...(d.data() as Omit<CustomerRecord, 'id'>),
-              id: d.id,
-            }))
+            const list = snapshot.docs.map((d) => {
+              const data = d.data() as Omit<CustomerRecord, 'id'>
+              return {
+                ...data,
+                id: d.id,
+                phone: formatPhone(String(data.phone || '')),
+              }
+            })
+            if (scopeEmail) {
+              list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+            }
+            customers.value = list
           },
           (err) => {
             console.warn('Firestore customers subscription warning:', err)
@@ -268,7 +297,7 @@ export const useLeadStore = defineStore('lead', () => {
       }
     }
 
-    if (!unsubscribeOrgMembers) {
+    if (!scopeEmail && !unsubscribeOrgMembers) {
       try {
         const orgQ = query(
           collection(db, 'users'),
@@ -308,14 +337,18 @@ export const useLeadStore = defineStore('lead', () => {
           allUsers.value = snapshot.docs.map((d) => {
             const data = d.data() as Record<string, any>
             const role =
-              data.userType === 'FOUNDER' || data.userType === 'CO_FOUNDER'
+              data.userType === 'FOUNDER' ||
+              data.userType === 'CO_FOUNDER' ||
+              data.userType === 'FOUNDERS_OFFICE'
                 ? data.userType
                 : 'CUSTOMER'
             return {
               uid: d.id,
               email: String(data.email || ''),
               fullName: String(data.fullName || data.email || ''),
-              phone: String(data.phone || ''),
+              phone: formatPhone(String(data.phone || '')),
+              phoneNormalized: String(data.phoneNormalized || normalizePhone(String(data.phone || ''))),
+              customerId: data.customerId ? String(data.customerId) : undefined,
               companyName: String(data.companyName || ''),
               userType: role,
             }
@@ -345,10 +378,14 @@ export const useLeadStore = defineStore('lead', () => {
         q,
         (snapshot) => {
           leads.value = snapshot.docs
-            .map((d) => ({
-              ...(d.data() as Omit<Lead, 'id'>),
-              id: d.id,
-            }))
+            .map((d) => {
+              const data = d.data() as Omit<Lead, 'id'>
+              return {
+                ...data,
+                id: d.id,
+                phone: formatPhone(String(data.phone || '')),
+              }
+            })
             .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
           isLoading.value = false
         },
@@ -416,19 +453,22 @@ export const useLeadStore = defineStore('lead', () => {
       const existingSnap = await getDoc(custRef)
       if (existingSnap && existingSnap.exists()) {
         const existingData = existingSnap.data() as Record<string, any>
+        const formattedPhone = formatPhone(data.phone)
         await updateDoc(custRef, {
           companyName: data.companyName || existingData.companyName || '',
           name: data.name || existingData.name || '',
           email: data.email || existingData.email || '',
+          ...(formattedPhone ? { phone: formattedPhone } : {}),
         })
         return custId
       }
 
+      const formattedPhone = formatPhone(data.phone)
       await setDoc(custRef, {
         uid: '',
         name: data.name,
         companyName: data.companyName,
-        phone: data.phone,
+        phone: formattedPhone,
         phoneNormalized: data.phoneNormalized,
         email: data.email,
         createdAt: new Date().toISOString(),
@@ -474,11 +514,12 @@ export const useLeadStore = defineStore('lead', () => {
         }
       }
 
+      const formattedPhone = formatPhone(newLead.phone)
       const customerId = await upsertCustomerFromLead(
         {
           name: newLead.name.trim(),
           companyName: newLead.company.trim(),
-          phone: newLead.phone.trim(),
+          phone: formattedPhone,
           phoneNormalized,
           email: (newLead.email || '').trim(),
         },
@@ -491,7 +532,7 @@ export const useLeadStore = defineStore('lead', () => {
         name: newLead.name.trim(),
         company: newLead.company.trim(),
         email: (newLead.email || '').trim(),
-        phone: newLead.phone.trim(),
+        phone: formattedPhone,
         phoneNormalized,
         products,
         ...(customerId ? { customerId } : {}),
@@ -610,6 +651,7 @@ export const useLeadStore = defineStore('lead', () => {
       updatedBy: actorEmail,
     }
     if (typeof updates.phone === 'string') {
+      nextUpdates.phone = formatPhone(updates.phone)
       nextUpdates.phoneNormalized = normalizePhone(updates.phone)
     }
 
@@ -892,7 +934,7 @@ export const useLeadStore = defineStore('lead', () => {
 
   async function updateUserType(
     uid: string,
-    newUserType: 'FOUNDER' | 'CO_FOUNDER' | 'CUSTOMER',
+    newUserType: 'FOUNDER' | 'CO_FOUNDER' | 'FOUNDERS_OFFICE' | 'CUSTOMER',
     actor?: LeadAuditActor
   ) {
     const user = allUsers.value.find((u) => u.uid === uid)

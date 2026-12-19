@@ -357,7 +357,7 @@ const currentPrivacyText = computed<PrivacyTextContent>(() => {
         <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
           <select
             v-model="selectedPrivacyLang"
-            class="bg-[#0A0A0C] border border-[#F5F7FF] px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none uppercase font-bold cursor-pointer"
+            class="bg-[#0A0A0C] border border-[#F5F7FF] px-2.5 py-1.5 text-white font-mono text-xs uppercase font-bold cursor-pointer"
           >
             <option v-for="lang in privacyLanguages" :key="lang.code" :value="lang.code">
               {{ lang.name }}

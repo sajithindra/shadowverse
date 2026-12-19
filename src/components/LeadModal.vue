@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import {
   useLeadStore,
   type Lead,
@@ -10,7 +10,8 @@ import {
 } from '../stores/leadStore'
 import { useAuthStore } from '../stores/authStore'
 import { useToast } from '../composables/useToast'
-import { isValidEmail, isValidPhone, isValidName } from '../utils/validators'
+import { isValidEmail, isValidPhone, isValidName, formatPhone } from '../utils/validators'
+import HistoryTimeline from './HistoryTimeline.vue'
 
 const props = defineProps<{
   lead?: Lead | null
@@ -21,13 +22,16 @@ const leadStore = useLeadStore()
 const authStore = useAuthStore()
 const { showToast } = useToast()
 
-type LeadStep = 'customer' | 'product'
+type LeadStep = 'customer' | 'product' | 'history'
 const modalStep = ref<LeadStep>('customer')
+const leadHistory = computed(() =>
+  props.lead ? leadStore.auditLogs.filter((l) => l.leadId === props.lead!.id) : []
+)
 
 const name = ref(props.lead?.name || '')
 const company = ref(props.lead?.company || '')
 const email = ref(props.lead?.email || '')
-const phone = ref(props.lead?.phone || '')
+const phone = ref(props.lead?.phone ? formatPhone(props.lead.phone) : '')
 const selectedProducts = ref<ProductName[]>(
   props.lead?.products && props.lead.products.length > 0 ? [...props.lead.products] : ['ShadowVerse']
 )
@@ -158,7 +162,7 @@ async function handleSave() {
           name: name.value.trim(),
           company: company.value.trim(),
           email: email.value.trim(),
-          phone: phone.value.trim(),
+          phone: formatPhone(phone.value),
           products: [...selectedProducts.value],
           domain: domain.value.trim(),
           budget: budget.value.trim(),
@@ -175,7 +179,7 @@ async function handleSave() {
           name: name.value.trim(),
           company: company.value.trim(),
           email: email.value.trim(),
-          phone: phone.value.trim(),
+          phone: formatPhone(phone.value),
           products: [...selectedProducts.value],
           domain: domain.value.trim(),
           source: 'Founder / Co-Founder Console',
@@ -286,6 +290,21 @@ async function handleDelete() {
           >2</span>
           <span>2. PRODUCT & PIPELINE</span>
         </button>
+        <template v-if="props.lead">
+          <span class="text-[#F5F7FF]">//</span>
+          <button
+            type="button"
+            @click="modalStep = 'history'"
+            class="flex items-center gap-2 cursor-pointer"
+            :class="modalStep === 'history' ? 'text-white' : 'text-[#F5F7FF]'"
+          >
+            <span
+              class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black"
+              :class="modalStep === 'history' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]'"
+            >3</span>
+            <span>3. HISTORY ({{ leadHistory.length }})</span>
+          </button>
+        </template>
       </div>
 
       <!-- STEP 1: CUSTOMER DETAILS -->
@@ -360,7 +379,7 @@ async function handleDelete() {
       </div>
 
       <!-- STEP 2: PRODUCT & PIPELINE -->
-      <div v-else class="space-y-4 overflow-y-auto pr-1 flex-1">
+      <div v-else-if="modalStep === 'product'" class="space-y-4 overflow-y-auto pr-1 flex-1">
         <div>
           <label class="text-[#F5F7FF] block mb-2 uppercase text-[10px]">INTERESTED PRODUCTS *</label>
           <div class="grid sm:grid-cols-2 gap-2.5">
@@ -459,6 +478,11 @@ async function handleDelete() {
         </div>
       </div>
 
+      <!-- STEP 3: LEAD HISTORY -->
+      <div v-else class="overflow-y-auto pr-1 flex-1">
+        <HistoryTimeline :entries="leadHistory" empty-message="NO HISTORY RECORDED FOR THIS LEAD YET." />
+      </div>
+
       <!-- Footer Buttons -->
       <div class="pt-3 border-t border-[#26262C] flex flex-wrap gap-3">
         <button
@@ -469,7 +493,7 @@ async function handleDelete() {
         >
           NEXT: PRODUCT SELECTION →
         </button>
-        <template v-else>
+        <template v-else-if="modalStep === 'product'">
           <button
             type="button"
             @click="modalStep = 'customer'"
@@ -488,6 +512,14 @@ async function handleDelete() {
             {{ isSaving ? 'SAVING...' : (props.lead ? 'SAVE LEAD UPDATES' : 'CREATE LEAD RECORD') }}
           </button>
         </template>
+        <button
+          v-else
+          type="button"
+          @click="modalStep = 'customer'"
+          class="industrial-btn industrial-btn-outline flex-1 py-3 text-xs cursor-pointer"
+        >
+          ← BACK TO DETAILS
+        </button>
         <button
           v-if="props.lead"
           type="button"

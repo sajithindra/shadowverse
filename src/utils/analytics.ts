@@ -26,27 +26,40 @@ const ATTRIBUTION_DAYS = 90
 
 export interface Attribution {
   gclid?: string
+  gbraid?: string
+  wbraid?: string
   utm_source?: string
   utm_medium?: string
   utm_campaign?: string
+  utm_term?: string
+  utm_content?: string
+  landing_path?: string
   savedAt: number
 }
 
 /**
- * Remember the ad click that brought this visitor. The gclid only exists on the landing
- * URL, but the conversion happens later on another page, so without this every WhatsApp
- * click looks organic to Google Ads.
+ * Remember the ad click that brought this visitor. Captures gclid, iOS/PMax gbraid/wbraid,
+ * and UTM parameters on landing so conversions on later pages remain attributed to Google Ads.
  */
 export function rememberAttribution(search: string = window.location.search): Attribution | null {
   try {
     const q = new URLSearchParams(search)
     const gclid = q.get('gclid')
-    if (gclid) {
+    const gbraid = q.get('gbraid')
+    const wbraid = q.get('wbraid')
+    const utmSource = q.get('utm_source')
+
+    if (gclid || gbraid || wbraid || utmSource) {
       const fresh: Attribution = {
-        gclid: gclid.slice(0, 200),
-        utm_source: q.get('utm_source')?.slice(0, 100) || undefined,
+        gclid: gclid?.slice(0, 200) || undefined,
+        gbraid: gbraid?.slice(0, 200) || undefined,
+        wbraid: wbraid?.slice(0, 200) || undefined,
+        utm_source: utmSource?.slice(0, 100) || undefined,
         utm_medium: q.get('utm_medium')?.slice(0, 100) || undefined,
         utm_campaign: q.get('utm_campaign')?.slice(0, 100) || undefined,
+        utm_term: q.get('utm_term')?.slice(0, 150) || undefined,
+        utm_content: q.get('utm_content')?.slice(0, 150) || undefined,
+        landing_path: typeof window !== 'undefined' ? window.location.pathname : undefined,
         savedAt: Date.now(),
       }
       localStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(fresh))

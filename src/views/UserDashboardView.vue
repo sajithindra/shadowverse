@@ -2,21 +2,26 @@
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
-import { useLeadStore, type Lead, type LeadStatus, type LeadVisit, type OrgUserRecord } from '../stores/leadStore'
+import { useLeadStore, type Lead, type LeadStatus, type LeadVisit, type LeadAuditLog, type CustomerRecord, type OrgUserRecord } from '../stores/leadStore'
 import { useNotificationStore } from '../stores/notificationStore'
+import { useVisitStore, formatWaitDuration } from '../stores/visitStore'
 import { useToast } from '../composables/useToast'
 import { fetchGoogleCalendarEventStatus, type CalendarResponseStatus } from '../utils/googleCalendar'
+import { formatPhone, normalizePhone } from '../utils/validators'
 import IndustrialToast from '../components/IndustrialToast.vue'
 import LeadModal from '../components/LeadModal.vue'
 import PipelineActionModal from '../components/PipelineActionModal.vue'
+import CustomerTrackingPanel from '../components/CustomerTrackingPanel.vue'
+import EntityHistoryModal from '../components/EntityHistoryModal.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
 const leadStore = useLeadStore()
 const notificationStore = useNotificationStore()
+const visitStore = useVisitStore()
 const { showToast } = useToast()
 
-const activeTab = ref<'DIRECTORY' | 'PIPELINE' | 'DEMO' | 'PROJECT' | 'CUSTOMERS' | 'USERS'>('DIRECTORY')
+const activeTab = ref<'DIRECTORY' | 'PIPELINE' | 'DEMO' | 'PROJECT' | 'CUSTOMERS' | 'TRACKING' | 'USERS'>('DIRECTORY')
 const selectedCustomerProjectId = ref<string | null>(null)
 
 const customerProjects = computed(() =>
@@ -36,6 +41,7 @@ const showLeadModal = ref(false)
 const selectedLead = ref<Lead | null>(null)
 const pipelineActionLead = ref<Lead | null>(null)
 const pipelineActionMode = ref<'VISIT' | 'DOCUMENT'>('VISIT')
+const historyTarget = ref<{ title: string; subtitle?: string; entries: LeadAuditLog[] } | null>(null)
 
 // Search & Status Filter State
 const searchQuery = ref('')
@@ -48,6 +54,7 @@ const filteredLeads = computed(() => {
                           lead.company.toLowerCase().includes(query) ||
                           (lead.email || '').toLowerCase().includes(query) ||
                           (lead.phone || '').toLowerCase().includes(query) ||
+                          formatPhone(lead.phone || '').toLowerCase().includes(query) ||
                           lead.domain.toLowerCase().includes(query) ||
                           lead.id.toLowerCase().includes(query)
     if (!matchesSearch) return false
@@ -59,11 +66,20 @@ const filteredLeads = computed(() => {
 })
 
 watch(
-  () => [authStore.isFounder, authStore.isFounderOrCoFounder, authStore.userProfile?.phone, authStore.userProfile?.uid] as const,
-  ([isFounder, isLeader, phone, uid]) => {
+  () => [
+    authStore.isFounder,
+    authStore.isFounderOrCoFounder,
+    authStore.isFoundersOffice,
+    authStore.userProfile?.email,
+    authStore.userProfile?.phone,
+    authStore.userProfile?.uid,
+  ] as const,
+  ([isFounder, isLeader, isFoundersOffice, email, phone, uid]) => {
     if (isLeader) {
       leadStore.subscribeToLeads()
       if (isFounder) leadStore.subscribeToUsers()
+    } else if (isFoundersOffice && email) {
+      leadStore.subscribeToLeads(email.trim().toLowerCase())
     } else if (phone) {
       leadStore.subscribeToCustomerLeads(phone)
     } else {
@@ -72,8 +88,24 @@ watch(
 
     if (uid) {
       notificationStore.subscribeToNotifications(uid)
+      if (isLeader || isFoundersOffice) {
+        visitStore.subscribeToVisits((visit, waitSec, level) => {
+          const title = level === 'ALERT' ? 'CRITICAL WAIT TIME (5M+)' : 'WAIT TIME WARNING (2M+)'
+          const message = `${visit.customerName} waiting ${formatWaitDuration(waitSec)} at ${visit.zone} (${visit.cameraId}).`
+          void notificationStore.addNotification({
+            title,
+            message,
+            type: level,
+            recipientRole: authStore.userType,
+          })
+          showToast({ title, message, type: level, duration: 6000 })
+        })
+      } else {
+        visitStore.stopVisitsSubscription()
+      }
     } else {
       notificationStore.stopNotificationsSubscription()
+      visitStore.stopVisitsSubscription()
     }
   },
   { immediate: true }
@@ -82,6 +114,7 @@ watch(
 onBeforeUnmount(() => {
   leadStore.stopLeadsSubscription()
   notificationStore.stopNotificationsSubscription()
+  visitStore.stopVisitsSubscription()
 })
 
 async function handleQuickStatusChange(lead: Lead, event: Event) {
@@ -125,11 +158,63 @@ function openPipelineAction(lead: Lead, mode: 'VISIT' | 'DOCUMENT') {
   pipelineActionMode.value = mode
 }
 
+function getLeadHistory(leadId: string): LeadAuditLog[] {
+  return leadStore.auditLogs.filter((l) => l.leadId === leadId)
+}
+
+function getCustomerHistory(cust: CustomerRecord): LeadAuditLog[] {
+  const ids = new Set<string>([cust.id])
+  if (cust.uid) ids.add(cust.uid)
+  const norm = cust.phoneNormalized || normalizePhone(cust.phone)
+  for (const lead of leadStore.leads) {
+    if (lead.customerId === cust.id || (norm && (lead.phoneNormalized || normalizePhone(lead.phone)) === norm)) {
+      ids.add(lead.id)
+    }
+  }
+  return leadStore.auditLogs.filter((l) => ids.has(l.leadId))
+}
+
+function getUserHistory(u: OrgUserRecord): LeadAuditLog[] {
+  const ids = new Set<string>([u.uid])
+  if (u.customerId) ids.add(u.customerId)
+  const norm = u.phoneNormalized || normalizePhone(u.phone)
+  for (const lead of leadStore.leads) {
+    if ((u.customerId && lead.customerId === u.customerId) || (norm && (lead.phoneNormalized || normalizePhone(lead.phone)) === norm)) {
+      ids.add(lead.id)
+    }
+  }
+  return leadStore.auditLogs.filter((l) => ids.has(l.leadId))
+}
+
+function openLeadHistory(lead: Lead) {
+  historyTarget.value = {
+    title: lead.company || lead.name,
+    subtitle: `${lead.name} · ${formatPhone(lead.phone)}`,
+    entries: getLeadHistory(lead.id),
+  }
+}
+
+function openCustomerHistory(cust: CustomerRecord) {
+  historyTarget.value = {
+    title: cust.name || cust.companyName || cust.id,
+    subtitle: `${cust.companyName ? cust.companyName + ' · ' : ''}${formatPhone(cust.phone)}`,
+    entries: getCustomerHistory(cust),
+  }
+}
+
+function openUserHistory(u: OrgUserRecord) {
+  historyTarget.value = {
+    title: u.fullName || u.email,
+    subtitle: `${u.email}${u.phone ? ' · ' + formatPhone(u.phone) : ''}`,
+    entries: getUserHistory(u),
+  }
+}
+
 function calendarStatusBadgeClass(status: CalendarResponseStatus) {
-  if (status === 'accepted') return 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-  if (status === 'declined') return 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-  if (status === 'tentative') return 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-  return 'bg-[#26262C] text-[#F5F7FF] border-[#34343C]'
+  if (status === 'accepted') return 'sv-badge sv-badge-teal'
+  if (status === 'declined') return 'sv-badge sv-badge-rose'
+  if (status === 'tentative') return 'sv-badge sv-badge-amber'
+  return 'sv-badge sv-badge-neutral'
 }
 
 async function handleSyncVisitStatus(lead: Lead, visit: LeadVisit) {
@@ -165,6 +250,7 @@ async function handleUserTypeChange(user: OrgUserRecord, event: Event) {
 
 function handleLogout() {
   notificationStore.stopNotificationsSubscription()
+  visitStore.stopVisitsSubscription()
   leadStore.stopLeadsSubscription()
   authStore.logout()
   showToast({ title: 'LOGGED OUT', message: 'Session terminated cleanly.', type: 'INFO' })
@@ -187,18 +273,24 @@ function statusBadgeClass(status: Lead['status']) {
     <header class="bg-[#101012] border-b border-[#26262C] px-3 sm:px-4 md:px-10 h-16 flex items-center justify-between gap-2 sticky top-0 z-40">
       <!-- Brand Logo & Lead Management Title -->
       <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" @click="router.push('/dashboard')">
-        <div class="w-8 h-8 bg-[#F5F7FF] flex items-center justify-center font-mono font-black text-[#101012] text-xs tracking-tighter shrink-0">
+        <div class="w-8 h-8 bg-[#38BDF8] flex items-center justify-center font-mono font-black text-[#101012] text-xs tracking-tighter shrink-0">
           SV
         </div>
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <span class="font-black tracking-[2px] sm:tracking-[3px] text-xs sm:text-sm text-white uppercase leading-none truncate">SHADOWVERSE</span>
-            <span class="hidden sm:inline-block px-1.5 py-0.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[8px] font-mono text-[#F5F7FF] font-bold shrink-0">
-              {{ authStore.isFounderOrCoFounder ? 'LEAD MANAGEMENT' : 'CUSTOMER PORTAL' }}
+            <span class="hidden sm:inline-block px-1.5 py-0.5 bg-[#38BDF8]/15 border border-[#38BDF8]/50 text-[8px] font-mono text-[#38BDF8] font-bold shrink-0">
+              {{ authStore.isFounderOrCoFounder ? 'LEAD MANAGEMENT' : authStore.isFoundersOffice ? 'FOUNDERS OFFICE' : 'CUSTOMER PORTAL' }}
             </span>
           </div>
-          <span class="hidden sm:block text-[8px] font-mono text-[#F5F7FF] tracking-widest uppercase mt-0.5 truncate">
-            {{ authStore.isFounderOrCoFounder ? 'SOVEREIGN PRIVATE CLOUD DASHBOARD' : 'CUSTOMER ACCOUNT & PRIVACY DASHBOARD' }}
+          <span class="hidden sm:block text-[8px] font-mono text-[#8992AA] tracking-widest uppercase mt-0.5 truncate">
+            {{
+              authStore.isFounderOrCoFounder
+                ? 'SOVEREIGN PRIVATE CLOUD DASHBOARD'
+                : authStore.isFoundersOffice
+                  ? 'MARKETING & LEAD MANAGEMENT DASHBOARD'
+                  : 'CUSTOMER ACCOUNT & PRIVACY DASHBOARD'
+            }}
           </span>
         </div>
       </div>
@@ -207,14 +299,14 @@ function statusBadgeClass(status: Lead['status']) {
       <div class="flex items-center gap-2 sm:gap-3 relative shrink-0">
         <button
           @click="showNotificationPanel = !showNotificationPanel"
-          class="relative px-2.5 py-1.5 bg-[#0A0A0C] border border-[#26262C] hover:border-[#F5F7FF] text-white font-mono text-xs font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5"
+          class="relative px-2.5 py-1.5 bg-[#0A0A0C] border border-[#26262C] hover:border-[#38BDF8] text-white font-mono text-xs font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5"
           aria-label="Toggle notifications"
         >
-          <span class="material-symbols-outlined text-sm">notifications</span>
+          <span class="material-symbols-outlined text-sm text-[#38BDF8]">notifications</span>
           <span class="hidden sm:inline">ALERTS</span>
           <span
             v-if="notificationStore.unreadCount > 0"
-            class="px-1.5 py-0.5 bg-[#F5F7FF] text-[#101012] text-[9px] font-black"
+            class="px-1.5 py-0.5 bg-[#38BDF8] text-[#101012] text-[9px] font-black"
           >
             {{ notificationStore.unreadCount }}
           </span>
@@ -223,28 +315,28 @@ function statusBadgeClass(status: Lead['status']) {
         <!-- Notification Center Dropdown -->
         <div
           v-if="showNotificationPanel"
-          class="fixed inset-x-3 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-12 sm:w-96 bg-[#101012] border border-[#F5F7FF]/60 shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-50 font-mono text-xs"
+          class="fixed inset-x-3 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-12 sm:w-96 bg-[#101012] border border-[#38BDF8]/50 shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-50 font-mono text-xs"
         >
           <div class="p-3 border-b border-[#26262C] flex items-center justify-between bg-[#0A0A0C]">
-            <span class="text-[#F5F7FF] font-bold uppercase text-[10px]">// NOTIFICATIONS ({{ notificationStore.notifications.length }})</span>
+            <span class="text-[#38BDF8] font-bold uppercase text-[10px]">// NOTIFICATIONS ({{ notificationStore.notifications.length }})</span>
             <div class="flex items-center gap-2">
               <button
                 v-if="notificationStore.unreadCount > 0"
                 @click="notificationStore.markAllAsRead()"
-                class="text-[10px] text-[#F5F7FF] hover:text-white uppercase font-bold cursor-pointer"
+                class="text-[10px] text-[#2DD4BF] hover:text-white uppercase font-bold cursor-pointer"
               >
                 MARK ALL READ
               </button>
               <button
                 v-if="notificationStore.notifications.length > 0"
                 @click="notificationStore.clearAll()"
-                class="text-[10px] text-[#F5F7FF] hover:text-[#F5F7FF] uppercase font-bold cursor-pointer"
+                class="text-[10px] text-[#8992AA] hover:text-[#FB7185] uppercase font-bold cursor-pointer"
               >
                 CLEAR
               </button>
               <button
                 @click="showNotificationPanel = false"
-                class="text-[10px] text-[#F5F7FF] hover:text-white font-bold cursor-pointer"
+                class="text-[10px] text-[#8992AA] hover:text-white font-bold cursor-pointer"
               >
                 [X]
               </button>
@@ -252,7 +344,7 @@ function statusBadgeClass(status: Lead['status']) {
           </div>
 
           <div class="max-h-80 overflow-y-auto divide-y divide-[#26262C]">
-            <div v-if="notificationStore.notifications.length === 0" class="p-6 text-center text-[#F5F7FF] text-[11px]">
+            <div v-if="notificationStore.notifications.length === 0" class="p-6 text-center text-[#8992AA] text-[11px]">
               NO NOTIFICATIONS YET.
             </div>
             <div
@@ -260,34 +352,34 @@ function statusBadgeClass(status: Lead['status']) {
               :key="notif.id"
               @click="notificationStore.markAsRead(notif.id)"
               class="p-3 hover:bg-[#17171B] transition-colors cursor-pointer space-y-1"
-              :class="!notif.read ? 'border-l-2 border-l-[#F5F7FF] bg-[#0A0A0C]/60' : ''"
+              :class="!notif.read ? 'border-l-2 border-l-[#38BDF8] bg-[#0A0A0C]/60' : ''"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase" :class="notif.type === 'SUCCESS' ? 'text-[#F5F7FF]' : notif.type === 'ALERT' ? 'text-[#F5F7FF]' : 'text-[#F5F7FF]'">
+                <span class="text-[10px] font-bold uppercase" :class="notif.type === 'SUCCESS' ? 'text-[#2DD4BF]' : notif.type === 'ALERT' ? 'text-[#FB7185]' : 'text-[#38BDF8]'">
                   {{ notif.title }}
                 </span>
                 <button
                   @click.stop="notificationStore.dismissNotification(notif.id)"
-                  class="text-[9px] text-[#F5F7FF] hover:text-white cursor-pointer"
+                  class="text-[9px] text-[#8992AA] hover:text-white cursor-pointer"
                   aria-label="Dismiss notification"
                 >
                   ✕
                 </button>
               </div>
-              <p class="text-[11px] text-[#F5F7FF]">{{ notif.message }}</p>
-              <div class="text-[9px] text-[#F5F7FF]">{{ formatDate(notif.createdAt) }}</div>
+              <p class="text-[11px] text-[#B8C0D9]">{{ notif.message }}</p>
+              <div class="text-[9px] text-[#8992AA]">{{ formatDate(notif.createdAt) }}</div>
             </div>
           </div>
         </div>
 
         <div class="hidden sm:flex flex-col text-right font-mono text-[10px]">
           <span class="text-white font-bold">{{ authStore.userProfile?.fullName || authStore.operatorId }}</span>
-          <span class="text-[#F5F7FF] font-bold">{{ authStore.userProfile?.email }}</span>
+          <span class="text-[#8992AA] font-bold">{{ authStore.userProfile?.email }}</span>
         </div>
         <button
           @click="handleLogout"
           title="Logout"
-          class="px-2.5 sm:px-3 py-1.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] hover:bg-[#F5F7FF] text-[#101012] font-mono text-xs font-bold uppercase transition-all cursor-pointer flex items-center gap-1"
+          class="px-2.5 sm:px-3 py-1.5 bg-[#FB7185]/15 border border-[#FB7185]/50 hover:bg-[#FB7185] text-[#FB7185] hover:text-[#101012] font-mono text-xs font-bold uppercase transition-all cursor-pointer flex items-center gap-1"
         >
           <span class="material-symbols-outlined text-sm">logout</span>
           <span class="hidden sm:inline">LOGOUT</span>
@@ -296,7 +388,7 @@ function statusBadgeClass(status: Lead['status']) {
     </header>
 
     <!-- CUSTOMER DASHBOARD: PROJECTS ONLY -->
-    <main v-if="!authStore.isFounderOrCoFounder" class="flex-1 p-4 md:p-8 lg:p-10 w-full w-full space-y-6 font-mono text-xs">
+    <main id="main-content" v-if="!authStore.canManageLeads" class="flex-1 p-4 md:p-8 lg:p-10 w-full w-full space-y-6 font-mono text-xs">
       <!-- PROJECTS LIST VIEW -->
       <template v-if="!selectedCustomerProject">
         <div class="p-4 sm:p-5 bg-[#101012] border border-[#26262C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -541,7 +633,7 @@ function statusBadgeClass(status: Lead['status']) {
     </main>
 
     <!-- MAIN DASHBOARD CONTENT: LEAD MANAGEMENT CENTER (FOUNDER / CO-FOUNDER) -->
-    <main v-else class="flex-1 p-2.5 sm:p-4 md:p-8 lg:p-10 w-full w-full flex flex-row gap-3 sm:gap-6 items-start">
+    <main id="main-content" v-else class="flex-1 p-2.5 sm:p-4 md:p-8 lg:p-10 w-full w-full flex flex-row gap-3 sm:gap-6 items-start">
       <!-- STACKED LEFT ICON RAIL -->
       <aside class="w-16 sm:w-20 shrink-0 font-mono">
         <div class="bg-[#101012] border border-[#26262C] p-1.5 sm:p-2 sticky top-20">
@@ -550,55 +642,66 @@ function statusBadgeClass(status: Lead['status']) {
               @click="activeTab = 'DIRECTORY'"
               title="Leads"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'DIRECTORY' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'DIRECTORY' ? 'bg-[#38BDF8]/15 border-[#38BDF8] text-[#38BDF8]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">leaderboard</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">LEADS</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ leadStore.leads.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'DIRECTORY' ? 'text-[#38BDF8]' : 'text-[#8992AA]'">{{ leadStore.leads.length }}</span>
             </button>
 
             <button
               @click="activeTab = 'PIPELINE'"
               title="Pipeline"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'PIPELINE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'PIPELINE' ? 'bg-[#60A5FA]/15 border-[#60A5FA] text-[#60A5FA]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">timeline</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">PIPE</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ leadStore.pipelineLeads.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'PIPELINE' ? 'text-[#60A5FA]' : 'text-[#8992AA]'">{{ leadStore.pipelineLeads.length }}</span>
             </button>
 
             <button
               @click="activeTab = 'DEMO'"
               title="Demo"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'DEMO' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'DEMO' ? 'bg-[#A5B4FC]/15 border-[#A5B4FC] text-[#A5B4FC]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">play_circle</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">DEMO</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ demoLeads.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'DEMO' ? 'text-[#A5B4FC]' : 'text-[#8992AA]'">{{ demoLeads.length }}</span>
             </button>
 
             <button
               @click="activeTab = 'PROJECT'"
               title="Project"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'PROJECT' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'PROJECT' ? 'bg-[#2DD4BF]/15 border-[#2DD4BF] text-[#2DD4BF]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">work</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">PROJ</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ projectLeads.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'PROJECT' ? 'text-[#2DD4BF]' : 'text-[#8992AA]'">{{ projectLeads.length }}</span>
             </button>
 
             <button
               @click="activeTab = 'CUSTOMERS'"
               title="Customers"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'CUSTOMERS' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'CUSTOMERS' ? 'bg-[#2DD4BF]/15 border-[#2DD4BF] text-[#2DD4BF]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">groups</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">CUST</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ leadStore.customers.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'CUSTOMERS' ? 'text-[#2DD4BF]' : 'text-[#8992AA]'">{{ leadStore.customers.length }}</span>
+            </button>
+
+            <button
+              @click="activeTab = 'TRACKING'"
+              title="Customer Tracking & Wait Time"
+              class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
+              :class="activeTab === 'TRACKING' ? 'bg-[#2DD4BF]/15 border-[#2DD4BF] text-[#2DD4BF]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
+            >
+              <span class="material-symbols-outlined text-lg sm:text-xl leading-none">videocam</span>
+              <span class="text-[8px] font-bold uppercase tracking-tight">TRACK</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'TRACKING' ? 'text-[#2DD4BF]' : 'text-[#8992AA]'">{{ visitStore.waitingVisits.length }}</span>
             </button>
 
             <button
@@ -606,11 +709,11 @@ function statusBadgeClass(status: Lead['status']) {
               @click="activeTab = 'USERS'"
               title="Users"
               class="relative py-2.5 px-1 border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
-              :class="activeTab === 'USERS' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+              :class="activeTab === 'USERS' ? 'bg-[#A5B4FC]/15 border-[#A5B4FC] text-[#A5B4FC]' : 'bg-[#0A0A0C] border-[#26262C] text-[#B8C0D9] hover:text-white'"
             >
               <span class="material-symbols-outlined text-lg sm:text-xl leading-none">manage_accounts</span>
               <span class="text-[8px] font-bold uppercase tracking-tight">USERS</span>
-              <span class="absolute top-1 right-1 text-[8px] font-black text-[#F5F7FF]">{{ leadStore.allUsers.length }}</span>
+              <span class="absolute top-1 right-1 text-[8px] font-black" :class="activeTab === 'USERS' ? 'text-[#A5B4FC]' : 'text-[#8992AA]'">{{ leadStore.allUsers.length }}</span>
             </button>
           </nav>
         </div>
@@ -644,58 +747,58 @@ function statusBadgeClass(status: Lead['status']) {
 
       <!-- LEAD MANAGEMENT KEY METRICS CARDS -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
-        <div class="industrial-card p-3.5 space-y-0.5">
-          <span class="text-[9px] text-[#F5F7FF] uppercase flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs text-[#F5F7FF]">leaderboard</span>
+        <div class="industrial-card p-3.5 space-y-0.5 border-l-2 border-l-[#38BDF8]">
+          <span class="text-[9px] text-[#8992AA] uppercase flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs text-[#38BDF8]">leaderboard</span>
             TOTAL LEADS
           </span>
           <div class="text-xl md:text-2xl font-black text-white">{{ leadStore.totalLeads }}</div>
-          <span class="text-[9px] text-[#F5F7FF] font-bold block">LIVE SYNC</span>
+          <span class="text-[9px] text-[#38BDF8] font-bold block">LIVE SYNC</span>
         </div>
 
-        <div class="industrial-card p-3.5 space-y-0.5">
-          <span class="text-[9px] text-[#F5F7FF] uppercase flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs text-[#F5F7FF]">verified</span>
+        <div class="industrial-card p-3.5 space-y-0.5 border-l-2 border-l-[#60A5FA]">
+          <span class="text-[9px] text-[#8992AA] uppercase flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs text-[#60A5FA]">verified</span>
             QUALIFIED
           </span>
-          <div class="text-xl md:text-2xl font-black text-[#F5F7FF]">{{ leadStore.qualifiedLeads }}</div>
-          <span class="text-[9px] text-[#F5F7FF] font-bold block">PIPELINE</span>
+          <div class="text-xl md:text-2xl font-black text-[#60A5FA]">{{ leadStore.qualifiedLeads }}</div>
+          <span class="text-[9px] text-[#60A5FA] font-bold block">PIPELINE</span>
         </div>
 
-        <div class="industrial-card p-3.5 space-y-0.5">
-          <span class="text-[9px] text-[#F5F7FF] uppercase flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs text-[#F5F7FF]">payments</span>
+        <div class="industrial-card p-3.5 space-y-0.5 border-l-2 border-l-[#2DD4BF]">
+          <span class="text-[9px] text-[#8992AA] uppercase flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs text-[#2DD4BF]">payments</span>
             EST. VALUE
           </span>
-          <div class="text-xl md:text-2xl font-black text-white">{{ leadStore.totalPipelineValue }}</div>
-          <span class="text-[9px] text-[#F5F7FF] font-bold block">PIPELINE</span>
+          <div class="text-xl md:text-2xl font-black text-[#2DD4BF]">{{ leadStore.totalPipelineValue }}</div>
+          <span class="text-[9px] text-[#2DD4BF] font-bold block">PIPELINE</span>
         </div>
 
-        <div class="industrial-card p-3.5 space-y-0.5">
-          <span class="text-[9px] text-[#F5F7FF] uppercase flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs text-[#F5F7FF]">timeline</span>
+        <div class="industrial-card p-3.5 space-y-0.5 border-l-2 border-l-[#A5B4FC]">
+          <span class="text-[9px] text-[#8992AA] uppercase flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs text-[#A5B4FC]">timeline</span>
             IN PIPELINE
           </span>
-          <div class="text-xl md:text-2xl font-black text-[#F5F7FF]">{{ leadStore.pipelineLeads.length }}</div>
-          <span class="text-[9px] text-[#F5F7FF] block">FOLLOWUPS</span>
+          <div class="text-xl md:text-2xl font-black text-[#A5B4FC]">{{ leadStore.pipelineLeads.length }}</div>
+          <span class="text-[9px] text-[#A5B4FC] block">FOLLOWUPS</span>
         </div>
       </div>
 
       <!-- Search Bar & Status Filter Bar -->
-        <div class="p-3.5 bg-[#101012] border border-[#26262C] font-mono text-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          <div class="relative flex-1">
-            <span class="material-symbols-outlined text-base text-[#F5F7FF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <div class="p-3.5 bg-surface border border-border-subtle font-mono text-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="sv-search-wrap">
+            <span class="material-symbols-outlined text-base text-accent absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Search name, company, phone, or ID..."
-              class="industrial-input pl-9 pr-9 py-2 text-xs placeholder-[#71717A]"
+              class="industrial-input py-2 text-xs placeholder-ink-dim"
               aria-label="Search leads"
             />
             <button
               v-if="searchQuery"
               @click="searchQuery = ''"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-[#F5F7FF] hover:text-white text-xs font-mono font-bold cursor-pointer"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-dim hover:text-white text-xs font-mono font-bold cursor-pointer"
               aria-label="Clear search"
             >
               ✕
@@ -703,25 +806,25 @@ function statusBadgeClass(status: Lead['status']) {
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[#F5F7FF] text-[10px] uppercase">// FILTER STATUS:</span>
+            <span class="text-ink-dim text-[10px] uppercase">// FILTER STATUS:</span>
             <button
               @click="selectedStatusFilter = 'ALL'"
-              class="px-2.5 py-1 border text-[10px] font-bold uppercase cursor-pointer"
-              :class="selectedStatusFilter === 'ALL' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF]'"
+              class="sv-tab min-h-0 py-1 px-2.5 text-[10px]"
+              :data-active="selectedStatusFilter === 'ALL'"
             >
               ALL ({{ leadStore.leads.length }})
             </button>
             <button
               @click="selectedStatusFilter = 'QUALIFIED'"
-              class="px-2.5 py-1 border text-[10px] font-bold uppercase cursor-pointer"
-              :class="selectedStatusFilter === 'QUALIFIED' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-white' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF]'"
+              class="sv-tab min-h-0 py-1 px-2.5 text-[10px]"
+              :data-active="selectedStatusFilter === 'QUALIFIED'"
             >
               QUALIFIED
             </button>
             <button
               @click="selectedStatusFilter = 'NEW'"
-              class="px-2.5 py-1 border text-[10px] font-bold uppercase cursor-pointer"
-              :class="selectedStatusFilter === 'NEW' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012]' : 'bg-[#0A0A0C] border-[#26262C] text-[#F5F7FF]'"
+              class="sv-tab min-h-0 py-1 px-2.5 text-[10px]"
+              :data-active="selectedStatusFilter === 'NEW'"
             >
               NEW
             </button>
@@ -739,7 +842,7 @@ function statusBadgeClass(status: Lead['status']) {
             <div class="flex items-start justify-between gap-2 border-b border-[#26262C] pb-2">
               <div class="min-w-0">
                 <div class="text-white font-bold text-sm truncate">{{ lead.company }}</div>
-                <div class="text-[#F5F7FF] text-[11px]">{{ lead.name }} · {{ lead.phone }}</div>
+                <div class="text-[#F5F7FF] text-[11px]">{{ lead.name }} · {{ formatPhone(lead.phone) }}</div>
                 <div v-if="lead.email" class="text-[#F5F7FF] text-[10px] truncate">{{ lead.email }}</div>
               </div>
               <span class="text-[#F5F7FF] text-[10px] font-bold shrink-0">{{ lead.id }}</span>
@@ -785,6 +888,13 @@ function statusBadgeClass(status: Lead['status']) {
                 >
                   PIPELINE
                 </span>
+                <button
+                  @click.stop="openLeadHistory(lead)"
+                  class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1.5 flex items-center gap-1"
+                >
+                  <span class="material-symbols-outlined text-xs">history</span>
+                  <span>HISTORY</span>
+                </button>
                 <button
                   @click.stop="openInspectLeadModal(lead)"
                   class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1.5 flex items-center gap-1"
@@ -834,7 +944,7 @@ function statusBadgeClass(status: Lead['status']) {
                   <td class="p-3.5 text-[#F5F7FF] font-bold">{{ lead.id }}</td>
                   <td class="p-3.5 space-y-0.5">
                     <div class="text-white font-bold group-hover:text-[#F5F7FF] transition-colors">{{ lead.company }}</div>
-                    <div class="text-[#F5F7FF] text-[11px]">{{ lead.name }} · {{ lead.phone }}</div>
+                    <div class="text-[#F5F7FF] text-[11px]">{{ lead.name }} · {{ formatPhone(lead.phone) }}</div>
                     <div v-if="lead.email" class="text-[#F5F7FF] text-[10px]">{{ lead.email }}</div>
                     <div v-if="lead.products && lead.products.length" class="flex flex-wrap gap-1 pt-1">
                       <span
@@ -886,6 +996,13 @@ function statusBadgeClass(status: Lead['status']) {
                       >
                         PIPELINE
                       </span>
+                      <button
+                        @click.stop="openLeadHistory(lead)"
+                        class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1 inline-flex items-center gap-1"
+                      >
+                        <span class="material-symbols-outlined text-xs">history</span>
+                        <span>HISTORY</span>
+                      </button>
                       <button
                         @click.stop="openInspectLeadModal(lead)"
                         class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1 inline-flex items-center gap-1"
@@ -942,7 +1059,7 @@ function statusBadgeClass(status: Lead['status']) {
               </div>
 
               <div class="space-y-1 text-[11px]">
-                <div class="text-white font-bold">{{ lead.name }} · {{ lead.phone }}</div>
+                <div class="text-white font-bold">{{ lead.name }} · {{ formatPhone(lead.phone) }}</div>
                 <div class="text-[#F5F7FF] flex items-center gap-1">
                   <span class="material-symbols-outlined text-xs">mail</span>
                   <strong :class="lead.email ? 'text-[#F5F7FF]' : 'text-[#F5F7FF]'">{{ lead.email || 'NO EMAIL' }}</strong>
@@ -1028,6 +1145,13 @@ function statusBadgeClass(status: Lead['status']) {
                 <span class="material-symbols-outlined text-xs">upload_file</span>
                 <span>DOC</span>
               </button>
+              <button
+                @click="openLeadHistory(lead)"
+                class="industrial-btn industrial-btn-outline text-[10px] py-2 px-3 cursor-pointer flex items-center justify-center gap-1"
+              >
+                <span class="material-symbols-outlined text-xs">history</span>
+                <span>HISTORY</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1059,7 +1183,7 @@ function statusBadgeClass(status: Lead['status']) {
             </div>
             <div class="space-y-1">
               <div class="text-white font-bold">{{ lead.name }}</div>
-              <div class="text-[#F5F7FF] text-[11px]">{{ lead.phone }}</div>
+              <div class="text-[#F5F7FF] text-[11px]">{{ formatPhone(lead.phone) }}</div>
               <div v-if="lead.products && lead.products.length" class="flex flex-wrap gap-1 pt-1">
                 <span
                   v-for="prod in lead.products"
@@ -1072,7 +1196,16 @@ function statusBadgeClass(status: Lead['status']) {
             </div>
             <div class="flex justify-between items-center pt-2 border-t border-[#26262C] text-[10px] text-[#F5F7FF]">
               <span>EXEC: <strong class="text-white">{{ lead.assignedAgent }}</strong></span>
-              <span>ADDED: {{ lead.dateAdded }}</span>
+              <div class="flex items-center gap-2">
+                <span>ADDED: {{ lead.dateAdded }}</span>
+                <button
+                  @click.stop="openLeadHistory(lead)"
+                  class="industrial-btn industrial-btn-outline text-[9px] px-2 py-1 inline-flex items-center gap-1"
+                >
+                  <span class="material-symbols-outlined text-xs">history</span>
+                  <span>HISTORY</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1104,7 +1237,7 @@ function statusBadgeClass(status: Lead['status']) {
             </div>
             <div class="space-y-1">
               <div class="text-white font-bold">{{ lead.name }}</div>
-              <div class="text-[#F5F7FF] text-[11px]">{{ lead.phone }}</div>
+              <div class="text-[#F5F7FF] text-[11px]">{{ formatPhone(lead.phone) }}</div>
               <div v-if="lead.products && lead.products.length" class="flex flex-wrap gap-1 pt-1">
                 <span
                   v-for="prod in lead.products"
@@ -1117,7 +1250,16 @@ function statusBadgeClass(status: Lead['status']) {
             </div>
             <div class="flex justify-between items-center pt-2 border-t border-[#26262C] text-[10px] text-[#F5F7FF]">
               <span>BUDGET: <strong class="text-white">{{ lead.budget || '—' }}</strong></span>
-              <span>EXEC: <strong class="text-white">{{ lead.assignedAgent }}</strong></span>
+              <div class="flex items-center gap-2">
+                <span>EXEC: <strong class="text-white">{{ lead.assignedAgent }}</strong></span>
+                <button
+                  @click.stop="openLeadHistory(lead)"
+                  class="industrial-btn industrial-btn-outline text-[9px] px-2 py-1 inline-flex items-center gap-1"
+                >
+                  <span class="material-symbols-outlined text-xs">history</span>
+                  <span>HISTORY</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1146,8 +1288,17 @@ function statusBadgeClass(status: Lead['status']) {
                 {{ cust.uid ? 'LINKED' : 'PRE-REGISTERED' }}
               </span>
             </div>
-            <div class="text-[#F5F7FF] text-[11px]">{{ cust.name }} · {{ cust.phone }}</div>
+            <div class="text-[#F5F7FF] text-[11px]">{{ cust.name }} · {{ formatPhone(cust.phone) }}</div>
             <div v-if="cust.email" class="text-[#F5F7FF] text-[10px] truncate">{{ cust.email }}</div>
+            <div class="pt-2 border-t border-[#26262C] flex justify-end">
+              <button
+                @click="openCustomerHistory(cust)"
+                class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1 inline-flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-xs">history</span>
+                <span>HISTORY ({{ getCustomerHistory(cust).length }})</span>
+              </button>
+            </div>
           </div>
 
           <div v-if="leadStore.customers.length === 0" class="industrial-card p-6 text-center text-[#F5F7FF]">
@@ -1166,13 +1317,14 @@ function statusBadgeClass(status: Lead['status']) {
                   <th class="p-3.5">PHONE</th>
                   <th class="p-3.5">EMAIL</th>
                   <th class="p-3.5">ACCOUNT STATUS</th>
+                  <th class="p-3.5 text-right">HISTORY</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#26262C]">
                 <tr v-for="cust in leadStore.customers" :key="cust.id" class="hover:bg-[#17171B]">
                   <td class="p-3.5 text-white font-bold">{{ cust.companyName || '—' }}</td>
                   <td class="p-3.5 text-[#F5F7FF]">{{ cust.name }}</td>
-                  <td class="p-3.5 text-[#F5F7FF]">{{ cust.phone }}</td>
+                  <td class="p-3.5 text-[#F5F7FF]">{{ formatPhone(cust.phone) }}</td>
                   <td class="p-3.5 text-[#F5F7FF]">{{ cust.email || '—' }}</td>
                   <td class="p-3.5">
                     <span
@@ -1182,9 +1334,18 @@ function statusBadgeClass(status: Lead['status']) {
                       {{ cust.uid ? 'LINKED' : 'PRE-REGISTERED' }}
                     </span>
                   </td>
+                  <td class="p-3.5 text-right whitespace-nowrap">
+                    <button
+                      @click="openCustomerHistory(cust)"
+                      class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1 inline-flex items-center gap-1"
+                    >
+                      <span class="material-symbols-outlined text-xs">history</span>
+                      <span>HISTORY ({{ getCustomerHistory(cust).length }})</span>
+                    </button>
+                  </td>
                 </tr>
                 <tr v-if="leadStore.customers.length === 0">
-                  <td colspan="5" class="p-8 text-center text-[#F5F7FF]">
+                  <td colspan="6" class="p-8 text-center text-[#F5F7FF]">
                     NO CUSTOMERS REGISTERED YET.
                   </td>
                 </tr>
@@ -1194,7 +1355,10 @@ function statusBadgeClass(status: Lead['status']) {
         </div>
       </div>
 
-      <!-- TAB 6: USERS & ROLE MANAGEMENT (FOUNDER ONLY) -->
+      <!-- TAB 6: CUSTOMER TRACKING & WAITING TIME -->
+      <CustomerTrackingPanel v-else-if="activeTab === 'TRACKING'" />
+
+      <!-- TAB 7: USERS & ROLE MANAGEMENT (FOUNDER ONLY) -->
       <div v-else-if="activeTab === 'USERS' && authStore.isFounder" class="space-y-6 font-mono text-xs">
         <div class="p-4 bg-[#101012] border border-[#26262C] flex justify-between items-center">
           <span class="text-white font-bold">// ORG USERS & ROLE MANAGEMENT</span>
@@ -1216,20 +1380,28 @@ function statusBadgeClass(status: Lead['status']) {
               <span class="text-[9px] text-[#F5F7FF] font-bold uppercase shrink-0">{{ u.userType }}</span>
             </div>
             <div class="text-[#F5F7FF] text-[10px]">
-              {{ u.phone || 'No phone' }} · {{ u.companyName || 'No company' }}
+              {{ u.phone ? formatPhone(u.phone) : 'No phone' }} · {{ u.companyName || 'No company' }}
             </div>
-            <div class="pt-1">
+            <div class="pt-1 flex items-center gap-2">
               <select
                 :value="u.userType"
                 :disabled="u.uid === authStore.userProfile?.uid"
                 @change="handleUserTypeChange(u, $event)"
                 aria-label="Change user type"
-                class="w-full px-2.5 py-1.5 text-[10px] font-bold uppercase bg-[#0A0A0C] border border-[#26262C] text-white cursor-pointer disabled:opacity-50"
+                class="flex-1 px-2.5 py-1.5 text-[10px] font-bold uppercase bg-[#0A0A0C] border border-[#26262C] text-white cursor-pointer disabled:opacity-50"
               >
                 <option value="CUSTOMER">CUSTOMER</option>
+                <option value="FOUNDERS_OFFICE">FOUNDERS_OFFICE</option>
                 <option value="CO_FOUNDER">CO_FOUNDER</option>
                 <option value="FOUNDER">FOUNDER</option>
               </select>
+              <button
+                @click="openUserHistory(u)"
+                class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1.5 inline-flex items-center gap-1 shrink-0"
+              >
+                <span class="material-symbols-outlined text-xs">history</span>
+                <span>HISTORY ({{ getUserHistory(u).length }})</span>
+              </button>
             </div>
           </div>
           <div v-if="leadStore.allUsers.length === 0" class="industrial-card p-6 text-center text-[#F5F7FF]">
@@ -1248,13 +1420,14 @@ function statusBadgeClass(status: Lead['status']) {
                   <th class="p-3.5">PHONE</th>
                   <th class="p-3.5">COMPANY / ORG</th>
                   <th class="p-3.5">USER TYPE</th>
+                  <th class="p-3.5 text-right">HISTORY</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#26262C]">
                 <tr v-for="u in leadStore.allUsers" :key="u.uid" class="hover:bg-[#17171B]">
                   <td class="p-3.5 text-white font-bold">{{ u.fullName }}</td>
                   <td class="p-3.5 text-[#F5F7FF]">{{ u.email }}</td>
-                  <td class="p-3.5 text-[#F5F7FF]">{{ u.phone || '—' }}</td>
+                  <td class="p-3.5 text-[#F5F7FF]">{{ u.phone ? formatPhone(u.phone) : '—' }}</td>
                   <td class="p-3.5 text-[#F5F7FF]">{{ u.companyName || '—' }}</td>
                   <td class="p-3.5">
                     <select
@@ -1265,67 +1438,28 @@ function statusBadgeClass(status: Lead['status']) {
                       class="px-2.5 py-1 text-[10px] font-bold uppercase bg-[#0A0A0C] border border-[#26262C] text-white cursor-pointer disabled:opacity-50"
                     >
                       <option value="CUSTOMER">CUSTOMER</option>
+                      <option value="FOUNDERS_OFFICE">FOUNDERS_OFFICE</option>
                       <option value="CO_FOUNDER">CO_FOUNDER</option>
                       <option value="FOUNDER">FOUNDER</option>
                     </select>
                   </td>
+                  <td class="p-3.5 text-right whitespace-nowrap">
+                    <button
+                      @click="openUserHistory(u)"
+                      class="industrial-btn industrial-btn-outline text-[10px] px-2.5 py-1 inline-flex items-center gap-1"
+                    >
+                      <span class="material-symbols-outlined text-xs">history</span>
+                      <span>HISTORY ({{ getUserHistory(u).length }})</span>
+                    </button>
+                  </td>
                 </tr>
                 <tr v-if="leadStore.allUsers.length === 0">
-                  <td colspan="5" class="p-8 text-center text-[#F5F7FF]">
+                  <td colspan="6" class="p-8 text-center text-[#F5F7FF]">
                     NO USERS FOUND.
                   </td>
                 </tr>
               </tbody>
             </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- INLINE AUDIT TRAIL -->
-      <div class="industrial-card p-4 sm:p-5 space-y-3 font-mono text-xs">
-        <div class="flex items-center justify-between pb-2.5 border-b border-[#26262C]">
-          <span class="text-xs text-[#F5F7FF] font-bold tracking-widest uppercase flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-sm">history</span>
-            AUDIT TRAIL
-          </span>
-          <span class="text-[10px] text-[#F5F7FF]">{{ leadStore.auditLogs.length }} EVENTS</span>
-        </div>
-
-        <div v-if="leadStore.auditLogs.length === 0" class="p-4 text-center text-[#F5F7FF]">
-          NO AUDIT LOGS RECORDED YET.
-        </div>
-
-        <div v-else class="space-y-2.5">
-          <div
-            v-for="log in leadStore.auditLogs"
-            :key="log.id"
-            class="p-3 bg-[#0A0A0C] border border-[#26262C] space-y-1.5"
-          >
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#26262C] pb-1.5">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span
-                  class="px-2 py-0.5 text-[9px] font-bold uppercase border"
-                  :class="
-                    log.action === 'CREATED'
-                      ? 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-                      : log.action === 'DELETED'
-                        ? 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-                        : 'bg-[#F5F7FF]/20 text-[#F5F7FF] border-[#F5F7FF]/40'
-                  "
-                >
-                  {{ log.action }}
-                </span>
-                <span class="text-white font-bold text-xs">{{ log.company || log.leadId }}</span>
-                <span v-if="log.leadName" class="text-[#F5F7FF] text-[10px]">({{ log.leadName }})</span>
-              </div>
-              <span class="text-[10px] text-[#F5F7FF]">{{ formatDate(log.timestamp) }}</span>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-1.5 text-[10px] text-[#F5F7FF]">
-              <div>ACTOR: <strong class="text-white">{{ log.actorName }}</strong> ({{ log.actorEmail }})</div>
-              <div>ROLE: <strong class="text-[#F5F7FF]">{{ log.actorRole }}</strong></div>
-              <div class="sm:col-span-2 text-[#F5F7FF]">{{ log.details }}</div>
-            </div>
           </div>
         </div>
       </div>
@@ -1336,7 +1470,7 @@ function statusBadgeClass(status: Lead['status']) {
     <!-- DEDICATED DASHBOARD FOOTER -->
     <footer class="bg-[#101012] border-t border-[#26262C] py-6 px-4 md:px-10 font-mono text-[10px] text-[#F5F7FF] flex flex-col sm:flex-row items-center justify-between gap-3 mt-auto">
       <div class="flex flex-wrap items-center gap-3">
-        <span>SHADOWVERSE SOVEREIGN PRIVATE CLOUD // {{ authStore.isFounderOrCoFounder ? 'LEAD MANAGEMENT DASHBOARD' : 'CUSTOMER DASHBOARD' }}</span>
+        <span>SHADOWVERSE SOVEREIGN PRIVATE CLOUD // {{ authStore.canManageLeads ? 'LEAD MANAGEMENT DASHBOARD' : 'CUSTOMER DASHBOARD' }}</span>
       </div>
       <div>
         <span>IMAGINED BY <strong class="text-white">SAJITHINDRA</strong> · PROGRAMMED BY <strong class="text-[#F5F7FF]">SURVMONX LLP</strong></span>
@@ -1356,6 +1490,15 @@ function statusBadgeClass(status: Lead['status']) {
       :lead="pipelineActionLead"
       :mode="pipelineActionMode"
       @close="pipelineActionLead = null"
+    />
+
+    <!-- Entity History Modal (Leads, Customers, Users) -->
+    <EntityHistoryModal
+      v-if="historyTarget"
+      :title="historyTarget.title"
+      :subtitle="historyTarget.subtitle"
+      :entries="historyTarget.entries"
+      @close="historyTarget = null"
     />
 
     <!-- Toast Layer -->

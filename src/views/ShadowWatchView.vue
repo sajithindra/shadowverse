@@ -5,8 +5,8 @@ import HeaderNav from '../components/HeaderNav.vue'
 import FooterSection from '../components/FooterSection.vue'
 import IndustrialToast from '../components/IndustrialToast.vue'
 import ContactBar from '../components/ContactBar.vue'
-import { useToast } from '../composables/useToast'
-import { isValidEmail, isValidPhone, isValidName } from '../utils/validators'
+import ShadowWatch3DModel from '../components/ShadowWatch3DModel.vue'
+import { SHADOWWATCH_PRICING_ROWS } from '../data/shadowwatchPricing'
 
 // Async Modals matching project standard
 const PrivacyPolicyModal = defineAsyncComponent(() => import('../components/PrivacyPolicyModal.vue'))
@@ -16,7 +16,6 @@ const GoogleSignInModal = defineAsyncComponent(() => import('../components/Googl
 const ScalabilityModal = defineAsyncComponent(() => import('../components/ScalabilityModal.vue'))
 
 const router = useRouter()
-const { showToast } = useToast()
 
 // Modal States
 const showSignInModal = ref(false)
@@ -25,55 +24,6 @@ const showTermsModal = ref(false)
 const showDpdpPortalModal = ref(false)
 const showScalabilityModal = ref(false)
 const activeScalabilitySlide = ref(1)
-
-// Inquiry form state with validation
-const formName = ref('')
-const formEmail = ref('')
-const formPhone = ref('')
-const formCams = ref('500')
-const formMessage = ref('')
-const formErrors = ref<Record<string, string>>({})
-const formSubmitted = ref(false)
-
-function submitInquiry() {
-  formErrors.value = {}
-  if (!isValidName(formName.value)) {
-    formErrors.value.name = 'Please provide a valid contact name (at least 2 characters)'
-  }
-  if (!formEmail.value.trim()) {
-    formErrors.value.email = 'Work email is required'
-  } else if (!isValidEmail(formEmail.value.trim())) {
-    formErrors.value.email = 'Please provide a valid email address'
-  }
-  if (formPhone.value.trim() && !isValidPhone(formPhone.value.trim())) {
-    formErrors.value.phone = 'Please provide a valid phone number (10–15 digits)'
-  }
-
-  if (Object.keys(formErrors.value).length > 0) {
-    showToast({
-      title: 'VALIDATION FAILED',
-      message: 'Please resolve errors in the inquiry form.',
-      type: 'ALERT',
-    })
-    return
-  }
-
-  formSubmitted.value = true
-  showToast({
-    title: 'INQUIRY LOGGED',
-    message: 'ShadowWatch compliance & deployment parameters recorded. Engineering dispatch scheduled.',
-    type: 'SUCCESS',
-  })
-}
-
-function resetForm() {
-  formSubmitted.value = false
-  formName.value = ''
-  formEmail.value = ''
-  formPhone.value = ''
-  formMessage.value = ''
-  formErrors.value = {}
-}
 
 // ── ACCREDITATIONS & REGULATORY MANDATES ──
 interface AccreditationItem {
@@ -95,7 +45,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'Digital Personal Data Protection Act, 2023',
     authority: 'Government of India · Data Protection Board',
     statutoryRef: 'DPDP Act 2023, Sections 8(5), 9 & Data Localization Mandates',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'gavel',
     summary:
       'Enforces sovereign local data residency for CCTV footage and biometric records. Eliminates public cloud processor liability, cross-border transmission breaches, and ₹250 Cr statutory non-compliance exposure.',
@@ -112,7 +62,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'STQC & MeitY Hardware Reliability & Security Certification',
     authority: 'Ministry of Electronics and Information Technology (MeitY)',
     statutoryRef: 'MeitY Public Procurement Order · STQC CCTV Security Guidelines',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'verified',
     summary:
       'Maintains an active Equipment Security and Reliability (ESR) compliance register across all cameras on the network. Audits firmware for backdoor risks, enforces credential rotation, and segregates non-certified legacy devices.',
@@ -129,7 +79,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'Bharatiya Sakshya Adhiniyam (BSA) Section 63 Evidence Standard',
     authority: 'Supreme Court & High Courts of India · Forensic Evidence Mandates',
     statutoryRef: 'BSA 2023, Section 63 (Admissibility of Electronic Records)',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'verified_user',
     summary:
       'Automates generation of court-admissible electronic evidence packages. Every exported video clip includes cryptographic SHA-256 container hashes, microsecond timestamp watermarking, and an automated electronic certificate.',
@@ -146,7 +96,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'ISO/IEC 27001:2022 & ISO/IEC 27701:2019 Information Security',
     authority: 'International Organization for Standardization · Quality Certifications',
     statutoryRef: 'Annex A.11 Physical Security & A.12 Operations Security',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'shield',
     summary:
       'Provides systematic enterprise governance for video security operations. Implements zero-trust role boundaries, segregated management subnets, and cryptographically verified system logs.',
@@ -163,7 +113,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'Life Safety Code & Fire Alarm Interlock (NFPA & NBC India)',
     authority: 'National Building Code of India (Part 4) · NFPA 72 & 101 Standards',
     statutoryRef: 'NBC 2016 Fire & Life Safety · NFPA 101 Emergency Egress Regulations',
-    accent: '#F5F7FF',
+    accent: '#FB7185',
     icon: 'local_fire_department',
     summary:
       'Enforces real-time life safety compliance by continuously inspecting fire exit routes, stairwells, and emergency doors. Interlocks with Fire Alarm Control Panels for automated visual verification and fail-safe door unlocks.',
@@ -180,7 +130,7 @@ const accreditationsList: AccreditationItem[] = [
     title: 'Workplace Safety & Occupational Health (Factories Act / OSHA)',
     authority: 'Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)',
     statutoryRef: 'Factories Act 1948, Sections 21-41 · Occupational Safety Mandates',
-    accent: '#F5F7FF',
+    accent: '#E5B869',
     icon: 'engineering',
     summary:
       'Automates continuous inspection of high-hazard zones, cleanrooms, and industrial floors. Detects missing safety gear, unauthorized personnel in restricted machine bays, and slip/fall hazards in real time.',
@@ -214,7 +164,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'EGRESS_OBSTRUCTION',
     title: 'Fire Exit Stairwell Blocked by Staged Pallets',
     severity: 'CRITICAL',
-    severityColor: '#F5F7FF',
+    severityColor: '#FB7185',
     timestamp: '15:38:22 IST',
     locus: 'Stairwell B — Ground Floor North Egress',
     camera: 'CAM-04 [Hikvision 4K Dome]',
@@ -227,7 +177,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'DPDP_UNAUTH_EXPORT',
     title: 'Footage Export Attempt Without Registered DPO Token',
     severity: 'CRITICAL',
-    severityColor: '#F5F7FF',
+    severityColor: '#FB7185',
     timestamp: '15:32:05 IST',
     locus: 'Sub-Division Console #02 (Operator Terminal)',
     camera: 'SYSTEM [Video Forensic Exporter]',
@@ -240,7 +190,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'TAILGATE_PROXY_ENTRY',
     title: 'Secondary Unbadged Person Following Turnstile Badge',
     severity: 'MAJOR',
-    severityColor: '#F5F7FF',
+    severityColor: '#38BDF8',
     timestamp: '15:24:41 IST',
     locus: 'East Secure Turnstile Bank — Gate 1',
     camera: 'CAM-11 [Axis Biometric Face Interlock]',
@@ -253,7 +203,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'STQC_LEGACY_QUARANTINE',
     title: 'Non-Certified Camera Detected on Core LAN',
     severity: 'MAJOR',
-    severityColor: '#F5F7FF',
+    severityColor: '#60A5FA',
     timestamp: '15:10:19 IST',
     locus: 'Perimeter Boundary Fence Subnet',
     camera: 'CAM-38 [Uncertified Legacy IP Encoder]',
@@ -266,7 +216,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'PPE_SAFETY_DEFICIT',
     title: 'Missing Mandatory Hardhat & High-Vis Vest in Active Crane Zone',
     severity: 'WARNING',
-    severityColor: '#F5F7FF',
+    severityColor: '#E5B869',
     timestamp: '14:58:30 IST',
     locus: 'Heavy Fabrication Bay 3 (Overhead Crane Locus)',
     camera: 'CAM-19 [Dahua 1080p Industrial]',
@@ -279,7 +229,7 @@ const realtimeViolations: ViolationIncident[] = [
     code: 'LENS_OCCLUSION_TAMPER',
     title: 'Sudden Video Signal Blindness / Spray Paint Tamper Detected',
     severity: 'CRITICAL',
-    severityColor: '#F5F7FF',
+    severityColor: '#FB7185',
     timestamp: '14:41:12 IST',
     locus: 'Secure Outer Perimeter Wall — Sector 7',
     camera: 'CAM-09 [CP Plus Thermal Multi-Sensor]',
@@ -307,7 +257,7 @@ const reportingTiers: ReportingTier[] = [
     title: 'Instant Autonomous Alert & Physical Loop Dispatch',
     cadence: '< 50 Milliseconds',
     audience: 'Duty Officers · Physical Security Control · Automation Relays',
-    accent: '#F5F7FF',
+    accent: '#FB7185',
     icon: 'bolt',
     description:
       'Immediate sub-second reaction upon detecting a statutory breach. Triggers on-screen popups on video walls, sends priority alerts via WhatsApp/SMS, and signals physical building actuators (magnetic doors, AHU dampers, turnstiles).',
@@ -323,7 +273,7 @@ const reportingTiers: ReportingTier[] = [
     title: 'Daily Operational Compliance & Shift Digest',
     cadence: 'Daily at 00:00 / Shift End',
     audience: 'Facility Directors · Shift In-Charge · Safety Marshals',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'event_note',
     description:
       'Aggregated summary of all facility safety breaches, perimeter events, and attendance muster rolls. Flags recurrent choke points and highlights equipment anomalies before shift handover.',
@@ -339,7 +289,7 @@ const reportingTiers: ReportingTier[] = [
     title: 'Monthly Departmental Compliance Scorecards',
     cadence: 'Monthly on 1st',
     audience: 'Executive Leadership · Department Heads · Oversight Boards',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'analytics',
     description:
       'High-level governance scorecards ranking departments by regulatory adherence. Compares camera uptime SLAs, identifies vulnerable physical zones, and tracks hardware lifecycle certifications.',
@@ -355,7 +305,7 @@ const reportingTiers: ReportingTier[] = [
     title: 'Statutory DPO Packs & BSA Section 63 Evidence Dossiers',
     cadence: 'Quarterly / On Judicial Demand',
     audience: 'Data Protection Officer (DPO) · Legal Counsel · Judicial Courts',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'account_balance',
     description:
       'Official statutory reporting dossiers. Delivers cryptographically sealed audit trails to Data Protection Officers for DPDP Act audit filings, alongside court-certified evidence packages for judicial hearings.',
@@ -394,7 +344,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// STATUTORY COMPLIANCE',
     title: 'DPDP Act (2023) Sovereign Compliance Architecture',
     subtitle: 'Air-gapped on-premise data localization with immutable audit protection',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'gavel',
     badge: 'DPDP ACT 2023 COMPLIANT',
     specs: [
@@ -417,7 +367,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// LEGAL & EVIDENCE',
     title: 'Bharatiya Sakshya Adhiniyam (BSA) Section 63 Evidence Ledger',
     subtitle: 'Automated court-admissible forensic packages with cryptographic proof',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'verified_user',
     badge: 'COURT ADMISSIBLE',
     specs: [
@@ -440,7 +390,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// HARDWARE GOVERNANCE',
     title: 'ESR & STQC Hardware Security Compliance Register',
     subtitle: 'Fleet-wide inventory auditing of camera vulnerabilities and certifications',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'verified',
     badge: 'SECURITY AUDIT REGISTER',
     specs: [
@@ -465,7 +415,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// PHYSICAL INTEGRATIONS',
     title: 'Biometric Access & Multi-Factor Turnstile Interlock',
     subtitle: 'Cross-verifies biometric sensor scans against live camera facial vectors',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'fingerprint',
     badge: 'ZERO-TRUST ACCESS',
     specs: [
@@ -488,7 +438,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// PHYSICAL INTEGRATIONS',
     title: 'Fire Alarm Control Panel (FACP) & Life Safety Automation',
     subtitle: 'Direct hardware loop with building fire panels, smoke sensors, and egress routes',
-    accent: '#F5F7FF',
+    accent: '#FB7185',
     icon: 'local_fire_department',
     badge: 'LIFE SAFETY AUTOMATION',
     specs: [
@@ -511,7 +461,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// PHYSICAL INTEGRATIONS',
     title: 'HVAC & Environmental Building Management (BMS)',
     subtitle: 'Automated smoke isolation, contaminant lockdown, and occupancy modulation',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'hvac',
     badge: 'BMS AUTOMATION',
     specs: [
@@ -536,7 +486,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// STREAM INGESTION',
     title: 'Universal Multi-Vendor Camera Ingestion (12,000+ Streams)',
     subtitle: 'Zero camera replacement: connects to any manufacturer’s existing cameras',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'videocam',
     badge: '12,000+ STREAMS',
     specs: [
@@ -559,7 +509,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// CORE ENGINE',
     title: 'Bidirectional Read/Write Telemetry & State Hub',
     subtitle: 'Central governance hexagonal hub managing alerts, state, and forensic write-backs',
-    accent: '#F5F7FF',
+    accent: '#2DD4BF',
     icon: 'sync_alt',
     badge: 'BIDIRECTIONAL HUB',
     specs: [
@@ -584,7 +534,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// OPERATOR CONSOLE',
     title: 'Multi-Branch Unified Video Wall & Matrix Console',
     subtitle: 'Single pane of glass across hundreds of remote sites and thousands of cameras',
-    accent: '#F5F7FF',
+    accent: '#60A5FA',
     icon: 'grid_view',
     badge: 'UNIFIED VMS',
     specs: [
@@ -607,7 +557,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// POLICING FORENSICS',
     title: '"Palantir for Policing" Forensic Investigation Console',
     subtitle: 'Natural language search, photo matching, trajectory mapping, and case graphs',
-    accent: '#F5F7FF',
+    accent: '#A5B4FC',
     icon: 'local_police',
     badge: 'INVESTIGATOR SUITE',
     specs: [
@@ -632,7 +582,7 @@ const propertiesList: PropertyCard[] = [
     categoryLabel: '// HARDWARE BENCHMARKS',
     title: 'GPU-Accelerated Throughput & Hardware Scaling Benchmarks',
     subtitle: 'Direct hardware specifications and verified camera stream capacities',
-    accent: '#F5F7FF',
+    accent: '#38BDF8',
     icon: 'developer_board',
     badge: 'VERIFIED BENCHMARKS',
     specs: [
@@ -669,6 +619,20 @@ const hardwareTable = [
   { tier: 'Hyperscale Cluster', gpu: 'NVIDIA A100', vram: '80 GB', streams480p: '1000 – 1200', streams720p: '500 – 650', streams1080p: '270 – 340', role: 'National Security Command' },
 ]
 
+// Four-Tier Plan Comparison Matrix (One-Time Perpetual Licensing)
+const pricingComparisonRows = SHADOWWATCH_PRICING_ROWS
+
+function cellTone(val: string, isRecommendedCol = false) {
+  if (val.startsWith('✓') || val === 'FREE LIFETIME') {
+    return isRecommendedCol ? 'text-[#2DD4BF] font-bold' : 'text-[#2DD4BF]'
+  }
+  if (val.startsWith('✗')) return 'text-[#8992AA]'
+  if (val.startsWith('Excluded') || val.startsWith('Separate Product')) return 'text-[#8992AA] italic'
+  if (val === 'ShadowWatch Only') return 'text-[#A5B4FC] font-bold'
+  if (val === 'ShadowVerse + ShadowWatch') return 'text-[#2DD4BF] font-bold'
+  return isRecommendedCol ? 'text-white font-bold' : 'text-[#F5F7FF]'
+}
+
 function handleOpenScalability() {
   router.push('/scalability/1')
 }
@@ -679,7 +643,7 @@ function handleOpenSiteSignIn() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans antialiased selection:bg-[#F5F7FF] selection:text-[#101012] flex flex-col overflow-x-hidden">
+  <div class="sv-page flex flex-col">
     
     <!-- Top Global App Bar -->
     <HeaderNav
@@ -688,7 +652,7 @@ function handleOpenSiteSignIn() {
     />
 
     <!-- Main Content Area -->
-    <main class="flex-1 pt-18 md:pt-24 pb-28 xl:pb-16">
+    <main id="main-content" class="flex-1 pt-18 md:pt-24 pb-28 xl:pb-16">
       
       <!-- HERO & COMPLIANCE EXECUTIVE HEADER -->
       <section class="py-8 sm:py-12 md:py-16 px-3 sm:px-6 md:px-12 lg:px-20 border-b border-[#26262C] bg-gradient-to-b from-[#101012] via-[#0A0A0C] to-[#0A0A0C] relative">
@@ -696,62 +660,62 @@ function handleOpenSiteSignIn() {
           
           <!-- Breadcrumb Navigation & Sovereignty Tag -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-            <div class="flex items-center gap-2 text-[#F5F7FF] flex-wrap">
+            <div class="flex items-center gap-2 text-[#8992AA] flex-wrap">
               <router-link to="/" class="hover:text-white transition-colors flex items-center gap-1">
                 <span class="material-symbols-outlined text-sm">home</span>
                 <span>HOME</span>
               </router-link>
               <span>/</span>
-              <span class="text-[#F5F7FF] font-bold">SHADOWWATCH</span>
+              <span class="text-[#38BDF8] font-bold">SHADOWWATCH</span>
               <span>/</span>
-              <span class="text-[#F5F7FF] font-bold">COMPLIANCE &amp; ACCREDITATIONS</span>
+              <span class="text-[#B8C0D9] font-bold">COMPLIANCE &amp; ACCREDITATIONS</span>
             </div>
 
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF]/30 text-[#F5F7FF] font-bold tracking-wider uppercase text-[10px] w-fit">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#F5F7FF] animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#2DD4BF]/10 border border-[#2DD4BF]/40 text-[#2DD4BF] font-bold tracking-wider uppercase text-[10px] w-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse"></span>
               <span>SOVEREIGN SURVEILLANCE &amp; COMPLIANCE</span>
             </div>
           </div>
 
           <!-- Hero Main Title -->
           <div class="max-w-4xl space-y-4">
-            <div class="section-tag text-xs font-bold font-mono text-[#F5F7FF]">
+            <div class="section-tag text-xs font-bold font-mono">
               // SOVEREIGN REGULATORY ACCREDITATION &amp; COMPLIANCE PLATFORM
             </div>
             
             <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[1.1] sm:leading-[1.08] break-words">
               SHADOWWATCH<br />
-              <span style="color: #F5F7FF">COMPLIANCE &amp; ACCREDITATION</span><br />
+              <span class="text-[#38BDF8]">COMPLIANCE &amp; ACCREDITATION</span><br />
               <span>SURVEILLANCE PLATFORM</span>
             </h1>
 
-            <p class="text-[#F5F7FF] text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
-              The sovereign video management system (VMS) built for <strong>statutory accreditation, real-time violation reporting, and continuous physical compliance</strong>. Aggregates up to 12,000+ cameras, validates physical safety codes across <strong>biometric turnstiles, fire panels, and HVAC systems</strong>, and generates tamper-evident legal audit packs—100% on-premises without third-party cloud leaks.
+            <p class="text-[#B8C0D9] text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
+              The sovereign video management system (VMS) built for <strong class="text-white">statutory accreditation, real-time violation reporting, and continuous physical compliance</strong>. Aggregates up to 12,000+ cameras, validates physical safety codes across <strong class="text-white">biometric turnstiles, fire panels, and HVAC systems</strong>, and generates tamper-evident legal audit packs—100% on-premises without third-party cloud leaks.
             </p>
           </div>
 
           <!-- Accredited Frameworks Ribbon Badges -->
           <div class="pt-2">
-            <div class="text-[10px] font-mono uppercase tracking-widest text-[#F5F7FF] mb-2 font-bold">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-[#8992AA] mb-2 font-bold">
               // RECOGNIZED STATUTORY ACCREDITATIONS &amp; REGULATORY FRAMEWORKS
             </div>
             <div class="flex flex-wrap gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#A5B4FC]/10 border border-[#A5B4FC]/40 text-[#A5B4FC] font-bold">
                 ✓ DPDP ACT 2023 (DATA RESIDENCY)
               </span>
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#38BDF8]/10 border border-[#38BDF8]/40 text-[#38BDF8] font-bold">
                 ✓ STQC / MEITY ESR HARDWARE REGISTER
               </span>
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-white font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#2DD4BF]/10 border border-[#2DD4BF]/40 text-[#2DD4BF] font-bold">
                 ✓ BSA SEC 63 DIGITAL EVIDENCE
               </span>
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#60A5FA]/10 border border-[#60A5FA]/40 text-[#60A5FA] font-bold">
                 ✓ ISO/IEC 27001 &amp; 27701
               </span>
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#FB7185]/10 border border-[#FB7185]/40 text-[#FB7185] font-bold">
                 ✓ NFPA 72/101 &amp; NBC LIFE SAFETY
               </span>
-              <span class="px-2 sm:px-2.5 py-1 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+              <span class="px-2 sm:px-2.5 py-1 bg-[#E5B869]/10 border border-[#E5B869]/40 text-[#E5B869] font-bold">
                 ✓ FACTORIES ACT / OSHA
               </span>
             </div>
@@ -759,33 +723,36 @@ function handleOpenSiteSignIn() {
 
           <!-- 4 Core Metric Callout Boxes -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 pt-2 font-mono">
-            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#F5F7FF] shadow-lg">
-              <span class="text-[9px] sm:text-[10px] text-[#F5F7FF] uppercase font-bold block">// COMPLIANCE RESIDENCY</span>
+            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#2DD4BF] shadow-lg">
+              <span class="text-[9px] sm:text-[10px] text-[#2DD4BF] uppercase font-bold block">// COMPLIANCE RESIDENCY</span>
               <div class="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-1">100%</div>
-              <span class="text-[11px] sm:text-xs text-[#F5F7FF] mt-0.5 block leading-tight">Air-Gapped Premise Storage</span>
+              <span class="text-[11px] sm:text-xs text-[#B8C0D9] mt-0.5 block leading-tight">Air-Gapped Premise Storage</span>
             </div>
 
-            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#F5F7FF] shadow-lg">
-              <span class="text-[9px] sm:text-[10px] text-[#F5F7FF] uppercase font-bold block">// REAL-TIME VIOLATION ALERT</span>
+            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#38BDF8] shadow-lg">
+              <span class="text-[9px] sm:text-[10px] text-[#38BDF8] uppercase font-bold block">// REAL-TIME VIOLATION ALERT</span>
               <div class="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-1">&lt; 50 ms</div>
-              <span class="text-[11px] sm:text-xs text-[#F5F7FF] mt-0.5 block leading-tight">Detection-to-Report Latency</span>
+              <span class="text-[11px] sm:text-xs text-[#B8C0D9] mt-0.5 block leading-tight">Detection-to-Report Latency</span>
             </div>
 
-            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#F5F7FF] shadow-lg">
-              <span class="text-[9px] sm:text-[10px] text-[#F5F7FF] uppercase font-bold block">// COURT ADMISSIBILITY</span>
+            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#A5B4FC] shadow-lg">
+              <span class="text-[9px] sm:text-[10px] text-[#A5B4FC] uppercase font-bold block">// COURT ADMISSIBILITY</span>
               <div class="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-1">SHA-256</div>
-              <span class="text-[11px] sm:text-xs text-[#F5F7FF] mt-0.5 block leading-tight">BSA Sec 63 Sealed Evidence</span>
+              <span class="text-[11px] sm:text-xs text-[#B8C0D9] mt-0.5 block leading-tight">BSA Sec 63 Sealed Evidence</span>
             </div>
 
-            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#F5F7FF] shadow-lg">
-              <span class="text-[9px] sm:text-[10px] text-[#F5F7FF] uppercase font-bold block">// FACILITY INTERLOCKS</span>
+            <div class="industrial-card p-3 sm:p-4 bg-[#101012] border-l-4 border-l-[#60A5FA] shadow-lg">
+              <span class="text-[9px] sm:text-[10px] text-[#60A5FA] uppercase font-bold block">// FACILITY INTERLOCKS</span>
               <div class="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-1">3-WAY</div>
-              <span class="text-[11px] sm:text-xs text-[#F5F7FF] mt-0.5 block leading-tight">Biometric · Fire · HVAC Loops</span>
+              <span class="text-[11px] sm:text-xs text-[#B8C0D9] mt-0.5 block leading-tight">Biometric · Fire · HVAC Loops</span>
             </div>
           </div>
 
         </div>
       </section>
+
+      <!-- LIVE 3D SYSTEM ARCHITECTURE MODEL -->
+      <ShadowWatch3DModel />
 
       <!-- SECTION 1: STATUTORY ACCREDITATIONS & REGULATORY MANDATES -->
       <section class="py-10 sm:py-16 md:py-20 px-3 sm:px-6 md:px-12 lg:px-20 border-b border-[#26262C] bg-[#0A0A0C]">
@@ -838,7 +805,7 @@ function handleOpenSiteSignIn() {
                   <h3 class="text-base sm:text-lg font-black text-white leading-snug">
                     {{ item.title }}
                   </h3>
-                  <div class="text-[10px] sm:text-[11px] font-mono text-[#F5F7FF] mt-0.5">
+                  <div class="text-[10px] sm:text-[11px] font-mono text-[#8992AA] mt-0.5">
                     {{ item.authority }}
                   </div>
                   <div class="text-[10px] font-mono mt-1 font-bold" :style="{ color: item.accent }">
@@ -846,7 +813,7 @@ function handleOpenSiteSignIn() {
                   </div>
                 </div>
 
-                <p class="text-[#F5F7FF] text-xs leading-relaxed">
+                <p class="text-[#B8C0D9] text-xs leading-relaxed">
                   {{ item.summary }}
                 </p>
               </div>
@@ -855,7 +822,7 @@ function handleOpenSiteSignIn() {
                 <div
                   v-for="(prov, pIdx) in item.provisions"
                   :key="pIdx"
-                  class="flex items-start gap-1.5 text-[#F5F7FF]"
+                  class="flex items-start gap-1.5 text-[#B8C0D9]"
                 >
                   <span :style="{ color: item.accent }">✓</span>
                   <span>{{ prov }}</span>
@@ -877,9 +844,9 @@ function handleOpenSiteSignIn() {
             </div>
             <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-white tracking-tight leading-tight">
               REAL-TIME COMPLIANCE VIOLATION DETECTION<br />
-              <span style="color: #F5F7FF">&amp; AUTOMATED REPORTING</span>
+              <span class="text-[#38BDF8]">&amp; AUTOMATED REPORTING</span>
             </h2>
-            <p class="text-[#F5F7FF] text-xs sm:text-sm md:text-base leading-relaxed">
+            <p class="text-[#B8C0D9] text-xs sm:text-sm md:text-base leading-relaxed">
               ShadowWatch evaluates video streams and physical sensor states every millisecond. When a safety code, perimeter rule, or privacy protocol is breached, it raises instant alerts and generates automated compliance dossiers.
             </p>
           </div>
@@ -888,12 +855,12 @@ function handleOpenSiteSignIn() {
           <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border border-[#26262C] shadow-2xl font-mono">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 sm:pb-4 border-b border-[#26262C]">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#F5F7FF] animate-ping shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FB7185] animate-ping shrink-0"></span>
                 <span class="text-[11px] sm:text-xs font-black text-white uppercase tracking-wider">
                   SHADOWWATCH REAL-TIME COMPLIANCE VIOLATION FEED
                 </span>
               </div>
-              <div class="text-[10px] sm:text-[11px] text-[#F5F7FF] font-bold bg-[#F5F7FF]/10 px-2 py-0.5 sm:px-2.5 sm:py-1 border border-[#F5F7FF]/30 w-fit">
+              <div class="text-[10px] sm:text-[11px] text-[#2DD4BF] font-bold bg-[#2DD4BF]/10 px-2 py-0.5 sm:px-2.5 sm:py-1 border border-[#2DD4BF]/30 w-fit">
                 ACTIVE MONITORING · &lt; 50 MS INFERENCE DISPATCH
               </div>
             </div>
@@ -923,24 +890,24 @@ function handleOpenSiteSignIn() {
                       <span class="text-xs font-bold text-white">{{ viol.title }}</span>
                     </div>
 
-                    <div class="text-[10px] sm:text-[11px] text-[#F5F7FF] flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5">
+                    <div class="text-[10px] sm:text-[11px] text-[#8992AA] flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5">
                       <span>Locus: <strong class="text-[#F5F7FF]">{{ viol.locus }}</strong></span>
                       <span>•</span>
-                      <span>Source: <strong class="text-[#F5F7FF]">{{ viol.camera }}</strong></span>
+                      <span>Source: <strong class="text-[#B8C0D9]">{{ viol.camera }}</strong></span>
                       <span>•</span>
-                      <span class="text-[#F5F7FF]">Rule: <strong>{{ viol.statutoryRule }}</strong></span>
+                      <span class="text-[#A5B4FC]">Rule: <strong>{{ viol.statutoryRule }}</strong></span>
                     </div>
                   </div>
 
                   <!-- Right: Timestamp & Automated Reporting Action -->
                   <div class="p-2 sm:p-0 bg-[#0A0A0C] sm:bg-transparent border border-[#26262C] sm:border-0 rounded-xs lg:text-right space-y-0.5 sm:space-y-1 shrink-0">
-                    <div class="text-[11px] sm:text-xs font-bold text-[#F5F7FF]">
+                    <div class="text-[11px] sm:text-xs font-bold text-[#38BDF8]">
                       {{ viol.timestamp }}
                     </div>
-                    <div class="text-[10px] text-[#F5F7FF]">
+                    <div class="text-[10px] text-[#B8C0D9]">
                       ⚡ {{ viol.automatedAction }}
                     </div>
-                    <div class="text-[10px] text-[#F5F7FF]">
+                    <div class="text-[10px] text-[#2DD4BF]">
                       📁 {{ viol.reportStatus }}
                     </div>
                   </div>
@@ -1023,9 +990,9 @@ function handleOpenSiteSignIn() {
             </div>
             <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-white tracking-tight leading-tight">
               HARDWARE-LEVEL INTEGRATIONS:<br />
-              <span style="color: #F5F7FF">BIOMETRICS, FIRE ALARMS &amp; HVAC</span>
+              <span class="text-[#38BDF8]">BIOMETRICS, FIRE ALARMS &amp; HVAC</span>
             </h2>
-            <p class="text-[#F5F7FF] text-xs sm:text-sm md:text-base leading-relaxed">
+            <p class="text-[#B8C0D9] text-xs sm:text-sm md:text-base leading-relaxed">
               ShadowWatch links video streams directly with physical building equipment to automate emergency response and eliminate facility operational blindspots.
             </p>
           </div>
@@ -1036,41 +1003,41 @@ function handleOpenSiteSignIn() {
             <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border border-[#26262C] flex flex-col justify-between space-y-5 sm:space-y-6">
               <div class="space-y-3.5 sm:space-y-4">
                 <div class="flex items-center justify-between">
-                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-[#F5F7FF]">
+                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#60A5FA]/15 border border-[#60A5FA]/50 flex items-center justify-center text-[#60A5FA]">
                     <span class="material-symbols-outlined text-xl sm:text-2xl">fingerprint</span>
                   </span>
-                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#60A5FA]/10 border border-[#60A5FA]/40 text-[#60A5FA] font-bold">
                     WIEGAND · OSDP · TCP/IP
                   </span>
                 </div>
 
                 <div>
-                  <div class="text-[10px] sm:text-xs font-mono text-[#F5F7FF] font-bold uppercase">PHYSICAL ACCESS CONTROL</div>
+                  <div class="text-[10px] sm:text-xs font-mono text-[#60A5FA] font-bold uppercase">PHYSICAL ACCESS CONTROL</div>
                   <h3 class="text-lg sm:text-xl font-black text-white mt-1">Biometric Readers &amp; Turnstiles</h3>
                 </div>
 
-                <p class="text-[#F5F7FF] text-xs sm:text-sm leading-relaxed">
-                  Bridges fingerprint scanners, biometric turnstiles, and smart locks with overhead surveillance feeds to execute <strong>instant two-factor cross-verification</strong>.
+                <p class="text-[#B8C0D9] text-xs sm:text-sm leading-relaxed">
+                  Bridges fingerprint scanners, biometric turnstiles, and smart locks with overhead surveillance feeds to execute <strong class="text-white">instant two-factor cross-verification</strong>.
                 </p>
 
                 <div class="space-y-2 pt-2 border-t border-[#26262C] font-mono text-xs">
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Tailgate Prevention:</strong> Compares biometric badge event with camera pose to detect trailing intruders.</span>
+                    <span class="text-[#60A5FA] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Tailgate Prevention:</strong> Compares biometric badge event with camera pose to detect trailing intruders.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Proxy Clock-in Stop:</strong> Flags mismatched facial vectors during fingerprint check-ins.</span>
+                    <span class="text-[#60A5FA] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Proxy Clock-in Stop:</strong> Flags mismatched facial vectors during fingerprint check-ins.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Automated HRMS Audit:</strong> Streams real-time muster roll logs into payroll systems.</span>
+                    <span class="text-[#60A5FA] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Automated HRMS Audit:</strong> Streams real-time muster roll logs into payroll systems.</span>
                   </div>
                 </div>
               </div>
 
-              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#F5F7FF]">
-                Decision Latency: <span class="text-white font-bold">&lt; 120 ms</span> · Door Release Relay
+              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#8992AA]">
+                Decision Latency: <span class="text-[#60A5FA] font-bold">&lt; 120 ms</span> · Door Release Relay
               </div>
             </div>
 
@@ -1078,41 +1045,41 @@ function handleOpenSiteSignIn() {
             <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border border-[#26262C] flex flex-col justify-between space-y-5 sm:space-y-6">
               <div class="space-y-3.5 sm:space-y-4">
                 <div class="flex items-center justify-between">
-                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-[#F5F7FF]">
+                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#FB7185]/15 border border-[#FB7185]/50 flex items-center justify-center text-[#FB7185]">
                     <span class="material-symbols-outlined text-xl sm:text-2xl">local_fire_department</span>
                   </span>
-                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#FB7185]/10 border border-[#FB7185]/40 text-[#FB7185] font-bold">
                     BACNET · DRY CONTACT · NFPA
                   </span>
                 </div>
 
                 <div>
-                  <div class="text-[10px] sm:text-xs font-mono text-[#F5F7FF] font-bold uppercase">LIFE SAFETY AUTOMATION</div>
+                  <div class="text-[10px] sm:text-xs font-mono text-[#FB7185] font-bold uppercase">LIFE SAFETY AUTOMATION</div>
                   <h3 class="text-lg sm:text-xl font-black text-white mt-1">Fire Panels &amp; Smoke Loops</h3>
                 </div>
 
-                <p class="text-[#F5F7FF] text-xs sm:text-sm leading-relaxed">
+                <p class="text-[#B8C0D9] text-xs sm:text-sm leading-relaxed">
                   Interlinks addressable Fire Alarm Control Panels (FACP) and smoke detectors directly with live camera matrix switching.
                 </p>
 
                 <div class="space-y-2 pt-2 border-t border-[#26262C] font-mono text-xs">
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Visual Verification:</strong> Alarm trigger immediately pops fire-zone camera feeds onto central video walls.</span>
+                    <span class="text-[#FB7185] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Visual Verification:</strong> Alarm trigger immediately pops fire-zone camera feeds onto central video walls.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Egress Route Monitoring:</strong> Monitors evacuation stairwells in real time for stampedes or blockages.</span>
+                    <span class="text-[#FB7185] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Egress Route Monitoring:</strong> Monitors evacuation stairwells in real time for stampedes or blockages.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Fail-Safe Door Release:</strong> Signals magnetic doors on evacuation paths to fail open instantly.</span>
+                    <span class="text-[#FB7185] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Fail-Safe Door Release:</strong> Signals magnetic doors on evacuation paths to fail open instantly.</span>
                   </div>
                 </div>
               </div>
 
-              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#F5F7FF]">
-                Alert Switching: <span class="text-white font-bold">&lt; 50 ms</span> · Automated Egress Corridor Audit
+              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#8992AA]">
+                Alert Switching: <span class="text-[#FB7185] font-bold">&lt; 50 ms</span> · Automated Egress Corridor Audit
               </div>
             </div>
 
@@ -1120,41 +1087,41 @@ function handleOpenSiteSignIn() {
             <div class="industrial-card p-4 sm:p-6 bg-[#0A0A0C] border border-[#26262C] flex flex-col justify-between space-y-5 sm:space-y-6">
               <div class="space-y-3.5 sm:space-y-4">
                 <div class="flex items-center justify-between">
-                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#F5F7FF]/20 border border-[#F5F7FF] flex items-center justify-center text-[#F5F7FF]">
+                  <span class="w-10 h-10 sm:w-11 sm:h-11 bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 flex items-center justify-center text-[#2DD4BF]">
                     <span class="material-symbols-outlined text-xl sm:text-2xl">hvac</span>
                   </span>
-                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#F5F7FF]/15 border border-[#F5F7FF] text-[#F5F7FF] font-bold">
+                  <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 bg-[#2DD4BF]/10 border border-[#2DD4BF]/40 text-[#2DD4BF] font-bold">
                     BACNET IP · MODBUS · MQTT
                   </span>
                 </div>
 
                 <div>
-                  <div class="text-[10px] sm:text-xs font-mono text-[#F5F7FF] font-bold uppercase">BUILDING MANAGEMENT SYSTEM</div>
+                  <div class="text-[10px] sm:text-xs font-mono text-[#2DD4BF] font-bold uppercase">BUILDING MANAGEMENT SYSTEM</div>
                   <h3 class="text-lg sm:text-xl font-black text-white mt-1">HVAC &amp; Damper Automation</h3>
                 </div>
 
-                <p class="text-[#F5F7FF] text-xs sm:text-sm leading-relaxed">
+                <p class="text-[#B8C0D9] text-xs sm:text-sm leading-relaxed">
                   Controls commercial air handling units (AHUs), variable air volume (VAV) dampers, and chillers for safety containment and energy optimization.
                 </p>
 
                 <div class="space-y-2 pt-2 border-t border-[#26262C] font-mono text-xs">
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Emergency Smoke Containment:</strong> Shuts down AHU fans and seals fire dampers in fire zones to prevent toxic spread.</span>
+                    <span class="text-[#2DD4BF] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Emergency Smoke Containment:</strong> Shuts down AHU fans and seals fire dampers in fire zones to prevent toxic spread.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Breach Pressure Seal:</strong> Maintains negative air pressure in contaminated or quarantined sectors.</span>
+                    <span class="text-[#2DD4BF] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Breach Pressure Seal:</strong> Maintains negative air pressure in contaminated or quarantined sectors.</span>
                   </div>
                   <div class="flex items-start gap-2">
-                    <span class="text-[#F5F7FF] font-bold shrink-0">▸</span>
-                    <span class="text-[#F5F7FF]"><strong>Occupancy Climate Modulation:</strong> Cuts cooling in empty rooms, slashing facility energy costs by 20–35%.</span>
+                    <span class="text-[#2DD4BF] font-bold shrink-0">▸</span>
+                    <span class="text-[#B8C0D9]"><strong class="text-[#F5F7FF]">Occupancy Climate Modulation:</strong> Cuts cooling in empty rooms, slashing facility energy costs by 20–35%.</span>
                   </div>
                 </div>
               </div>
 
-              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#F5F7FF]">
-                Energy Savings: <span class="text-white font-bold">20% – 35%</span> · Automatic Smoke Damper Cutoff
+              <div class="p-2.5 sm:p-3 bg-[#101012] border border-[#34343C] text-[10px] sm:text-[11px] font-mono text-[#8992AA]">
+                Energy Savings: <span class="text-[#2DD4BF] font-bold">20% – 35%</span> · Automatic Smoke Damper Cutoff
               </div>
             </div>
 
@@ -1176,46 +1143,46 @@ function handleOpenSiteSignIn() {
             </div>
             
             <!-- Category Tabs (Defaults to COMPLIANCE, Horizontal scroll on mobile) -->
-            <div class="flex items-center gap-1.5 font-mono text-xs overflow-x-auto no-scrollbar py-1 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap">
               <button
                 @click="activeTab = 'COMPLIANCE'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'COMPLIANCE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'COMPLIANCE'"
               >
                 // Compliance &amp; Accreditations
               </button>
               <button
                 @click="activeTab = 'INTEGRATIONS'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'INTEGRATIONS' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'INTEGRATIONS'"
               >
                 Facility Loops
               </button>
               <button
                 @click="activeTab = 'PROTOCOLS'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'PROTOCOLS' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'PROTOCOLS'"
               >
                 Protocols &amp; Scale
               </button>
               <button
                 @click="activeTab = 'CONSOLE'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'CONSOLE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'CONSOLE'"
               >
                 VMS Console
               </button>
               <button
                 @click="activeTab = 'HARDWARE'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'HARDWARE' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'HARDWARE'"
               >
                 Hardware
               </button>
               <button
                 @click="activeTab = 'ALL'"
-                class="px-3 py-2 sm:py-1.5 border transition-all uppercase font-bold cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0 flex items-center"
-                :class="activeTab === 'ALL' ? 'bg-[#F5F7FF] border-[#F5F7FF] text-[#101012] shadow' : 'bg-[#101012] border-[#26262C] text-[#F5F7FF] hover:text-white'"
+                class="sv-tab shrink-0"
+                :data-active="activeTab === 'ALL'"
               >
                 All ({{ propertiesList.length }})
               </button>
@@ -1250,18 +1217,18 @@ function handleOpenSiteSignIn() {
                 </div>
 
                 <div>
-                  <div class="text-[10px] font-mono text-[#F5F7FF] font-bold uppercase tracking-wider">
+                  <div class="text-[10px] font-mono font-bold uppercase tracking-wider" :style="{ color: prop.accent }">
                     {{ prop.categoryLabel }}
                   </div>
                   <h3 class="text-base sm:text-lg font-black text-white mt-1 leading-snug">
                     {{ prop.title }}
                   </h3>
-                  <div class="text-[11px] sm:text-xs text-[#F5F7FF] mt-0.5 font-mono">
+                  <div class="text-[11px] sm:text-xs text-[#8992AA] mt-0.5 font-mono">
                     {{ prop.subtitle }}
                   </div>
                 </div>
 
-                <p class="text-[#F5F7FF] text-xs leading-relaxed">
+                <p class="text-[#B8C0D9] text-xs leading-relaxed">
                   {{ prop.description }}
                 </p>
 
@@ -1272,7 +1239,7 @@ function handleOpenSiteSignIn() {
                     :key="sIdx"
                     class="flex items-start justify-between gap-2 border-b border-[#17171B] last:border-b-0 pb-1 last:pb-0"
                   >
-                    <span class="text-[#F5F7FF] shrink-0">{{ spec.label }}:</span>
+                    <span class="text-[#8992AA] shrink-0">{{ spec.label }}:</span>
                     <span class="text-[#F5F7FF] font-bold text-right break-words max-w-[65%]">{{ spec.value }}</span>
                   </div>
                 </div>
@@ -1283,7 +1250,7 @@ function handleOpenSiteSignIn() {
                 <div
                   v-for="(hl, hIdx) in prop.highlights"
                   :key="hIdx"
-                  class="flex items-start gap-1.5 text-[#F5F7FF]"
+                  class="flex items-start gap-1.5 text-[#B8C0D9]"
                 >
                   <span :style="{ color: prop.accent }">▪</span>
                   <span>{{ hl }}</span>
@@ -1350,12 +1317,12 @@ function handleOpenSiteSignIn() {
                   :class="idx === 2 ? 'bg-[#F5F7FF]/5' : ''"
                 >
                   <td class="p-2.5 sm:p-3.5 font-bold text-white whitespace-nowrap">{{ row.tier }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-[#F5F7FF] font-mono whitespace-nowrap">{{ row.gpu }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-[#F5F7FF] font-bold">{{ row.vram }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-center text-[#F5F7FF]">{{ row.streams480p }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-center font-bold text-white bg-[#F5F7FF]/10 border-x border-[#F5F7FF]/20">{{ row.streams720p }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-center text-[#F5F7FF]">{{ row.streams1080p }}</td>
-                  <td class="p-2.5 sm:p-3.5 text-xs text-[#F5F7FF] font-sans">{{ row.role }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-[#38BDF8] font-mono whitespace-nowrap">{{ row.gpu }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-[#A5B4FC] font-bold">{{ row.vram }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-center text-[#B8C0D9]">{{ row.streams480p }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-center font-bold text-[#2DD4BF] bg-[#2DD4BF]/10 border-x border-[#2DD4BF]/20">{{ row.streams720p }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-center text-[#B8C0D9]">{{ row.streams1080p }}</td>
+                  <td class="p-2.5 sm:p-3.5 text-xs text-[#8992AA] font-sans">{{ row.role }}</td>
                 </tr>
               </tbody>
             </table>
@@ -1369,129 +1336,96 @@ function handleOpenSiteSignIn() {
         </div>
       </section>
 
-      <!-- SECTION 6: ENTERPRISE COMPLIANCE & DEPLOYMENT INQUIRY FORM -->
-      <section id="contact" class="py-10 sm:py-16 md:py-20 px-3 sm:px-6 md:px-12 lg:px-20 bg-[#0A0A0C]">
-        <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8 font-mono">
-          
-          <div class="text-center space-y-2 sm:space-y-3">
-            <div class="section-tag text-xs font-bold text-[#F5F7FF]">// FACILITY COMPLIANCE DISPATCH</div>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-white tracking-tight">
-              REQUEST COMPLIANCE ARCHITECTURE AUDIT
-            </h2>
-            <p class="text-[#F5F7FF] text-xs sm:text-sm font-sans max-w-xl mx-auto">
-              Provide your existing camera fleet and compliance mandates (DPDP, STQC, BSA Sec 63, Biometrics, Fire, HVAC). Our sovereign deployment engineers will structure an air-gapped compliance architecture.
-            </p>
+      <!-- SECTION 6: SHADOWWATCH FOUR-TIER PLAN COMPARISON MATRIX -->
+      <section id="pricing-matrix" class="py-10 sm:py-16 md:py-20 px-3 sm:px-6 md:px-12 lg:px-20 border-b border-[#26262C] bg-[#0A0A0C]">
+        <div class="w-full space-y-6 sm:space-y-8 font-mono">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="section-tag text-xs font-bold text-[#F5F7FF]">// FOUR-TIER PLAN COMPARISON MATRIX</div>
+              <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-white tracking-tight mt-1">
+                SHADOWWATCH PRICING &amp; CAPABILITY MATRIX
+              </h2>
+              <p class="text-[#F5F7FF] text-xs sm:text-sm mt-1 max-w-3xl font-sans">
+                100% One-Time Perpetual Fee: Every price below is a single one-time software fee (INR, excl. 18% GST) with Free Lifetime Remote Support. No annual renewals, no AMC, and no further payments.
+              </p>
+            </div>
           </div>
 
-          <!-- Inquiry Card Form -->
-          <div class="industrial-card p-4 sm:p-6 md:p-8 bg-[#101012] border border-[#26262C] shadow-2xl">
-            <div v-if="formSubmitted" class="p-4 sm:p-6 bg-[#F5F7FF]/10 border border-[#F5F7FF] text-center space-y-3">
-              <span class="material-symbols-outlined text-3xl sm:text-4xl text-[#F5F7FF]">verified</span>
-              <h3 class="text-lg sm:text-xl font-black text-white">DISPATCH PARAMETERS LOGGED</h3>
-              <p class="text-xs text-[#F5F7FF] font-sans max-w-md mx-auto">
-                Thank you, <strong>{{ formName }}</strong>. Your facility requirements have been queued into the local dispatch pipeline. An engineering architect will contact <strong>{{ formEmail }}</strong> within 4 business hours.
-              </p>
-              <button
-                @click="resetForm"
-                class="mt-4 px-4 py-2.5 bg-[#26262C] hover:bg-[#34343C] text-white text-xs font-bold uppercase transition-all cursor-pointer min-h-[44px]"
-              >
-                Submit Another Specification
-              </button>
-            </div>
+          <!-- Mobile swipe hint -->
+          <div class="sm:hidden flex items-center justify-between text-[10px] text-[#F5F7FF] px-2.5 py-1.5 bg-[#17171B] border border-[#26262C]">
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="material-symbols-outlined text-xs text-[#F5F7FF]">swipe</span>
+              <span>SWIPE HORIZONTALLY FOR ALL 4 PLANS</span>
+            </span>
+            <span class="text-[#2DD4BF] font-bold">4 TIERS</span>
+          </div>
 
-            <form v-else @submit.prevent="submitInquiry" class="space-y-4 sm:space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1.5">
-                  <label for="input-name" class="text-xs font-bold text-white uppercase block">
-                    Contact Name <span class="text-[#F5F7FF]">*</span>
-                  </label>
-                  <input
-                    id="input-name"
-                    v-model="formName"
-                    type="text"
-                    placeholder="e.g. Col. Rajesh Sharma / Chief Security Officer"
-                    class="industrial-input text-xs py-2.5 px-3 w-full min-h-[44px]"
-                    :class="{ '!border-[#F5F7FF]': formErrors.name }"
-                  />
-                  <span v-if="formErrors.name" class="text-[10px] text-[#F5F7FF] font-bold block">{{ formErrors.name }}</span>
-                </div>
-
-                <div class="space-y-1.5">
-                  <label for="input-email" class="text-xs font-bold text-white uppercase block">
-                    Enterprise / Agency Work Email <span class="text-[#F5F7FF]">*</span>
-                  </label>
-                  <input
-                    id="input-email"
-                    v-model="formEmail"
-                    type="email"
-                    placeholder="officer@organization.gov.in"
-                    class="industrial-input text-xs py-2.5 px-3 w-full min-h-[44px]"
-                    :class="{ '!border-[#F5F7FF]': formErrors.email }"
-                  />
-                  <span v-if="formErrors.email" class="text-[10px] text-[#F5F7FF] font-bold block">{{ formErrors.email }}</span>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1.5">
-                  <label for="input-phone" class="text-xs font-bold text-white uppercase block">
-                    Mobile / Contact Number
-                  </label>
-                  <input
-                    id="input-phone"
-                    v-model="formPhone"
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    class="industrial-input text-xs py-2.5 px-3 w-full min-h-[44px]"
-                    :class="{ '!border-[#F5F7FF]': formErrors.phone }"
-                  />
-                  <span v-if="formErrors.phone" class="text-[10px] text-[#F5F7FF] font-bold block">{{ formErrors.phone }}</span>
-                </div>
-
-                <div class="space-y-1.5">
-                  <label for="input-cams" class="text-xs font-bold text-white uppercase block">
-                    Existing Camera Fleet Size
-                  </label>
-                  <select
-                    id="input-cams"
-                    v-model="formCams"
-                    class="industrial-input text-xs py-2.5 px-3 w-full cursor-pointer min-h-[44px]"
-                  >
-                    <option value="50">Up to 50 Cameras (Edge Single-Site)</option>
-                    <option value="250">50 – 250 Cameras (Branch Hub)</option>
-                    <option value="500">250 – 1,000 Cameras (Multi-Facility)</option>
-                    <option value="3000">1,000 – 5,000 Cameras (Campus / District Grid)</option>
-                    <option value="12000">5,000 – 12,000+ Cameras (National / Enterprise)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="space-y-1.5">
-                <label for="input-msg" class="text-xs font-bold text-white uppercase block">
-                  Mandates &amp; Integrations (DPDP Act, STQC, BSA Sec 63, Biometrics, Fire, HVAC)
-                </label>
-                <textarea
-                  id="input-msg"
-                  v-model="formMessage"
-                  rows="3"
-                  placeholder="Detail statutory compliance mandates, existing biometric hardware, fire panels, or BMS controllers..."
-                  class="industrial-input text-xs py-2.5 px-3 w-full resize-none font-sans"
-                ></textarea>
-              </div>
-
-              <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-[10px] sm:text-[11px] text-[#F5F7FF]">
-                  🔒 100% Confidential. All data handled under DPDP Act sovereign data residency principles.
-                </div>
-
-                <button
-                  type="submit"
-                  class="industrial-btn industrial-btn-primary px-6 py-3 text-xs font-bold tracking-wider uppercase cursor-pointer w-full sm:w-auto shadow-lg min-h-[44px] flex items-center justify-center"
+          <!-- Plan Comparison Table -->
+          <div class="industrial-card bg-[#0A0A0C] border border-[#26262C] overflow-x-auto shadow-2xl -mx-3 sm:mx-0">
+            <table class="w-full text-left text-xs border-collapse min-w-[780px]">
+              <thead>
+                <tr class="bg-[#17171B] border-b border-[#34343C] text-[#F5F7FF] uppercase text-[10px] align-top">
+                  <th class="p-3 sm:p-4 font-bold w-[26%]">Platform Capability / Feature</th>
+                  <th class="p-3 sm:p-4 font-bold text-center">
+                    <div class="text-white">Plan 1 · Essential</div>
+                    <div class="text-[9px] text-[#8992AA] mt-0.5">ShadowWatch Only</div>
+                    <div class="text-[#A5B4FC] font-black mt-0.5">(₹1,00,000)</div>
+                  </th>
+                  <th class="p-3 sm:p-4 font-bold text-center bg-[#2DD4BF]/10 border-x border-[#2DD4BF]/30">
+                    <div class="text-[#2DD4BF]">Plan 2 ★ Recommended</div>
+                    <div class="text-white mt-0.5">Sovereign Compliance</div>
+                    <div class="text-[9px] text-[#2DD4BF] mt-0.5">ShadowVerse + ShadowWatch</div>
+                    <div class="text-[#2DD4BF] font-black mt-0.5">(₹5,00,000)</div>
+                  </th>
+                  <th class="p-3 sm:p-4 font-bold text-center">
+                    <div class="text-white">Plan 3 · Connected Access</div>
+                    <div class="text-[9px] text-[#2DD4BF] mt-0.5">ShadowVerse + ShadowWatch</div>
+                    <div class="text-[#A5B4FC] font-black mt-0.5">(₹10,00,000)</div>
+                  </th>
+                  <th class="p-3 sm:p-4 font-bold text-center">
+                    <div class="text-white">Plan 4 · Full Facility BMS</div>
+                    <div class="text-[9px] text-[#2DD4BF] mt-0.5">ShadowVerse + ShadowWatch</div>
+                    <div class="text-[#A5B4FC] font-black mt-0.5">(₹15,00,000)</div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#26262C] text-[#F5F7FF]">
+                <tr
+                  v-for="(row, idx) in pricingComparisonRows"
+                  :key="idx"
+                  class="hover:bg-[#101012] transition-colors"
+                  :class="row.highlightRow ? 'bg-[#17171B]/60' : ''"
                 >
-                  DISPATCH AUDIT REQUEST →
-                </button>
-              </div>
-            </form>
+                  <td class="p-3 sm:p-3.5 align-top">
+                    <div class="font-bold text-white">{{ row.feature }}</div>
+                    <div v-if="row.sublabel" class="text-[11px] text-[#8992AA] font-sans mt-0.5">
+                      {{ row.sublabel }}
+                    </div>
+                  </td>
+                  <td class="p-3 sm:p-3.5 text-center align-middle" :class="cellTone(row.plan1)">
+                    {{ row.plan1 }}
+                  </td>
+                  <td
+                    class="p-3 sm:p-3.5 text-center align-middle bg-[#2DD4BF]/5 border-x border-[#2DD4BF]/20"
+                    :class="cellTone(row.plan2, true)"
+                  >
+                    {{ row.plan2 }}
+                  </td>
+                  <td class="p-3 sm:p-3.5 text-center align-middle" :class="cellTone(row.plan3)">
+                    {{ row.plan3 }}
+                  </td>
+                  <td class="p-3 sm:p-3.5 text-center align-middle" :class="cellTone(row.plan4)">
+                    {{ row.plan4 }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] sm:text-xs text-[#8992AA] pt-1">
+            <div>* 100% one-time perpetual software fee in INR (excl. 18% GST). No further software payments required. Hardware is client-owned.</div>
+            <div class="text-[#2DD4BF] font-bold">One-Time Fee Only · Free Lifetime Remote Support</div>
           </div>
 
         </div>

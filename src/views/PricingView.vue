@@ -17,13 +17,13 @@ const showDpdpPortalModal = ref(false)
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans antialiased flex flex-col">
+  <div class="sv-page flex flex-col">
     <HeaderNav
       @openDpdpPortal="showDpdpPortalModal = true"
       @openSignIn="showSignInModal = true"
     />
 
-    <main class="flex-1 pt-16 md:pt-20">
+    <main id="main-content" class="flex-1 pt-16 md:pt-20">
       <PricingSection />
       <ContactCtaSection />
     </main>

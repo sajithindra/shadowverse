@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { THEME } from '../utils/theme'
 
 /**
  * Two figures that carry what the copy used to spell out.
@@ -17,10 +18,10 @@ import { computed, ref } from 'vue'
  */
 
 const segments = [
-  { label: 'Theft & stock loss', value: 42, color: '#F5F7FF' },
-  { label: 'People in restricted areas', value: 27, color: '#F5F7FF' },
-  { label: 'Safety incidents', value: 19, color: '#F5F7FF' },
-  { label: 'Everything else', value: 12, color: '#71717A' },
+  { label: 'Theft & stock loss', value: 42, color: THEME.cyan },
+  { label: 'People in restricted areas', value: 27, color: THEME.indigo },
+  { label: 'Safety incidents', value: 19, color: THEME.teal },
+  { label: 'Everything else', value: 12, color: '#475569' },
 ]
 
 const R = 70
@@ -51,7 +52,7 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
     <figure class="industrial-card bg-[#0A0A0C] p-4 sm:p-6 shadow-xl m-0">
       <figcaption class="mb-4">
         <h3 class="text-white font-black text-base sm:text-lg tracking-tight">What the alerts turn out to be</h3>
-        <p class="text-[#F5F7FF] text-xs mt-1">A typical month across a retail group.</p>
+        <p class="text-[#B8C0D9] text-xs mt-1">A typical month across a retail group.</p>
       </figcaption>
 
       <div class="flex flex-col sm:flex-row items-center gap-5">
@@ -82,7 +83,7 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
             @mouseleave="hover = null"
           >
             <span class="w-2.5 h-2.5 shrink-0" :style="{ background: s.color }"></span>
-            <span class="text-[#F5F7FF] flex-1 min-w-0 truncate">{{ s.label }}</span>
+            <span class="text-[#B8C0D9] flex-1 min-w-0 truncate">{{ s.label }}</span>
             <span class="text-white font-bold tabular-nums">{{ s.value }}%</span>
           </li>
         </ul>
@@ -95,7 +96,7 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
         <h3 class="text-white font-black text-base sm:text-lg tracking-tight">
           One person, two hundred cameras
         </h3>
-        <p class="text-[#F5F7FF] text-xs mt-1">
+        <p class="text-[#B8C0D9] text-xs mt-1">
           Each square is a camera. The lit ones are what a person can realistically follow at once.
         </p>
       </figcaption>
@@ -106,18 +107,18 @@ const dots = Array.from({ length: TOTAL }, (_, i) => i)
           v-for="d in dots"
           :key="d"
           class="aspect-square"
-          :style="{ background: d < WATCHED ? '#F5F7FF' : '#26262C' }"
+          :style="{ background: d < WATCHED ? '#38BDF8' : '#26262C' }"
         ></span>
       </div>
 
       <div class="flex items-baseline gap-5 font-mono">
         <div>
-          <div class="text-2xl font-black text-[#F5F7FF] tabular-nums">{{ WATCHED }}</div>
-          <div class="text-[10px] text-[#F5F7FF] uppercase tracking-wider">Watched by a person</div>
+          <div class="text-2xl font-black text-[#38BDF8] tabular-nums">{{ WATCHED }}</div>
+          <div class="text-[10px] text-[#8992AA] uppercase tracking-wider">Watched by a person</div>
         </div>
         <div>
-          <div class="text-2xl font-black text-white tabular-nums">{{ TOTAL }}</div>
-          <div class="text-[10px] text-[#F5F7FF] uppercase tracking-wider">Watched by Shadowverse</div>
+          <div class="text-2xl font-black text-[#2DD4BF] tabular-nums">{{ TOTAL }}</div>
+          <div class="text-[10px] text-[#8992AA] uppercase tracking-wider">Watched by Shadowverse</div>
         </div>
       </div>
     </figure>

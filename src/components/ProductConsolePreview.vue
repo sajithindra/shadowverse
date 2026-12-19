@@ -35,7 +35,7 @@ const scenarios: MultiAgentScenario[] = [
     threatDescription: 'Individual tailgates behind authorized engineer through biometric turnstile into restricted Tier-III server vault.',
     resolutionTime: '68ms',
     resolutionBadge: 'CONTAINED IN 68MS // ZERO HUMAN LATENCY',
-    accentColor: '#F5F7FF',
+    accentColor: '#38BDF8',
     boundingTag: 'INTRUDER // UNVERIFIED TAILGATER',
     boundingCoords: { top: '22%', left: '38%', width: '28%', height: '56%' },
     targetProduct: { name: 'EXPLORE SHADOWWATCH', path: '/shadowwatch' },
@@ -43,35 +43,35 @@ const scenarios: MultiAgentScenario[] = [
       {
         agent: 'Vision AI Agent',
         icon: 'visibility',
-        color: '#F5F7FF',
+        color: '#38BDF8',
         action: 'TAILGATING DETECTED',
         detail: '2 bodies passing on 1 badge tap at Server Vault Door 02',
       },
       {
         agent: 'Biometric AI Agent',
         icon: 'fingerprint',
-        color: '#F5F7FF',
+        color: '#FB7185',
         action: 'ACCESS DENIED',
         detail: 'Facial recognition mismatch: Person 02 has NO Server Vault clearance',
       },
       {
         agent: 'Digital Twin AI Agent',
         icon: 'view_in_ar',
-        color: '#F5F7FF',
+        color: '#60A5FA',
         action: 'SPATIAL VECTOR MAPPED',
         detail: 'Target triangulated between Data Racks 04 and 08 [Sector 3]',
       },
       {
         agent: 'IoT & Automation Agent',
         icon: 'lock',
-        color: '#F5F7FF',
+        color: '#2DD4BF',
         action: 'CONTAINMENT INTERLOCK',
         detail: 'Electromagnetic vestibule doors locked; active terminal displays blackout',
       },
       {
         agent: 'Statutory Ledger Agent',
         icon: 'verified_user',
-        color: '#F5F7FF',
+        color: '#A5B4FC',
         action: 'EVIDENCE SEALED',
         detail: 'Cryptographic SHA-256 forensic log written for ISO 27001 / DPDP audit',
       },
@@ -87,7 +87,7 @@ const scenarios: MultiAgentScenario[] = [
     threatDescription: 'Unscrubbed orderly enters OT sterile corridor in street footwear; contaminated scalpel discarded into general waste bin.',
     resolutionTime: '54ms',
     resolutionBadge: 'SEPSIS & SPCB RISK HALTED IN 54MS',
-    accentColor: '#F5F7FF',
+    accentColor: '#2DD4BF',
     boundingTag: 'STERILE VIOLATION // NON-STERILE PPE & SHARP HAZARD',
     boundingCoords: { top: '26%', left: '28%', width: '36%', height: '52%' },
     targetProduct: { name: 'EXPLORE SHADOWHOPS', path: '/shadowhops' },
@@ -95,35 +95,35 @@ const scenarios: MultiAgentScenario[] = [
       {
         agent: 'Vision AI Agent',
         icon: 'visibility',
-        color: '#F5F7FF',
+        color: '#38BDF8',
         action: 'CROSS-CONTAMINATION',
         detail: 'Non-sterile street footwear crossed red OT line + sharp in yellow bin',
       },
       {
         agent: 'IoT & Airflow Agent',
         icon: 'sensors',
-        color: '#F5F7FF',
+        color: '#60A5FA',
         action: 'AIRLOCK PRESSURE COLLAPSE',
         detail: 'OT pressure gradient dropped to +2 Pa (NABH Statutory Min: +5 Pa)',
       },
       {
         agent: 'Biometric AI Agent',
         icon: 'fingerprint',
-        color: '#F5F7FF',
+        color: '#FB7185',
         action: 'UNAUTHORIZED CREDENTIAL',
         detail: 'Non-surgical personnel detected in Ultra-Clean surgical airlock',
       },
       {
         agent: 'Digital Twin AI Agent',
         icon: 'view_in_ar',
-        color: '#F5F7FF',
+        color: '#A5B4FC',
         action: 'CONTAMINATION PLUME',
         detail: 'Airborne bio-particulate vector mapped entering Surgical Bay 03',
       },
       {
         agent: 'Automation & Document AI',
         icon: 'smart_toy',
-        color: '#F5F7FF',
+        color: '#2DD4BF',
         action: 'SURGICAL ISOLATION',
         detail: 'Motorized OT doors locked to isolate field; SPCB waste manifest logged',
       },
@@ -172,8 +172,8 @@ function selectScenario(idx: number) {
         </button>
       </div>
 
-      <div class="flex items-center gap-2 font-mono text-[10px] text-[#F5F7FF] shrink-0 self-end sm:self-auto">
-        <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-pulse"></span>
+      <div class="flex items-center gap-2 font-mono text-[10px] text-[#2DD4BF] shrink-0 self-end sm:self-auto">
+        <span class="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse"></span>
         <span class="text-white font-bold">AUTONOMOUS AGENT BUS</span>
       </div>
     </div>
@@ -181,9 +181,9 @@ function selectScenario(idx: number) {
     <!-- Threat Header & Regulatory Context -->
     <div class="px-3 py-2 bg-[#0A0A0C] border-b border-[#26262C] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono">
       <div class="truncate">
-        <span class="text-[#F5F7FF] font-bold block sm:inline mr-2">THREAT: {{ currentScenario.threatTitle }}</span>
+        <span class="text-[#FB7185] font-bold block sm:inline mr-2">THREAT: {{ currentScenario.threatTitle }}</span>
       </div>
-      <span class="text-[9px] text-[#F5F7FF] bg-[#17171B] px-2 py-0.5 border border-[#34343C] rounded-xs shrink-0 truncate">
+      <span class="text-[9px] text-[#B8C0D9] bg-[#17171B] px-2 py-0.5 border border-[#34343C] rounded-xs shrink-0 truncate">
         {{ currentScenario.complianceTag }}
       </span>
     </div>
@@ -237,29 +237,29 @@ function selectScenario(idx: number) {
         </div>
 
         <div class="bg-[#0A0A0C]/85 px-2.5 py-1.5 border border-[#26262C] text-right backdrop-blur-xs">
-          <div class="text-[#F5F7FF] font-bold text-xs">100% ON-PREMISE</div>
-          <div class="text-[10px] text-[#F5F7FF]">AIR-GAPPED MICRO CLOUD</div>
+          <div class="text-[#2DD4BF] font-bold text-xs">100% ON-PREMISE</div>
+          <div class="text-[10px] text-[#B8C0D9]">AIR-GAPPED MICRO CLOUD</div>
         </div>
       </div>
 
       <!-- Bottom Bar on Video: Real-time Multi-Agent Consensus Banner -->
       <div class="relative z-10 flex items-center justify-between text-[11px] font-mono text-white bg-[#0A0A0C]/90 p-2 border border-[#26262C] backdrop-blur-xs">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#F5F7FF] animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse"></span>
           <span class="font-bold text-[10px] sm:text-xs">{{ currentScenario.resolutionBadge }}</span>
         </div>
-        <div class="text-[10px] text-[#F5F7FF] font-bold">ZERO CLOUD EGRESS</div>
+        <div class="text-[10px] text-[#38BDF8] font-bold">ZERO CLOUD EGRESS</div>
       </div>
     </div>
 
     <!-- Live Inter-Agent Consensus Dialogue Stepper -->
     <div class="p-3 bg-[#0A0A0C] border-t border-[#26262C] space-y-2">
       <div class="flex items-center justify-between font-mono text-[10px]">
-        <span class="text-[#F5F7FF] uppercase font-bold flex items-center gap-1">
-          <span class="material-symbols-outlined text-xs text-[#F5F7FF]">timeline</span>
+        <span class="text-[#38BDF8] uppercase font-bold flex items-center gap-1">
+          <span class="material-symbols-outlined text-xs text-[#38BDF8]">timeline</span>
           <span>LIVE AGENT MESSAGE BUS (M2M COLLABORATION):</span>
         </span>
-        <span class="text-[#F5F7FF] font-bold">
+        <span class="text-[#8992AA] font-bold">
           STEP 0{{ activeStepIndex + 1 }} / 0{{ currentScenario.agentBusSteps.length }}
         </span>
       </div>
@@ -286,12 +286,12 @@ function selectScenario(idx: number) {
 
     <!-- Footer Action Bar -->
     <div class="p-2.5 sm:p-3 bg-[#101012] border-t border-[#26262C] flex items-center justify-between text-xs font-mono">
-      <span class="text-[#F5F7FF] text-[11px]">
+      <span class="text-[#8992AA] text-[11px]">
         NO HUMAN GUARDS IN THE LOOP · ZERO CLOUD LATENCY
       </span>
       <router-link
         :to="currentScenario.targetProduct.path"
-        class="text-white hover:text-[#F5F7FF] font-bold flex items-center gap-1 transition-colors text-xs"
+        class="text-[#38BDF8] hover:text-white font-bold flex items-center gap-1 transition-colors text-xs"
       >
         <span>{{ currentScenario.targetProduct.name }}</span>
         <span class="material-symbols-outlined text-sm">arrow_forward</span>

@@ -3,6 +3,7 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import lottie from 'lottie-web/build/player/lottie_light'
 import logoData from '../assets/logo.json'
+import { THEME } from '../utils/theme'
 
 const emit = defineEmits(['openSignIn', 'openDpdpPortal'])
 const router = useRouter()
@@ -12,13 +13,15 @@ const scrolled = ref(false)
 
 /** Nav destinations for the platform. */
 const navLinks = [
-  { id: 'pricing', label: 'PRICING', accent: '#F5F7FF', to: '/pricing' },
-  { id: 'dpdp-act', label: 'DPDP ACT 2023', accent: '#F5F7FF', to: '/dpdp' },
+  { id: 'pricing', label: 'PRICING', accent: THEME.cyan, to: '/pricing' },
+  { id: 'dpdp-act', label: 'DPDP ACT 2023', accent: THEME.indigo, to: '/dpdp' },
 ]
 
 const productItems = [
-  { id: 'shadowwatch', label: 'SHADOWWATCH', subtitle: 'Enterprise & Retail', icon: 'visibility', to: '/shadowwatch' },
-  { id: 'shadowhops', label: 'SHADOWHOPS', subtitle: 'Hospitals & Healthcare', icon: 'local_hospital', to: '/shadowhops' },
+  { id: 'shadowverse', label: 'SHADOWVERSE', subtitle: 'Sovereign Edge Data Center', icon: 'dns', accent: THEME.blue, to: '/shadowverse' },
+  { id: 'shadowwatch', label: 'SHADOWWATCH', subtitle: 'Enterprise & Retail', icon: 'visibility', accent: THEME.cyan, to: '/shadowwatch' },
+  { id: 'shadowhops', label: 'SHADOWHOPS', subtitle: 'Hospitals & Healthcare', icon: 'local_hospital', accent: THEME.teal, to: '/shadowhops' },
+  { id: 'shadowvision', label: 'SHADOWVISION AI', subtitle: 'Autonomous Vision Agents', icon: 'smart_toy', accent: THEME.indigo, to: '/shadowvision' },
 ]
 
 const productsMenuOpen = ref(false)
@@ -65,6 +68,14 @@ watch(mobileMenuOpen, (isOpen) => {
 
 function handleNav(dest: string) {
   closeMobileMenu()
+  if (dest === '/shadowverse' || dest === '/#shadowverse') {
+    if (route.path !== '/shadowverse') {
+      router.push('/shadowverse')
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
   if (dest === '/shadowwatch' || dest === '/#shadowwatch') {
     if (route.path !== '/shadowwatch') {
       router.push('/shadowwatch')
@@ -76,6 +87,14 @@ function handleNav(dest: string) {
   if (dest === '/shadowhops' || dest === '/#shadowhops') {
     if (route.path !== '/shadowhops') {
       router.push('/shadowhops')
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
+  if (dest === '/shadowvision' || dest === '/#shadowvision') {
+    if (route.path !== '/shadowvision') {
+      router.push('/shadowvision')
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
@@ -128,7 +147,10 @@ function handleDocumentClick(e: MouseEvent) {
 }
 
 function handleDocumentKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') productsMenuOpen.value = false
+  if (e.key === 'Escape') {
+    productsMenuOpen.value = false
+    mobileMenuOpen.value = false
+  }
 }
 
 onMounted(() => {
@@ -175,10 +197,10 @@ onBeforeUnmount(() => {
 
 <template>
   <header
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center justify-between px-4 sm:px-6 lg:px-10 h-16 md:h-20 max-w-full bg-[#0A0A0C] border-b border-[#26262C]"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center justify-between px-4 sm:px-6 lg:px-10 h-16 md:h-20 max-w-full bg-canvas border-b border-border-subtle"
   >
     <!-- Top 2px Sovereign Brand Accent Line -->
-    <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
+    <div class="sv-modal-accent opacity-80"></div>
 
     <!-- Brand Logo & Title -->
     <div
@@ -210,7 +232,7 @@ onBeforeUnmount(() => {
           </span>
         </div>
         <span
-          class="text-[8px] md:text-[9px] font-mono text-[#F5F7FF] tracking-[1.5px] uppercase mt-0.5 hidden sm:block"
+          class="text-[8px] md:text-[9px] font-mono text-[#8992AA] tracking-[1.5px] uppercase mt-0.5 hidden sm:block"
         >
           SOVEREIGN VISION AI
         </span>
@@ -227,7 +249,7 @@ onBeforeUnmount(() => {
           type="button"
           @click="productsMenuOpen = !productsMenuOpen"
           class="pb-1 border-b-2 transition-[color,border-color] duration-200 cursor-pointer font-bold inline-flex items-center gap-1 uppercase"
-          :class="route.path === '/shadowwatch' || route.path === '/shadowhops' || productsMenuOpen ? 'text-white border-[#F5F7FF]' : 'text-[#F5F7FF] hover:text-white border-transparent'"
+          :class="route.path === '/shadowverse' || route.path === '/shadowwatch' || route.path === '/shadowhops' || route.path === '/shadowvision' || productsMenuOpen ? 'text-white border-[#38BDF8]' : 'text-[#B8C0D9] hover:text-white border-transparent'"
           :aria-expanded="productsMenuOpen"
         >
           <span>PRODUCTS</span>
@@ -236,7 +258,7 @@ onBeforeUnmount(() => {
 
         <div
           v-if="productsMenuOpen"
-          class="absolute left-0 top-full mt-3 w-64 bg-[#0A0A0C] border border-[#F5F7FF] shadow-2xl z-50 divide-y divide-[#26262C]"
+          class="absolute left-0 top-full mt-3 w-64 bg-[#0A0A0C] border border-[#38BDF8]/50 shadow-2xl z-50 divide-y divide-[#26262C]"
         >
           <a
             v-for="prod in productItems"
@@ -246,10 +268,10 @@ onBeforeUnmount(() => {
             class="p-3.5 flex items-center gap-3 hover:bg-[#17171B] transition-colors cursor-pointer"
             :class="{ 'bg-[#17171B]': route.path === prod.to }"
           >
-            <span class="material-symbols-outlined text-lg text-[#F5F7FF] shrink-0">{{ prod.icon }}</span>
+            <span class="material-symbols-outlined text-lg shrink-0" :style="{ color: prod.accent }">{{ prod.icon }}</span>
             <div class="min-w-0">
               <div class="font-bold text-xs text-[#F5F7FF]">{{ prod.label }}</div>
-              <div class="text-[10px] font-sans normal-case tracking-normal text-[#F5F7FF]">{{ prod.subtitle }}</div>
+              <div class="text-[10px] font-sans normal-case tracking-normal text-[#8992AA]">{{ prod.subtitle }}</div>
             </div>
           </a>
         </div>
@@ -281,7 +303,8 @@ onBeforeUnmount(() => {
       <!-- Touch-Friendly Mobile Menu Toggle Button -->
       <button
         @click="toggleMobileMenu"
-        class="xl:hidden p-2 text-white border border-[#26262C] bg-[#101012] hover:border-[#F5F7FF] transition-[border-color,transform] duration-200 cursor-pointer focus:outline-none flex items-center justify-center min-w-[38px] min-h-[38px] active:scale-95"
+        :aria-expanded="mobileMenuOpen"
+        class="xl:hidden p-2 text-white border border-[#26262C] bg-[#101012] hover:border-[#F5F7FF] transition-[border-color,transform] duration-200 cursor-pointer flex items-center justify-center min-w-[38px] min-h-[38px] active:scale-95"
         aria-label="Toggle Navigation Menu"
       >
         <span v-if="!mobileMenuOpen" class="material-symbols-outlined text-xl text-white">menu</span>
@@ -329,47 +352,72 @@ onBeforeUnmount(() => {
 
         <nav class="flex flex-col gap-2 uppercase tracking-wider">
           <a
-            @click="handleNav('/shadowwatch')"
-            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] transition-all flex items-center justify-between cursor-pointer"
-            :class="{ '!border-[#F5F7FF] !text-white bg-[#F5F7FF]/15': route.path === '/shadowwatch' }"
+            href="/shadowverse"
+            @click.prevent="handleNav('/shadowverse')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#60A5FA] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#60A5FA] !text-white bg-[#60A5FA]/10': route.path === '/shadowverse' }"
+          >
+            <span class="font-bold">SHADOWVERSE</span>
+            <span class="text-[10px] text-[#60A5FA]">EDGE DATA CENTER</span>
+          </a>
+
+          <a
+            href="/shadowwatch"
+            @click.prevent="handleNav('/shadowwatch')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#38BDF8] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#38BDF8] !text-white bg-[#38BDF8]/10': route.path === '/shadowwatch' }"
           >
             <span class="font-bold">SHADOWWATCH</span>
-            <span class="text-[10px] text-[#F5F7FF]">ENTERPRISE & THEFT</span>
+            <span class="text-[10px] text-[#38BDF8]">ENTERPRISE & THEFT</span>
           </a>
 
           <a
-            @click="handleNav('/shadowhops')"
-            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] transition-all flex items-center justify-between cursor-pointer"
-            :class="{ '!border-[#F5F7FF] !text-white bg-[#F5F7FF]/15': route.path === '/shadowhops' }"
+            href="/shadowhops"
+            @click.prevent="handleNav('/shadowhops')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#2DD4BF] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#2DD4BF] !text-white bg-[#2DD4BF]/10': route.path === '/shadowhops' }"
           >
             <span class="font-bold">SHADOWHOPS</span>
-            <span class="text-[10px] text-[#F5F7FF]">HEALTHCARE & NABH</span>
+            <span class="text-[10px] text-[#2DD4BF]">HEALTHCARE & NABH</span>
           </a>
 
           <a
-            @click="handleNav('/#products-suite')"
-            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] transition-all flex items-center justify-between cursor-pointer"
+            href="/shadowvision"
+            @click.prevent="handleNav('/shadowvision')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#A5B4FC] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#A5B4FC] !text-white bg-[#A5B4FC]/10': route.path === '/shadowvision' }"
+          >
+            <span class="font-bold">SHADOWVISION AI</span>
+            <span class="text-[10px] text-[#A5B4FC]">AUTONOMOUS AGENTS</span>
+          </a>
+
+          <a
+            href="/#products-suite"
+            @click.prevent="handleNav('/#products-suite')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#60A5FA] transition-all flex items-center justify-between cursor-pointer"
           >
             <span class="font-bold">PRODUCTS</span>
-            <span class="text-[10px] text-[#F5F7FF]">OVERVIEW</span>
+            <span class="text-[10px] text-[#8992AA]">OVERVIEW</span>
           </a>
 
           <a
-            @click="handleNav('/pricing')"
-            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] transition-all flex items-center justify-between cursor-pointer"
-            :class="{ '!border-[#F5F7FF] !text-white bg-[#F5F7FF]/15': route.path === '/pricing' }"
+            href="/pricing"
+            @click.prevent="handleNav('/pricing')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#38BDF8] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#38BDF8] !text-white bg-[#38BDF8]/10': route.path === '/pricing' }"
           >
             <span class="font-bold">PRICING</span>
-            <span class="text-[10px] text-[#F5F7FF]">PLANS &amp; BUNDLES</span>
+            <span class="text-[10px] text-[#38BDF8]">PLANS &amp; BUNDLES</span>
           </a>
 
           <a
-            @click="handleNav('/dpdp')"
-            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#F5F7FF] transition-all flex items-center justify-between cursor-pointer"
-            :class="{ '!border-[#F5F7FF] !text-white bg-[#F5F7FF]/15': route.path === '/dpdp' || route.path === '/dpdp-act' }"
+            href="/dpdp"
+            @click.prevent="handleNav('/dpdp')"
+            class="p-3 bg-[#101012] border border-[#26262C] text-[#F5F7FF] hover:text-white hover:border-[#A5B4FC] transition-all flex items-center justify-between cursor-pointer"
+            :class="{ '!border-[#A5B4FC] !text-white bg-[#A5B4FC]/10': route.path === '/dpdp' || route.path === '/dpdp-act' }"
           >
             <span class="font-bold">DPDP ACT 2023</span>
-            <span class="text-[10px] text-[#F5F7FF]">HOSPITAL HUB & STATUTE</span>
+            <span class="text-[10px] text-[#A5B4FC]">HOSPITAL HUB & STATUTE</span>
           </a>
         </nav>
 
@@ -387,7 +435,7 @@ onBeforeUnmount(() => {
     <!-- Reading progress rule -->
     <div class="absolute left-0 right-0 bottom-0 h-0.5 bg-transparent" aria-hidden="true">
       <div
-        class="h-full bg-[#F5F7FF] transition-[width] duration-150 ease-out"
+        class="h-full bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#2DD4BF] transition-[width] duration-150 ease-out"
         :style="{ width: `${scrollProgress}%` }"
       ></div>
     </div>

@@ -14,10 +14,10 @@ import {
   query,
   where,
 } from 'firebase/firestore'
-import { isDomainAuthorized as checkDomain, normalizePhone } from '../utils/validators'
+import { isDomainAuthorized as checkDomain, normalizePhone, formatPhone } from '../utils/validators'
 import { formatTimestampISO } from '../utils/formatters'
 
-export type UserType = 'FOUNDER' | 'CO_FOUNDER' | 'CUSTOMER'
+export type UserType = 'FOUNDER' | 'CO_FOUNDER' | 'FOUNDERS_OFFICE' | 'CUSTOMER'
 
 export interface UserProfile {
   uid: string
@@ -146,6 +146,8 @@ export const useAuthStore = defineStore('auth', () => {
   const userType = computed<UserType>(() => userProfile.value?.userType || 'CUSTOMER')
   const isFounder = computed(() => userType.value === 'FOUNDER')
   const isFounderOrCoFounder = computed(() => userType.value === 'FOUNDER' || userType.value === 'CO_FOUNDER')
+  const isFoundersOffice = computed(() => userType.value === 'FOUNDERS_OFFICE')
+  const canManageLeads = computed(() => isFounderOrCoFounder.value || isFoundersOffice.value)
 
   const needsOnboarding = computed(() => userProfile.value !== null && userProfile.value.isFirstTime)
 
@@ -255,7 +257,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   function normalizeUserType(raw?: string, email?: string): UserType {
     if (email && email.trim().toLowerCase() === FOUNDER_EMAIL) return 'FOUNDER'
-    if (raw === 'FOUNDER' || raw === 'CO_FOUNDER' || raw === 'CUSTOMER') return raw
+    if (raw === 'FOUNDER' || raw === 'CO_FOUNDER' || raw === 'FOUNDERS_OFFICE' || raw === 'CUSTOMER') return raw
     return 'CUSTOMER'
   }
 
@@ -283,7 +285,7 @@ export const useAuthStore = defineStore('auth', () => {
         uid,
         email: normalizedEmail,
         fullName: existing.fullName,
-        phone: existing.phone,
+        phone: formatPhone(existing.phone),
         phoneNormalized: existing.phoneNormalized || normalizePhone(existing.phone),
         ...(existing.companyName ? { companyName: existing.companyName } : {}),
         ...(existing.customerId ? { customerId: existing.customerId } : {}),
@@ -345,8 +347,8 @@ export const useAuthStore = defineStore('auth', () => {
     if (!userProfile.value) return
 
     const resolvedUserType = normalizeUserType(userProfile.value.userType, userProfile.value.email)
-    const trimmedPhone = phone.trim()
-    const phoneNormalized = normalizePhone(trimmedPhone)
+    const formattedPhone = formatPhone(phone)
+    const phoneNormalized = normalizePhone(formattedPhone)
     const trimmedName = fullName.trim()
     let resolvedCompany = (companyName || '').trim()
     const resolvedEmail = (contactEmail !== undefined ? contactEmail : userProfile.value.email).trim().toLowerCase()
@@ -355,7 +357,7 @@ export const useAuthStore = defineStore('auth', () => {
     const baseProfile: UserProfile = {
       ...userProfile.value,
       fullName: trimmedName,
-      phone: trimmedPhone,
+      phone: formattedPhone,
       phoneNormalized,
       email: resolvedEmail || userProfile.value.email,
       ...(resolvedCompany ? { companyName: resolvedCompany } : {}),
@@ -403,6 +405,7 @@ export const useAuthStore = defineStore('auth', () => {
           }
           await updateDoc(doc(db, 'customers', matchedDoc.id), {
             uid: userProfile.value.uid,
+            ...(formattedPhone ? { phone: formattedPhone } : {}),
             ...(resolvedCompany ? { companyName: resolvedCompany } : {}),
             ...(resolvedEmail ? { email: resolvedEmail } : {}),
           })
@@ -412,7 +415,7 @@ export const useAuthStore = defineStore('auth', () => {
             uid: userProfile.value.uid,
             name: trimmedName,
             companyName: resolvedCompany,
-            phone: trimmedPhone,
+            phone: formattedPhone,
             phoneNormalized,
             email: resolvedEmail,
             createdAt: new Date().toISOString(),
@@ -592,6 +595,8 @@ export const useAuthStore = defineStore('auth', () => {
     userType,
     isFounder,
     isFounderOrCoFounder,
+    isFoundersOffice,
+    canManageLeads,
     firebaseUser,
     authReady,
     isAuthenticated,

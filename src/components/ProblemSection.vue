@@ -8,7 +8,7 @@ const useCases = [
     title: 'PEOPLE WHERE THEY SHOULD NOT BE',
     desc: 'Someone walks into the stockroom, the server room or the yard after hours. You know within seconds, not on Monday.',
     tag: 'UNAUTHORISED ACCESS',
-    accentColor: '#F5F7FF',
+    accentColor: '#FB7185',
     socialImpact: {
       headline: 'Know the moment someone enters a restricted area',
       metrics: [
@@ -29,7 +29,7 @@ const useCases = [
     title: 'KNOW YOUR REGULARS BY SIGHT',
     desc: 'A customer who usually shops at your Kochi branch walks into Thrissur. Staff are told before they reach the counter.',
     tag: 'VIP & REPEAT CUSTOMERS',
-    accentColor: '#F5F7FF',
+    accentColor: '#38BDF8',
     socialImpact: {
       headline: 'Recognise your best customers at any branch',
       metrics: [
@@ -50,7 +50,7 @@ const useCases = [
     title: 'STOCK THAT WALKS OUT',
     desc: 'Items leaving without being paid for, till irregularities, loading-bay losses. Flagged as it happens, with the footage ready.',
     tag: 'THEFT & SHRINKAGE',
-    accentColor: '#F5F7FF',
+    accentColor: '#A5B4FC',
     socialImpact: {
       headline: 'Catch losses while you can still do something about them',
       metrics: [
@@ -71,7 +71,7 @@ const useCases = [
     title: 'SOMEONE GETS HURT',
     desc: 'A fall, a slip, a forklift too close to someone on foot, helmets not worn. Somebody is told straight away.',
     tag: 'WORKPLACE SAFETY',
-    accentColor: '#F5F7FF',
+    accentColor: '#2DD4BF',
     socialImpact: {
       headline: 'Help arrives in minutes, not whenever someone notices',
       metrics: [
@@ -92,7 +92,7 @@ const useCases = [
     title: 'WHERE THE DAY GOES',
     desc: 'How long queues get, how long a bay turnaround takes, which machines sit idle. Measured from the cameras you already have.',
     tag: 'STAFF & OPERATIONS',
-    accentColor: '#F5F7FF',
+    accentColor: '#60A5FA',
     socialImpact: {
       headline: 'Numbers on how the floor actually runs',
       metrics: [
@@ -113,7 +113,7 @@ const useCases = [
     title: 'FEWER SCREENS TO WATCH',
     desc: 'One person can cover what used to take a room of monitors, because they are only shown the moments that matter.',
     tag: 'LOWER GUARDING COST',
-    accentColor: '#F5F7FF',
+    accentColor: '#2DD4BF',
     socialImpact: {
       headline: 'Same coverage, far fewer people staring at screens',
       metrics: [
@@ -139,9 +139,9 @@ const useCases = [
         <div class="section-tag mb-3 text-xs sm:text-sm font-bold">// WHAT IT CATCHES</div>
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.15]">
           A GUARD BLINKS 15,000 TIMES A DAY.<br/>
-          <span style="color: #F5F7FF">THIS DOESN'T.</span>
+          <span class="text-[#38BDF8]">THIS DOESN'T.</span>
         </h2>
-        <p class="text-[#F5F7FF] text-sm sm:text-base mt-2 leading-relaxed">
+        <p class="text-[#B8C0D9] text-sm sm:text-base mt-2 leading-relaxed">
           Six things it watches for, on the cameras you already have. Tap any one to see what you get.
         </p>
       </div>

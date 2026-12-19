@@ -1,0 +1,157 @@
+export interface PricingMatrixRow {
+  feature: string
+  sublabel?: string
+  plan1: string
+  plan2: string
+  plan3: string
+  plan4: string
+  highlightRow?: boolean
+}
+
+export const SHADOWWATCH_PRICING_ROWS: PricingMatrixRow[] = [
+  {
+    feature: 'One-Time Perpetual License',
+    plan1: '₹1,00,000',
+    plan2: '₹5,00,000',
+    plan3: '₹10,00,000',
+    plan4: '₹15,00,000',
+    highlightRow: true,
+  },
+  {
+    feature: 'Product Stack Included',
+    sublabel: 'ShadowWatch DPU vs. ShadowVerse EDC + ShadowWatch',
+    plan1: 'ShadowWatch Only',
+    plan2: 'ShadowVerse + ShadowWatch',
+    plan3: 'ShadowVerse + ShadowWatch',
+    plan4: 'ShadowVerse + ShadowWatch',
+    highlightRow: true,
+  },
+  {
+    feature: 'Core Architecture Role',
+    sublabel: 'GPU-powered Data & Video Processing Unit',
+    plan1: '✓ Video DPU',
+    plan2: '✓ Governance + API DPU',
+    plan3: '✓ Multi-Device DPU',
+    plan4: '✓ Full BMS + Life-Safety DPU',
+  },
+  {
+    feature: 'Unlimited CMS (Camera Limit)',
+    sublabel: 'Limited solely by your server hardware',
+    plan1: '✓ Unlimited',
+    plan2: '✓ Unlimited',
+    plan3: '✓ Unlimited',
+    plan4: '✓ Unlimited',
+  },
+  {
+    feature: 'Any Manufacturer RTSP Devices',
+    sublabel: 'Any IP camera / NVR / encoder with RTSP',
+    plan1: '✓ All Brands',
+    plan2: '✓ All Brands',
+    plan3: '✓ All Brands',
+    plan4: '✓ All Brands',
+  },
+  {
+    feature: 'Graphics Card (GPU) Processing',
+    sublabel: 'NVDEC / CUDA / CuPy video stream processing',
+    plan1: '✓ GPU Accelerated',
+    plan2: '✓ GPU Accelerated',
+    plan3: '✓ GPU Accelerated',
+    plan4: '✓ Multi-GPU Ready',
+  },
+  {
+    feature: 'Logic Lock Zero-Trust Auth',
+    sublabel: 'Multi-round challenge authentication',
+    plan1: '✓ Included',
+    plan2: '✓ Included',
+    plan3: '✓ Included',
+    plan4: '✓ Included',
+  },
+  {
+    feature: 'DPDP Act 2023 Compliance Suite',
+    sublabel: 'Data minimization, audit trail, BSA Sec 63 SHA-256',
+    plan1: '✗ Not Included',
+    plan2: '✓ Full Compliance',
+    plan3: '✓ Full Compliance',
+    plan4: '✓ Full Compliance',
+  },
+  {
+    feature: 'Multi-Branch Management',
+    sublabel: 'Main campus + satellite branches & sites',
+    plan1: '✗ Single Site',
+    plan2: '✓ Multi-Branch',
+    plan3: '✓ Multi-Branch',
+    plan4: '✓ Unlimited Sites',
+  },
+  {
+    feature: 'User Management & Dept. RBAC',
+    sublabel: 'Department isolation + viewer audit logs',
+    plan1: '✗ Single Admin',
+    plan2: '✓ Full User RBAC',
+    plan3: '✓ Full User RBAC',
+    plan4: '✓ Full User RBAC',
+  },
+  {
+    feature: 'Third-Party API & Integration',
+    sublabel: 'Pull API vs Active Processing & Push Sync',
+    plan1: '✗ No API',
+    plan2: '✓ Pull API (Call SW API for data)',
+    plan3: '✓ Active Push Sync (Process + 3rd-party app)',
+    plan4: '✓ Enterprise Hub (Full Orchestration)',
+  },
+  {
+    feature: 'Edge Data Center (EDC) Support',
+    sublabel: 'Edge Data Center cluster orchestration',
+    plan1: '✗ No EDC',
+    plan2: '✗ No EDC (Standard server)',
+    plan3: '✓ 1 EDC Only',
+    plan4: '✓ Unlimited EDCs',
+  },
+  {
+    feature: 'Biometric Hardware & Door Locks',
+    sublabel: 'Fingerprint, RFID, maglocks, turnstiles',
+    plan1: '✗',
+    plan2: '✗',
+    plan3: '✓ Multi-Device Sync',
+    plan4: '✓ Multi-Device Sync',
+  },
+  {
+    feature: 'Fire Alarm & Building Mgmt (BMS)',
+    sublabel: 'FACP, emergency doors, HVAC/UPS, login devices',
+    plan1: '✗',
+    plan2: '✗',
+    plan3: '✗',
+    plan4: '✓ Full BMS & FACP',
+  },
+  {
+    feature: 'AI Analytics (ShadowVision AI)',
+    sublabel: 'Separate product — ₹4,00,000 per server (excluded here)',
+    plan1: 'Separate Product (₹4,00,000 / server)',
+    plan2: 'Separate Product (₹4,00,000 / server)',
+    plan3: 'Separate Product (₹4,00,000 / server)',
+    plan4: 'Separate Product (₹4,00,000 / server)',
+  },
+  {
+    feature: 'Recurring / Renewal Payments',
+    plan1: '₹0 · No Further Payments',
+    plan2: '₹0 · No Further Payments',
+    plan3: '₹0 · No Further Payments',
+    plan4: '₹0 · No Further Payments',
+    highlightRow: true,
+  },
+  {
+    feature: 'Remote Support (Lifetime)',
+    plan1: 'FREE LIFETIME',
+    plan2: 'FREE LIFETIME',
+    plan3: 'FREE LIFETIME',
+    plan4: 'FREE LIFETIME',
+    highlightRow: true,
+  },
+  {
+    feature: 'In-Person Service Charge (Optional)',
+    sublabel: 'Only if an on-site engineering visit is requested',
+    plan1: '₹7,000 / visit',
+    plan2: '₹7,000 / visit',
+    plan3: '₹7,000 / visit',
+    plan4: '₹7,000 / visit',
+  },
+]

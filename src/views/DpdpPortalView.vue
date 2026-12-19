@@ -13,8 +13,8 @@ function handleClose() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0A0A0C] text-[#F5F7FF] font-sans flex items-center justify-center p-4">
+  <main id="main-content" class="sv-page flex items-center justify-center p-4">
     <DpdpPortalModal @close="handleClose" />
     <IndustrialToast />
-  </div>
+  </main>
 </template>

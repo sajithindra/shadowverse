@@ -190,26 +190,26 @@ const stepTitle = computed(() => {
     aria-labelledby="google-signin-modal-title"
   >
     <div
-      class="industrial-card w-full border-[#F5F7FF]/60 flex flex-col my-auto max-h-[92vh] sm:max-h-[88vh] overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-[#101012] transition-all"
+      class="industrial-card sv-modal w-full my-auto max-h-[92vh] sm:max-h-[88vh] transition-all"
       :class="step === 'consent' ? 'max-w-2xl' : 'max-w-md'"
     >
       <!-- Top Brand Accent Line -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#F5F7FF]"></div>
+      <div class="sv-modal-accent"></div>
 
       <!-- Step Progress Bar (Only shown for site onboarding flow) -->
       <div v-if="!props.isPresentationOnly" class="px-5 pt-4 pb-2 border-b border-[#26262C] flex items-center justify-between font-mono text-[9px] uppercase tracking-wider shrink-0 bg-[#0A0A0C]">
-        <div class="flex items-center gap-1.5" :class="step === 'signin' ? 'text-white font-bold' : 'text-[#F5F7FF]'">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'signin' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#F5F7FF] text-[#101012]'">1</span>
+        <div class="flex items-center gap-1.5" :class="step === 'signin' ? 'text-white font-bold' : 'text-[#2DD4BF]'">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'signin' ? 'bg-[#38BDF8] text-[#101012]' : 'bg-[#2DD4BF] text-[#101012]'">1</span>
           <span>1. AUTHENTICATE</span>
         </div>
-        <span class="text-[#F5F7FF]">//</span>
-        <div class="flex items-center gap-1.5" :class="step === 'consent' ? 'text-white font-bold' : (step === 'profile' ? 'text-[#F5F7FF]' : 'text-[#F5F7FF]')">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'consent' ? 'bg-[#F5F7FF] text-[#101012]' : (step === 'profile' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]')">2</span>
+        <span class="text-[#8992AA]">//</span>
+        <div class="flex items-center gap-1.5" :class="step === 'consent' ? 'text-white font-bold' : (step === 'profile' ? 'text-[#2DD4BF]' : 'text-[#8992AA]')">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'consent' ? 'bg-[#38BDF8] text-[#101012]' : (step === 'profile' ? 'bg-[#2DD4BF] text-[#101012]' : 'bg-[#26262C] text-[#8992AA]')">2</span>
           <span>2. DPDP TERMS</span>
         </div>
-        <span class="text-[#F5F7FF]">//</span>
-        <div class="flex items-center gap-1.5" :class="step === 'profile' ? 'text-white font-bold' : 'text-[#F5F7FF]'">
-          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'profile' ? 'bg-[#F5F7FF] text-[#101012]' : 'bg-[#26262C] text-[#F5F7FF]'">3</span>
+        <span class="text-[#8992AA]">//</span>
+        <div class="flex items-center gap-1.5" :class="step === 'profile' ? 'text-white font-bold' : 'text-[#8992AA]'">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black" :class="step === 'profile' ? 'bg-[#38BDF8] text-[#101012]' : 'bg-[#26262C] text-[#8992AA]'">3</span>
           <span>3. CREATE PROFILE</span>
         </div>
       </div>
@@ -217,7 +217,7 @@ const stepTitle = computed(() => {
       <!-- Header -->
       <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[#26262C] shrink-0">
         <div>
-          <p class="font-mono text-[10px] sm:text-xs text-[#F5F7FF] font-bold tracking-widest uppercase">
+          <p class="font-mono text-[10px] sm:text-xs text-[#38BDF8] font-bold tracking-widest uppercase">
             // SHADOWVERSE SURVEILLANCE CLOUD
           </p>
           <h3 id="google-signin-modal-title" class="text-base sm:text-lg font-black uppercase text-white">{{ stepTitle }}</h3>
@@ -230,9 +230,9 @@ const stepTitle = computed(() => {
       <!-- ───────── STEP 1: SIGN IN ───────── -->
       <div v-if="step === 'signin'" class="p-4 sm:p-6 space-y-5 font-mono text-xs sm:text-sm overflow-y-auto">
         <!-- Notice Box -->
-        <div class="p-3.5 bg-[#0A0A0C] border border-[#26262C] space-y-1.5 text-[11px] text-[#F5F7FF]">
-          <div class="text-[#F5F7FF] font-bold uppercase text-[10px] flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F5F7FF] animate-pulse"></span>
+        <div class="p-3.5 bg-[#0A0A0C] border border-[#26262C] space-y-1.5 text-[11px] text-[#B8C0D9]">
+          <div class="text-[#2DD4BF] font-bold uppercase text-[10px] flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse"></span>
             <span>SOVEREIGN GOOGLE AUTHENTICATION:</span>
           </div>
           <p v-if="props.isPresentationOnly">
@@ -272,8 +272,8 @@ const stepTitle = computed(() => {
         </div>
 
         <!-- Error Message -->
-        <div v-if="errorMessage" class="p-3.5 bg-[#F5F7FF]/20 border border-[#F5F7FF] text-[#F5F7FF] text-[11px] font-bold flex items-start gap-2">
-          <span class="text-base leading-none shrink-0">⚠️</span>
+        <div v-if="errorMessage" class="p-3.5 bg-[#FB7185]/15 border border-[#FB7185] text-[#FB7185] text-[11px] font-bold flex items-start gap-2">
+          <span class="material-symbols-outlined text-base leading-none shrink-0">warning</span>
           <span>{{ errorMessage }}</span>
         </div>
       </div>
